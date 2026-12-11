@@ -1,0 +1,237 @@
+{
+  "Metadata": {
+    "title": "Khaleel Rahman — Digital & UI/UX Designer",
+    "description": "Digital Designer based in Dubai creating intuitive digital experiences and thoughtful visuals across UI/UX, branding, graphic and editorial design.",
+    "worksTitle": "Works — Khaleel Rahman",
+    "aboutTitle": "About — Khaleel Rahman"
+  },
+  "Nav": {
+    "brand": "Khaleel",
+    "location": "Based in Dubai 🇦🇪",
+    "works": "Works",
+    "about": "About",
+    "contact": "Contact",
+    "resume": "Resume",
+    "switchLanguage": "العربية",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Home": {
+    "Hero": {
+      "greeting": "Hi, I'm Khaleel",
+      "statementStart": "I’m a ",
+      "statementHighlight": "Digital Designer",
+      "statementEnd": " creating intuitive experiences and thoughtful visuals.",
+      "portraitAlt": "Portrait of Khaleel Rahman",
+      "collageAlt": "Selected digital product interfaces designed by Khaleel",
+      "scrollDown": "Scroll to explore"
+    },
+    "SelectedWorks": {
+      "title": "Selected Works",
+      "seeAll": "See all works"
+    },
+    "Testimonials": {
+      "titleLine1": "Trusted by",
+      "titleLine2": "leaders",
+      "prevLabel": "Previous testimonial",
+      "nextLabel": "Next testimonial",
+      "items": {
+        "praveen": {
+          "name": "Praveen Kumar",
+          "role": "Head of Design",
+          "quote": "Khaleel is a hands-on product designer who brings clarity to complex challenges and turns them into thoughtful, intuitive experiences. He combines attention to detail with a practical approach, helping improve product quality while keeping projects moving forward. His collaborative mindset and openness to feedback make him a valuable member of the team."
+        },
+        "sarah": {
+          "name": "Sarah Al Mansoori",
+          "role": "Product Director",
+          "quote": "Working with Khaleel elevated our enterprise workflows from fragmented screens into a cohesive, scalable design system. He listens deeply to stakeholders and translates dense operational requirements into calm, human-centered interfaces."
+        },
+        "david": {
+          "name": "David Morales",
+          "role": "Engineering Lead",
+          "quote": "Khaleel bridges design and engineering effortlessly. Every component arrives structured, edge-case tested, and thoughtfully documented—making implementation fast, predictable, and faithful to the vision."
+        }
+      }
+    },
+    "Services": {
+      "title": "More than a designer",
+      "items": {
+        "digital": {
+          "number": "01",
+          "title": "Simplifying Digital Experiences",
+          "description": "I turn complex requirements into clear user journeys and intuitive interfaces, making web and mobile products easier to navigate and use."
+        },
+        "visuals": {
+          "number": "02",
+          "title": "Creating Thoughtful Visuals",
+          "description": "I create distinctive branding, graphics and magazine layouts, using typography, colour and composition to communicate clearly and consistently."
+        },
+        "delivery": {
+          "number": "03",
+          "title": "Connecting Design and Delivery",
+          "description": "I collaborate with teams to refine ideas and prepare organised, consistent designs for development, digital publishing and print."
+        }
+      }
+    }
+  },
+  "Works": {
+    "title": "My works",
+    "items": {
+      "bourn-hall": {
+        "title": "Bourn Hall Website",
+        "subtitle": "Bourn Hall Fertility Clinic — Healthcare Web Experience",
+        "category": "UI/UX Design / Healthcare / Web Design",
+        "overview": "Redesigning a trusted fertility clinic's digital presence to bring warmth, clarity, and effortless appointment booking to prospective patients.",
+        "client": "Bourn Hall Fertility Clinic",
+        "role": "Lead UI/UX Designer",
+        "timeline": "2024",
+        "platform": "Responsive Web"
+      },
+      "real-estate-community-app": {
+        "title": "Real Estate Community App",
+        "subtitle": "Sobha Realty — Community Management App",
+        "category": "UI/UX Design / Mobile App / Prototyping",
+        "overview": "Expanding a sales-focused application into a connected platform for resident services, amenity bookings, service requests and access management.",
+        "client": "Sobha Realty",
+        "role": "UI/UX Designer",
+        "timeline": "2024",
+        "platform": "iOS & Android"
+      },
+      "dx-symposium": {
+        "title": "DX Symposium",
+        "subtitle": "DX Symposium — Event Identity & Visual Experience",
+        "category": "Event Branding / Visual Design",
+        "overview": "Crafting a bold, cohesive visual language across stage graphics, digital touchpoints, signage, and print collateral for a flagship technology symposium.",
+        "client": "DX Symposium",
+        "role": "Visual & Brand Designer",
+        "timeline": "2024",
+        "platform": "Brand, Print & Digital"
+      },
+      "nest-e-portal": {
+        "title": "Nest E-Portal",
+        "subtitle": "Arada — Nest Resident & Operations Portal",
+        "category": "UI/UX Design / Dashboard Design / Prototyping",
+        "overview": "Designing a streamlined web portal that unifies student living management, lease workflows, and real-time operational dashboards.",
+        "client": "Arada",
+        "role": "UI/UX Designer",
+        "timeline": "2024",
+        "platform": "Enterprise Web Dashboard"
+      },
+      "etihad-po-management": {
+        "title": "PO Management & Team Allocation",
+        "subtitle": "Etihad Airways — Enterprise Procurement & Resource Platform",
+        "category": "UI/UX Design / Dashboard Design / Prototyping",
+        "overview": "Structuring high-density vendor data, purchase order approvals, timesheets, and rate cards into an intuitive enterprise workflow.",
+        "client": "Etihad Airways",
+        "role": "UI/UX Designer",
+        "timeline": "2024",
+        "platform": "Enterprise Web App"
+      },
+      "talent-hub": {
+        "title": "Talent Hub",
+        "subtitle": "Talent Hub — Workforce & Recruitment Experience",
+        "category": "UI/UX Design / Web Platform / Design System",
+        "overview": "Building a structured hiring and talent operations platform with clear candidate pipelines, evaluation scorecards, and reusable UI patterns.",
+        "client": "Enterprise HR",
+        "role": "Product Designer",
+        "timeline": "2023",
+        "platform": "Web Application"
+      }
+    }
+  },
+  "About": {
+    "headlineStart": "A little about me,",
+    "headlineMuted": "and how I think about design.",
+    "bioP1": "I’m Khaleel, a Digital Designer based in Dubai. I create intuitive digital experiences and thoughtful visuals across UI/UX, branding, graphic and editorial design.",
+    "bioP2": "My work combines clear structure with considered typography, colour and composition—from complex product workflows to brand materials and magazine layouts.",
+    "philosophyTitle": "From visual communication to digital experiences.",
+    "philosophyP1": "My experience spans enterprise web and mobile products across real estate, aviation and government. Alongside product design, I work on branding, graphics and internal magazines, exploring how design can make information easier to understand.",
+    "philosophyP2": "I enjoy bringing order to complex requirements and shaping them into clear, consistent designs. Working with other designers and development teams has also taught me to consider how ideas translate into the final experience.",
+    "journeyTitleLine1": "Journey Through",
+    "journeyTitleLine2": "My Career",
+    "experience": {
+      "techcarrot": {
+        "company": "techcarrot",
+        "role": "UI/UX Designer",
+        "period": "2024 – Present",
+        "description": "Designing enterprise web and mobile experiences, user flows, prototypes and reusable design systems. Collaborating with product managers, developers and the marketing team across digital products, event branding, magazines and flyers."
+      },
+      "ults": {
+        "company": "UL Technology Solutions",
+        "role": "Visual Designer",
+        "period": "2022 – 2023",
+        "description": "Designed interfaces for websites and digital platforms, alongside marketing creatives and banners. Maintained visual consistency and worked with developers to support design handoff."
+      },
+      "progbiz": {
+        "company": "Progbiz",
+        "role": "Junior UI/UX Designer",
+        "period": "2021 – 2022",
+        "description": "Created wireframes and interface designs under the guidance of senior designers. Refined layouts through feedback and supported the team with day-to-day UI design tasks."
+      }
+    },
+    "whatIBringTitle": "What I Bring",
+    "pillars": {
+      "clarity": {
+        "title": "Clarity in complexity",
+        "description": "Turning detailed requirements into understandable journeys and organised interfaces."
+      },
+      "detail": {
+        "title": "Attention to visual detail",
+        "description": "Using typography, colour and layout to give digital and print work a clear, consistent character."
+      },
+      "collab": {
+        "title": "A collaborative approach",
+        "description": "Working through feedback and preparing practical designs that teams can carry into production."
+      }
+    },
+    "toolsTitle": "Tools I Use",
+    "toolsDescription": "The tools I use to explore ideas, design digital experiences and create visuals for branding, marketing and print."
+  },
+  "CaseStudy": {
+    "client": "Client",
+    "role": "Role",
+    "timeline": "Timeline",
+    "platform": "Platform",
+    "viewLive": "View on Live App",
+    "nextProject": "Next Project",
+    "backToWorks": "Back to all works",
+    "contributionTitle": "My Contribution",
+    "approachTitle": "A clearer approach to product design.",
+    "learningsTitle": "What I took from the project."
+  },
+  "Footer": {
+    "title": "Let’s connect",
+    "lead": "Have a project in mind or a design opportunity to discuss? I’d love to hear from you.",
+    "cta": "Get in touch",
+    "copyright": "© Khaleel Rahman - UI/UX Designer",
+    "linkedin": "LinkedIn",
+    "behance": "Behance",
+    "whatsapp": "WhatsApp"
+  },
+  "Chat": {
+    "trigger": "Ask Khaleel",
+    "title": "Ask Khaleel",
+    "close": "Close chat",
+    "greeting": "Hi! Ask me anything about my work.",
+    "placeholder": "Ask me anything...",
+    "send": "Send message",
+    "disclaimer": "AI answers can be wrong. Check anything important.",
+    "error": "I’m having trouble replying right now. Please try again in a moment.",
+    "poweredBy": "Powered by",
+    "limitReached": "You’ve reached the 10-message limit for this session. Feel free to reach out directly via the contact links below!",
+    "prompts": {
+      "p1": "What did I design for the Sobha residents app?",
+      "p2": "What does the Etihad PO platform help teams manage?",
+      "p3": "How did I approach the Bourn Hall website redesign?",
+      "p4": "What was my role in the DX Symposium project?"
+    },
+    "answers": {
+      "projects": "I’ve designed enterprise web & mobile products, event identities, and healthcare websites — including the Sobha Realty Community App, Etihad Airways PO Management & Team Allocation, Arada Nest E-Portal, Bourn Hall Fertility Clinic website, Talent Hub, and DX Symposium branding. You can explore every case study on the Works page!",
+      "approach": "I start by bringing clarity to complex requirements — mapping user journeys, structuring clear information hierarchy, and building reusable design systems. I collaborate closely with product managers and developers so every visual detail translates cleanly into production.",
+      "tools": "My daily toolkit spans Figma, Adobe Illustrator, Photoshop, XD, After Effects, and InDesign, alongside modern AI and workflow tools like ChatGPT, Claude, Notion, and Framer.",
+      "career": "I’m based in Dubai and currently a UI/UX Designer at techcarrot (2024–Present), designing enterprise products and brand systems. Previously I worked as a Visual Designer at UL Technology Solutions (2022–2023) and Junior UI/UX Designer at Progbiz (2021–2022).",
+      "contact": "I’d love to hear about your project or design opportunity! Email me at kaleelummathur@gmail.com, call or WhatsApp me on +971 52 373 1502, or connect on LinkedIn and Behance via the links in the footer.",
+      "fallback": "Great question! I’m Khaleel Rahman, a Digital Designer based in Dubai focused on UI/UX, enterprise web & mobile platforms, branding, and editorial design. Ask me about my case studies (Sobha Realty, Etihad, Arada Nest, Bourn Hall, DX Symposium, Talent Hub), my design process, tools, or career experience."
+    }
+  }
+}

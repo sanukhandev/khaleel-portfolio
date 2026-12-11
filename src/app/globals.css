@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   Khaleel Rahman Portfolio — Tailwind CSS v4 Fast-Track Design Tokens
+   Source: Figma file 1VEJ7nv0tjH9X67gLcUtRj (Portfolio Website, 110:406)
+   ========================================================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Typography */
+  --font-brand: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-anta: var(--font-anta), system-ui, sans-serif;
+
+  /* Core Brand & Surface Colors */
+  --color-canvas: #ffffff;
+  --color-surface-blush: #fff7f7;
+  --color-surface-dark: #000000;
+  --color-ink: #0d0d0d;
+  --color-ink-muted: #919191;
+  --color-ink-body: #737373;
+  --color-ink-subtle: #bfbfbf;
+  --color-on-dark-muted: #b4b4b4;
+  --color-hairline: #dce1ea;
+  --color-card-dark-border: #8c7c7c;
+  --color-footer-divider: #7676768f;
+  --color-status-live: #21d978;
+  --color-project-indigo: #292c6b;
+  --color-brand-crimson: #af0014;
+
+  /* Case-Study Client Brand Accents */
+  --color-etihad-gold: #b08747;
+  --color-etihad-dark: #263a46;
+  --color-etihad-saadiyat: #00a1b2;
+  --color-etihad-qasr: #fdf9ef;
+  --color-nest-navy: #0f233c;
+  --color-nest-pink: #e6325a;
+
+  /* Radii */
+  --radius-avatar: 17.6px;
+  --radius-logo: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Reset & Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* RTL Arabic Typography Overrides */
+[dir="rtl"] body,
+[dir="rtl"] .font-display,
+[dir="rtl"] .font-brand {
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
+}
+
+/* Editorial Container Utilities */
+.container-portfolio {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-portfolio {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-portfolio {
+    padding-inline: 54px;
+  }
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-editorial {
+    padding-inline: 3.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-editorial {
+    padding-inline: 200px;
+  }
+}
+
+/* Testimonial Dark Gradient Card (Exact Figma Gradient) */
+.bg-testimonial-card {
+  background-image: linear-gradient(
+    218.67deg,
+    rgb(45, 45, 45) 10.037%,
+    rgb(0, 0, 0) 130.24%
+  );
+}
+
+/* Seamless Infinite Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
