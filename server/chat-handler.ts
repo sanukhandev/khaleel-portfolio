@@ -87,7 +87,7 @@ export async function handleChatRequest(
     });
 
     let response: Response | undefined;
-    for (const model of ["gemini-3.8-flash", "gemini-3.5-flash-lite"]) {
+    for (const model of ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]) {
       response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
         {
@@ -100,6 +100,7 @@ export async function handleChatRequest(
       if (response.ok) break;
       const isTransient = response.status === 503 || response.status === 429;
       console.error(`Gemini ${model} request failed:`, response.status, await response.text());
+      if (response.status === 404) continue;
       if (!isTransient) break;
       await new Promise((resolve) => setTimeout(resolve, 700));
       response = await fetch(

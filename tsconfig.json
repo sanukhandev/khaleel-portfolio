@@ -17,5 +17,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "server", "vite.config.ts", "zaakiy.config.ts"]
+  "include": ["src", "api", "server", "vite.config.ts", "zaakiy.config.ts"]
 }
