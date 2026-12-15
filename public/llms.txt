@@ -1,0 +1,17 @@
+# Khaleel Rahman — Digital & UI/UX Designer
+
+> Personal portfolio of Khaleel Rahman, a Digital Designer based in Dubai, UAE specializing in UI/UX, enterprise web and mobile products, branding, and editorial design.
+
+## Key Pages
+- Home: /
+- About: /about
+- Selected Works: /works
+- Arabic Home (RTL): /ar
+
+## Case Studies
+- Bourn Hall Website: /works/bourn-hall
+- Real Estate Community App (Sobha Realty): /works/real-estate-community-app
+- DX Symposium: /works/dx-symposium
+- Nest E-Portal (Arada): /works/nest-e-portal
+- Etihad PO Management: /works/etihad-po-management
+- Talent Hub: /works/talent-hub

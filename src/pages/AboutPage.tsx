@@ -1,6 +1,6 @@
 import { For, Show } from "@zaakiyjs/core";
 import { ClientMarquee } from "../components/sections/ClientMarquee";
-import { isSafeAssetUrl } from "../components/ui/SafeImg";
+import { mountZaakiyPicture } from "../lib/zaakiy-images";
 import {
   ABOUT_PILLAR_KEYS,
   EXPERIENCE_ITEMS,
@@ -43,7 +43,16 @@ export function AboutPage() {
             data-reveal-delay={120}
             class="kp-about-portrait"
           >
-            <img src="/assets/hero/khaleel-portrait.png" alt="Khaleel Rahman" />
+            <span
+              class="kp-pic-host"
+              ref={(el) => {
+                mountZaakiyPicture(el, "/assets/hero/khaleel-portrait.png", {
+                  alt: "Khaleel Rahman",
+                  sizes: "(max-width: 1024px) 100vw, 440px",
+                  priority: true,
+                });
+              }}
+            />
           </div>
         </div>
       </section>
@@ -101,17 +110,16 @@ export function AboutPage() {
                         <Show
                           when={exp.key === "ults"}
                           fallback={
-                            <img
-                              src="/assets/about/exp-sobha.png"
+                            <span
+                              class="kp-pic-host"
                               ref={(el) => {
-                                if (el && isSafeAssetUrl(exp.logo)) {
-                                  el.setAttribute("src", exp.logo);
-                                }
+                                mountZaakiyPicture(el, exp.logo, {
+                                  alt: messagesSignal.value.About.experience[exp.key].company,
+                                  sizes: "75px",
+                                  priority: false,
+                                  imgClass: "kp-exp-logo-img",
+                                });
                               }}
-                              alt={messagesSignal.value.About.experience[exp.key].company}
-                              width={exp.logoWidth}
-                              height={exp.logoHeight}
-                              class="kp-exp-logo-img"
                             />
                           }
                         >
@@ -241,16 +249,15 @@ export function AboutPage() {
                     }
                     style={{ backgroundColor: tool.bg ?? "" }}
                   >
-                    <img
-                      src="/assets/tools/figma.png"
+                    <span
+                      class="kp-pic-host"
                       ref={(el) => {
-                        if (el && isSafeAssetUrl(tool.src)) {
-                          el.setAttribute("src", tool.src);
-                        }
+                        mountZaakiyPicture(el, tool.src, {
+                          alt: tool.name,
+                          sizes: "70px",
+                          priority: false,
+                        });
                       }}
-                      alt={tool.name}
-                      width={70}
-                      height={70}
                     />
                   </div>
                 )}

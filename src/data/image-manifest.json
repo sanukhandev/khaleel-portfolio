@@ -1,0 +1,1706 @@
+{
+  "schema": "zaakiy.image-manifest/1",
+  "buildId": "afd8734e6212c2563072c62202cd5d81b13c00828d4a4a76d4017754ddd27ce2-f0a3834c4c1e",
+  "byPath": {
+    "/assets/about/progbiz-logo.png": {
+      "schema": "zaakiy.image/1",
+      "width": 165,
+      "height": 38,
+      "src": "/_zaakiy/images/1a5e4189bc0cb84233bad378e509044c.png",
+      "srcSet": "/_zaakiy/images/1a5e4189bc0cb84233bad378e509044c.png 160w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/703c0e64ff929c5841179ccc9d08e27d.avif 160w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/24dff30c65cdf99e80d8e399c6f2adb4.webp 160w"
+        }
+      ]
+    },
+    "/assets/about/techcarrot-logo.png": {
+      "schema": "zaakiy.image/1",
+      "width": 236,
+      "height": 60,
+      "src": "/_zaakiy/images/4c53a6cd4ebd63abc4a5d578ab580fae.png",
+      "srcSet": "/_zaakiy/images/4c53a6cd4ebd63abc4a5d578ab580fae.png 160w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/47fe53bfabe91f753e152bbbd228e65d.avif 160w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/ea0893a107c8648b16cc8fd50d71cf89.webp 160w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/contribution.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1672,
+      "height": 941,
+      "src": "/_zaakiy/images/debd79f89fa309d7b75a3c1769a7a182.png",
+      "srcSet": "/_zaakiy/images/3814d6c7e43ab3b32e7597529a22cef7.png 640w, /_zaakiy/images/74101da780ab86e19f358dbf75ddff5c.png 1080w, /_zaakiy/images/debd79f89fa309d7b75a3c1769a7a182.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/f48b1b743260bd62e28348b66c613a4d.avif 640w, /_zaakiy/images/308e0ebadb6c039c7c099b67c29d11fc.avif 1080w, /_zaakiy/images/809e3ca89581a45e286181566845aeae.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/14c6595f34b675c7fc59325f1cb40407.webp 640w, /_zaakiy/images/82cc49865f5b8e81eb68b3afeb302eda.webp 1080w, /_zaakiy/images/8b025983b2fd207ee6b6da4563af4fef.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/hero.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1536,
+      "height": 1024,
+      "src": "/_zaakiy/images/ea7322f9c747719030fe4fc0b47919ea.png",
+      "srcSet": "/_zaakiy/images/da78631aa5b06c7fbcce5bc3963f0c9a.png 640w, /_zaakiy/images/c96034dd08eda20d9cef7d32e6b8c3c0.png 1080w, /_zaakiy/images/ea7322f9c747719030fe4fc0b47919ea.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/0b133d2e6ed0f7e78b2463884ccb836e.avif 640w, /_zaakiy/images/9af1d6849a8088864739700084d14052.avif 1080w, /_zaakiy/images/e4e2a4831ab42e7329239b57035a547c.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/fc7576e2ea0e89980bab2c0a1468bfc8.webp 640w, /_zaakiy/images/34b0946f7c56444b8dbc2a87a7358a70.webp 1080w, /_zaakiy/images/5fa21fb7d38bc30602de9f66d17c5d4d.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/homepage-mockup-1.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/bd6e702a18ca17d491bdef57ff56891e.png",
+      "srcSet": "/_zaakiy/images/bd6e702a18ca17d491bdef57ff56891e.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/736214dd976086f18d45ee963fe85ad2.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/e01010238e83907c11e047f2e27c9709.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/homepage-mockup-2.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3546,
+      "height": 4095,
+      "src": "/_zaakiy/images/4faaa48d72c10654878cf9af736cbcda.png",
+      "srcSet": "/_zaakiy/images/0804d49eea601c43913a780dab13d4d1.png 640w, /_zaakiy/images/fbaae1aca4b04e8ee2a6f0ed38110f2d.png 1080w, /_zaakiy/images/4faaa48d72c10654878cf9af736cbcda.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/0a018607a3f3f49b6dd5972743539a20.avif 640w, /_zaakiy/images/9ee22879dce7b4f4476a59c5dc4c9e39.avif 1080w, /_zaakiy/images/9fed0b61ae8c32b40ee8e5d55a0de4d8.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b77b4bb6e04b1cb4ebe10306b004b7be.webp 640w, /_zaakiy/images/a26774865cea7d8b2ac9de0e0af21eaf.webp 1080w, /_zaakiy/images/e03dbd6282ed19f62de79a253e3c0b16.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/laptop-showcase.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1220,
+      "height": 636,
+      "src": "/_zaakiy/images/e5a7e19f31d855b00d693f248f688d38.png",
+      "srcSet": "/_zaakiy/images/9156d1b79a6524bfc658ded0e86407fe.png 640w, /_zaakiy/images/e5a7e19f31d855b00d693f248f688d38.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/3cd2720f4304280e42f119128030b191.avif 640w, /_zaakiy/images/ca8f36e48f15ecd1d2bf14df2881855f.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/9f0e385119af08c7e9c0ce3f9645bce8.webp 640w, /_zaakiy/images/237247a7f4cb08783ea825a9e3378e6e.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/treatments-mockup-1.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/bf1ced25953605059bcae61c37fb57e3.png",
+      "srcSet": "/_zaakiy/images/bf1ced25953605059bcae61c37fb57e3.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b6e66ed3788933a2084f8e7bbf48e01e.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/feee1d2e045720e0544d0db25660859b.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/bourn-hall/treatments-texture.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1448,
+      "height": 1086,
+      "src": "/_zaakiy/images/366cf81d03685b2c4df4fd0536d093ff.png",
+      "srcSet": "/_zaakiy/images/e10ddd15ee5eea1dc14a00b38a2b3e73.png 640w, /_zaakiy/images/366cf81d03685b2c4df4fd0536d093ff.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/9f5fc25e8ae04528cbdeec5851a74805.avif 640w, /_zaakiy/images/25cb8b88ca97eb3951fbbbc3aef1dfeb.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/79cdc74dbdd00261176bb6afa4715754.webp 640w, /_zaakiy/images/463c9c0ea131572b4c7ba6f195a51e97.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/contribution-stage-screen.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2339,
+      "src": "/_zaakiy/images/e068afd38da581d5dd22bbc57ec2c5e7.jpg",
+      "srcSet": "/_zaakiy/images/7b0632d37ebb39ee5f832693f4e54f87.jpg 640w, /_zaakiy/images/2965230487b2dd15639c2354908ab812.jpg 1080w, /_zaakiy/images/e068afd38da581d5dd22bbc57ec2c5e7.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/7d3346ae51860bff03c391899ce3ad0b.avif 640w, /_zaakiy/images/f639d574721d55257bc8658202d53bd3.avif 1080w, /_zaakiy/images/e987c29eaf9b0cc5bfeb445c7bded605.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/43e00ce9c6070adda858e56888cb36e0.webp 640w, /_zaakiy/images/03a87d94d99d3c474d6f1f870648a462.webp 1080w, /_zaakiy/images/3386705f82247dcebd9011f51b1a0cdb.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/digital-desktop-screen.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 4020,
+      "src": "/_zaakiy/images/6d182789ca5fdc3754eb1977a9e23f33.jpg",
+      "srcSet": "/_zaakiy/images/f58f9932658ee41dfe1b63443e14cf28.jpg 640w, /_zaakiy/images/38356372d40df53194b28f584ec6bcda.jpg 1080w, /_zaakiy/images/6d182789ca5fdc3754eb1977a9e23f33.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/daea1e344d365bdc24f0dde89e6b3a79.avif 640w, /_zaakiy/images/4c51ca7dce07a13597fe25237509fb2a.avif 1080w, /_zaakiy/images/9c57479281e0a40ebe43928f976ab2ee.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/1c15aab4c807d3f3428830f57b71337e.webp 640w, /_zaakiy/images/ad3eeb7dbfdfbc9acdcbc25cc0151eb1.webp 1080w, /_zaakiy/images/07faded51dd2a0c04c98c9f2017bc20a.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/digital-mobile-screen.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 4020,
+      "src": "/_zaakiy/images/d834756171d7c76b19ea259039967c84.jpg",
+      "srcSet": "/_zaakiy/images/bf65643d660fbdea09de5da3cd7bfaa5.jpg 640w, /_zaakiy/images/632c6f7bb7d39cf0f994b3d8b61bb874.jpg 1080w, /_zaakiy/images/d834756171d7c76b19ea259039967c84.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/aad35dddb5048a6302ef1035c48622fd.avif 640w, /_zaakiy/images/18e82e83cbc66f8ef03d3f116918421b.avif 1080w, /_zaakiy/images/f74b157c91934f5316f243ccba5e6e21.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/47aec4bbf4cb167ce2011d391aeb00d8.webp 640w, /_zaakiy/images/9657a158a110abfa48ce12a580d05070.webp 1080w, /_zaakiy/images/48084bafcb91f11fd90871d88226eb8f.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/digital-tablet-interface.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2339,
+      "src": "/_zaakiy/images/82f2c909ee66ec3e1f0a3439ca0ed816.jpg",
+      "srcSet": "/_zaakiy/images/926f56d564c6ef6fe9abbbde8e1048c3.jpg 640w, /_zaakiy/images/6365e066afb99fec0a79fac8965b301f.jpg 1080w, /_zaakiy/images/82f2c909ee66ec3e1f0a3439ca0ed816.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/269ba2e54e463fc092d4f3244f3aa99b.avif 640w, /_zaakiy/images/f73af9e5ea43420162733530fa20e739.avif 1080w, /_zaakiy/images/e4dafe6d24cfba21161fa076abc1c15c.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/71a42383589a933aaa4fd3d51b86dc5d.webp 640w, /_zaakiy/images/d72268b439447b86f28d7a91b18856dc.webp 1080w, /_zaakiy/images/65eb277066b4ccb525c440bb102130d0.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/hero.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2339,
+      "src": "/_zaakiy/images/dc887ebeb14c9cb98431e7d2d4d56126.jpg",
+      "srcSet": "/_zaakiy/images/2cc835db699663b74f883012b8db7c5b.jpg 640w, /_zaakiy/images/6c2ee77d13d78eefccf6472884f314e4.jpg 1080w, /_zaakiy/images/dc887ebeb14c9cb98431e7d2d4d56126.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d969b5da28a85f8d7045e2596b0d4fe8.avif 640w, /_zaakiy/images/eacbbde71ed1f33b20cd83feb1496326.avif 1080w, /_zaakiy/images/86db1a8dc6854187968adf4d3a9796c4.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/347e905cc989ed0be1798c1be634f714.webp 640w, /_zaakiy/images/77b867bb343efa10bcb5d8e6eb96614f.webp 1080w, /_zaakiy/images/71c252873bb3d368280ed0718a35f22a.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/identity-lanyard-badge.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2540,
+      "src": "/_zaakiy/images/84bbea24ab7f7b72a74ca82c846f3e88.jpg",
+      "srcSet": "/_zaakiy/images/193d1e6eadaf1ca6ce2c929b362d27de.jpg 640w, /_zaakiy/images/c6f5b445ef8034871c53929ab73f0eff.jpg 1080w, /_zaakiy/images/84bbea24ab7f7b72a74ca82c846f3e88.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/56494018398f45b92c70f2faae06392b.avif 640w, /_zaakiy/images/f99fdec6583debfc2e5fa0dbe58b8b8e.avif 1080w, /_zaakiy/images/bd50d894e31652904f318ae3c4d651c1.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/15bd9cb8df14eb59446fa2797c4a85f9.webp 640w, /_zaakiy/images/0dd71c31f6d94aa8d00104fc72db23f2.webp 1080w, /_zaakiy/images/b28f339158405115d7a9009c1de5fb84.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/identity-logo-grid.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2540,
+      "src": "/_zaakiy/images/e8c0e45d289435e9e0f112aebba93e60.jpg",
+      "srcSet": "/_zaakiy/images/647184163482fda578d8914306071f34.jpg 640w, /_zaakiy/images/4d19f28dd0ae0833c8088973eac9b0c1.jpg 1080w, /_zaakiy/images/e8c0e45d289435e9e0f112aebba93e60.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/75c306c55d48829da56539b3dac0613a.avif 640w, /_zaakiy/images/cd03ea54712f01dacedcdf3accf93d6f.avif 1080w, /_zaakiy/images/34b213ebf647ba74c582ac435127b019.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/fd44c5a53111c5123e82a92ec47079b3.webp 640w, /_zaakiy/images/e78036ebb2412cf46c61aaf25b0e689f.webp 1080w, /_zaakiy/images/6db9805382f2d736c391b9b4293ca3c0.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/merch-polo-shirt.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 4020,
+      "src": "/_zaakiy/images/9f4e91f1b4596bdc86d44c1781519b7c.jpg",
+      "srcSet": "/_zaakiy/images/2d56f9e8896f18533e8088c37233ab61.jpg 640w, /_zaakiy/images/afe4f4c0aba722e423e694140282cfd9.jpg 1080w, /_zaakiy/images/9f4e91f1b4596bdc86d44c1781519b7c.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/30ce074437eed3c0dcf38902cec98d0f.avif 640w, /_zaakiy/images/6a4bee7abc1ca356450ec76e0d6d5efb.avif 1080w, /_zaakiy/images/0acb622e26f0a81d345dd00a9f5b8036.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/cf9f11406fd314d1ae6616dba20a2658.webp 640w, /_zaakiy/images/ed5ac396e14c6ead4c66c9f5dbc7bc35.webp 1080w, /_zaakiy/images/19cdb35238b719f36d7e1c9425223876.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/merch-tote-bag.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 4020,
+      "src": "/_zaakiy/images/2abe04c68115ad38bee25ced653d097d.jpg",
+      "srcSet": "/_zaakiy/images/3038f9f697f7e8b4dbf430a8aca043a9.jpg 640w, /_zaakiy/images/f7d78eb7640d86cb7888540a1a78599a.jpg 1080w, /_zaakiy/images/2abe04c68115ad38bee25ced653d097d.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/e380bc8256812f93413115d46a166049.avif 640w, /_zaakiy/images/9fe4e1388ddc8021efb91f03d0293548.avif 1080w, /_zaakiy/images/a9cdae9d109be83647beeefb7b5f0db8.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/d686d9344cf616a237d6b9a97c0fde5f.webp 640w, /_zaakiy/images/4ed4fc17e13e8c5db048b054c8205e06.webp 1080w, /_zaakiy/images/a743d5ff4ee06beb7ca4a1178060e758.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/print-brochure-cover.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2867,
+      "src": "/_zaakiy/images/48ad053d6c5bb5aa47e34f4333fd6dcf.jpg",
+      "srcSet": "/_zaakiy/images/aeee11458c73d68df3d267764fc093a6.jpg 640w, /_zaakiy/images/0ff1009af4071981ad232d1f42ae650c.jpg 1080w, /_zaakiy/images/48ad053d6c5bb5aa47e34f4333fd6dcf.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b2287c6b119f14cab4257bd7dd97bd30.avif 640w, /_zaakiy/images/333e7f53892043e10b4c960de693b725.avif 1080w, /_zaakiy/images/0add322d99e393cd232d21df26314ee1.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/452e08390cf3d6a6ea820872108055a5.webp 640w, /_zaakiy/images/f3a738e20796a2470745a1294eaab6a3.webp 1080w, /_zaakiy/images/7495da5334851e0edf5240c47e8684a3.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/print-brochure-spread.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2870,
+      "src": "/_zaakiy/images/378d2d4f76878e7412b2293261e2ea2e.jpg",
+      "srcSet": "/_zaakiy/images/f28c7cd50db4b0b43b6dd54a7271c1cd.jpg 640w, /_zaakiy/images/b85f940b590639d89ac79871304f8d4b.jpg 1080w, /_zaakiy/images/378d2d4f76878e7412b2293261e2ea2e.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/c2b824b4bc73cdadf9210352020d009f.avif 640w, /_zaakiy/images/8dd5419cfe0974b358f674cda54e08b6.avif 1080w, /_zaakiy/images/0a40525468e5dcbd7000b8381bc79930.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/06d632b412208f37df017b45c6310fec.webp 640w, /_zaakiy/images/2f44515bacbf4fd1b6cf96f64988153e.webp 1080w, /_zaakiy/images/db6fac90438de8fe34a1337b70f1812c.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/print-standee.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2923,
+      "height": 4096,
+      "src": "/_zaakiy/images/5b16bda168e99c0bc2250604118e492a.jpg",
+      "srcSet": "/_zaakiy/images/9ae0ca10edd06b18599f9b62e572c8d8.jpg 640w, /_zaakiy/images/7028b4c46e8160839a0268b28f376028.jpg 1080w, /_zaakiy/images/5b16bda168e99c0bc2250604118e492a.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/32cf50bd6a16ddd1aba0509f4c89816b.avif 640w, /_zaakiy/images/cbe22c2b8ddae52a963d6fc69efd32e6.avif 1080w, /_zaakiy/images/36441296f7f9d2c63585a282c15002cb.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/f3994b35f59580ea52d79233da813743.webp 640w, /_zaakiy/images/ad807590930a3e2d81de00dcfb614731.webp 1080w, /_zaakiy/images/358ce5d89c522808baae0b258faaaa80.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/dx-symposium/social-creatives-series.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2339,
+      "src": "/_zaakiy/images/b7cd9fcb66d4d6fbc7e9360d88367055.jpg",
+      "srcSet": "/_zaakiy/images/634407e122f3189ae8ee86ff2a4f5d9c.jpg 640w, /_zaakiy/images/6a106b398a811174a1431ac584dadd05.jpg 1080w, /_zaakiy/images/b7cd9fcb66d4d6fbc7e9360d88367055.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/39804134ed0f59e776aa39e7f6d189ac.avif 640w, /_zaakiy/images/ecdc6a0a25ee87bcdf6d7b053eee976e.avif 1080w, /_zaakiy/images/de436bd3fa43c0480e5cf386b1ea9e19.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b72f3349806581991d1eb7fe859b2241.webp 640w, /_zaakiy/images/261360da570dde34db9f9461823d77d7.webp 1080w, /_zaakiy/images/905437387d6a4306bce4c74ac48651a2.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/contribution-studio.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2208,
+      "src": "/_zaakiy/images/a5303171f83275865ef680771e7721a7.png",
+      "srcSet": "/_zaakiy/images/3225a2726f9c52229d125456a25020a8.png 640w, /_zaakiy/images/8dec0449c79516614297badbb7fb11cf.png 1080w, /_zaakiy/images/a5303171f83275865ef680771e7721a7.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b0350b6f7f33a52b998341c960863e10.avif 640w, /_zaakiy/images/9d4462c42524bf9478f4edaca9c5a564.avif 1080w, /_zaakiy/images/275934234b9f08aa757ffb37e170e3bd.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/04a9764b5ebc39b2686b981c6fd71b0f.webp 640w, /_zaakiy/images/87e206cf5ebc1dccb757c8ba8bd51987.webp 1080w, /_zaakiy/images/f4d7074c0d7650688cccf1b9f1d8c982.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/hero.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3740,
+      "height": 2600,
+      "src": "/_zaakiy/images/444ace46a45cdf764eb82596332497fc.jpg",
+      "srcSet": "/_zaakiy/images/47bac32a27a0356e75e44f8b3b917741.jpg 640w, /_zaakiy/images/b110949c57c1ec8642b3a48a82feaa9b.jpg 1080w, /_zaakiy/images/444ace46a45cdf764eb82596332497fc.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/badc129769cbdebef5d91c0a5754e30c.avif 640w, /_zaakiy/images/ce5aebf72e616192253e4e88d5b6cb86.avif 1080w, /_zaakiy/images/7f2536c739ede7b34ea61a94f4ac3a78.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/9dee0dc6668591c1c8222e4fd446c643.webp 640w, /_zaakiy/images/2b3a90dc8944ee783f8c9798b3d93e6c.webp 1080w, /_zaakiy/images/0127e366211080f64af591374e1a2483.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/overview-laptop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2660,
+      "height": 1896,
+      "src": "/_zaakiy/images/f29343cfa9f94673787ec707b2e2eb3b.png",
+      "srcSet": "/_zaakiy/images/35dec84ca1a546ea00b73cdd2a1135bc.png 640w, /_zaakiy/images/332465b46f8faf8e8a3b8be8533e9937.png 1080w, /_zaakiy/images/f29343cfa9f94673787ec707b2e2eb3b.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/4c3aa7f5a9feeb3758af8ae9c98fc122.avif 640w, /_zaakiy/images/105fea29a0169c8566ea4c40d9f4e2df.avif 1080w, /_zaakiy/images/f049f4929b229f0bd020b1ed76f47673.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/d714033f466c0b696f4f003ff682b4e4.webp 640w, /_zaakiy/images/0284564cb9d00453ffe2fd22cfd8a5d2.webp 1080w, /_zaakiy/images/248679ce79562abc56eb81bf4b9ae706.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/overview-screens-collage.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1172,
+      "height": 1272,
+      "src": "/_zaakiy/images/0ffbb0aceec2eefb0149fc2c46714834.png",
+      "srcSet": "/_zaakiy/images/ba0313c3991d9314dade1f9570855989.png 640w, /_zaakiy/images/0ffbb0aceec2eefb0149fc2c46714834.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/2fc668dc66ae60bdf5ee424a230fab5d.avif 640w, /_zaakiy/images/3cd298c22daa4f3e7939b7da11797004.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/d2b6b20f7abbe1f5075355c7191f7c83.webp 640w, /_zaakiy/images/f0441b1cc059a0136f5c4d217252763d.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/po-management-showcase.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2440,
+      "height": 1272,
+      "src": "/_zaakiy/images/cad1fef3c03096774f46e981591c7bc5.png",
+      "srcSet": "/_zaakiy/images/42687755e70cac86518002dfd70d8046.png 640w, /_zaakiy/images/7fa43bfe096762a745c7d97dee513209.png 1080w, /_zaakiy/images/cad1fef3c03096774f46e981591c7bc5.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/87a3a68da7b307ffa8c803b2a5289e23.avif 640w, /_zaakiy/images/266ec03bdf91547a986e76e3e1732269.avif 1080w, /_zaakiy/images/322437e3b05248ac823e32c2a4282e06.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/d20219071f0166d68e07f1fb7ebd2141.webp 640w, /_zaakiy/images/764a70803592d095a489fed0b05aec8b.webp 1080w, /_zaakiy/images/24ecec0c5c650183e071e8f5f1bd2f82.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/team-allocation-ipad.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3000,
+      "height": 2000,
+      "src": "/_zaakiy/images/167fafd63b1aa0edf8a03e0ae190a3ed.jpg",
+      "srcSet": "/_zaakiy/images/733d19a37b30d9e153fe95b29073425a.jpg 640w, /_zaakiy/images/992cea4452b60c18a2f239e48bd6e10e.jpg 1080w, /_zaakiy/images/167fafd63b1aa0edf8a03e0ae190a3ed.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/62bed96ba5a5f6630cec6e80375cff47.avif 640w, /_zaakiy/images/c080e58c1412bc059294a5cd874e319c.avif 1080w, /_zaakiy/images/fd78bc5dd2f0e7cb01bb5780d0b25691.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/1940e66df7f79233e88b84b028ce2e27.webp 640w, /_zaakiy/images/263aa4a2bbf41248d960e9f6325e2b94.webp 1080w, /_zaakiy/images/514ed1cdbf40e8ec79bafbb7e6a186bb.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/team-allocation-laptop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1024,
+      "height": 1536,
+      "src": "/_zaakiy/images/7dc4dd1c1b03bd664e3f84696f544e4a.png",
+      "srcSet": "/_zaakiy/images/7dc4dd1c1b03bd664e3f84696f544e4a.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/2e8e761122cd6c843b26d9568b278662.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/09f80b9e44de4a1472bfdcf2b52662a8.webp 640w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/timesheets-ipad.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1536,
+      "height": 1024,
+      "src": "/_zaakiy/images/1de2b76de808fcb92a85e45b7285b7dc.png",
+      "srcSet": "/_zaakiy/images/e9ec1f7b74075bd1e8d81ee8eb7b946d.png 640w, /_zaakiy/images/948db51e077f210faab6be8169116448.png 1080w, /_zaakiy/images/1de2b76de808fcb92a85e45b7285b7dc.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/81e6ea3e33402f2946f55cd3f10f6c3f.avif 640w, /_zaakiy/images/efb9b53d257af5f8e531974db129822e.avif 1080w, /_zaakiy/images/ed4e30b7af7f1a3c423291c1e45ff4ae.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/55b66228a743c88a9e802e4b968456e4.webp 640w, /_zaakiy/images/cef85aa306d9071010b3007f850798d6.webp 1080w, /_zaakiy/images/2516caf2cfb8f7262fe1bf47b9c49b03.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/etihad-po-management/timesheets-laptop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2731,
+      "src": "/_zaakiy/images/3ba8fa665f0456e985cbf9ba75b7ec49.png",
+      "srcSet": "/_zaakiy/images/657c7c25d9b39308722e972bb2ef1a04.png 640w, /_zaakiy/images/2cc1b9580bcb3cbf0ccacd55021a0022.png 1080w, /_zaakiy/images/3ba8fa665f0456e985cbf9ba75b7ec49.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/e3951a5172cc0cf7e29cb54953632efc.avif 640w, /_zaakiy/images/279c4a71128ee644ce0aa897bccbf4f3.avif 1080w, /_zaakiy/images/ea5adc2764be5ee8ed88c6aca5bc3605.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/234f33e1555e4dac909af7113029c48b.webp 640w, /_zaakiy/images/0e77bb9adf17eb5a4e33efe3c6e81cf8.webp 1080w, /_zaakiy/images/bba68359a3141968a0ce8f20827a07ae.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/booking-management.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2147,
+      "height": 1232,
+      "src": "/_zaakiy/images/ec9662319d48f5a1e7c9730a42f5ebe3.png",
+      "srcSet": "/_zaakiy/images/0ab02cef914b8bd1e6522fd6f3a2bca5.png 640w, /_zaakiy/images/b18472508792fd55e4ddbd05847375f7.png 1080w, /_zaakiy/images/ec9662319d48f5a1e7c9730a42f5ebe3.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d50c18a9d2c5483d0aec582548825f0f.avif 640w, /_zaakiy/images/006752f3942ff419d90c7ccde7f565e4.avif 1080w, /_zaakiy/images/4495300b3d7618e044f9afa718315edc.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/ead809af77c66eca3adba3f47a028414.webp 640w, /_zaakiy/images/c8d9e097356b7fa85fa657458543c90d.webp 1080w, /_zaakiy/images/5586179fa6127b4678e071be7adb28fa.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/contribution-workshop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2304,
+      "src": "/_zaakiy/images/8195cb530f9e1a271ce37b316f59c7c7.jpg",
+      "srcSet": "/_zaakiy/images/1b4efd8aed0214d91f16690f67ed3a05.jpg 640w, /_zaakiy/images/1c4951d6ab083501bf7a194e489b6f80.jpg 1080w, /_zaakiy/images/8195cb530f9e1a271ce37b316f59c7c7.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/3d28578aa6866ec30ffce55af6258e3d.avif 640w, /_zaakiy/images/eea354182056b38a8028fab593ba4878.avif 1080w, /_zaakiy/images/ca71ac31f816ab008ca9a61efc47b840.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/db91a3a1bfe32370ebf816e378f6a3bd.webp 640w, /_zaakiy/images/dffa683cbba9243a318bc813afa5fa70.webp 1080w, /_zaakiy/images/74bc1836830d4386431c22cb48ff7d51.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/hero-campus.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1024,
+      "height": 577,
+      "src": "/_zaakiy/images/fa879ed4625a098cc9e9c07053a97e12.png",
+      "srcSet": "/_zaakiy/images/fa879ed4625a098cc9e9c07053a97e12.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d578eb3e39df219efa5d2eda5db3f15c.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/2a27b8df3cfa76cb59f96eb922ed373e.webp 640w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/portal-laptop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1220,
+      "height": 636,
+      "src": "/_zaakiy/images/5ff169c7582f2ddc897cc5bae74c093b.png",
+      "srcSet": "/_zaakiy/images/62d07db197dc30a9866b7967a75d1ece.png 640w, /_zaakiy/images/5ff169c7582f2ddc897cc5bae74c093b.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b707c33c08cdb152b52003e9b07cadce.avif 640w, /_zaakiy/images/0d5f700aef64b01233124f2cc6e388bb.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/5961be03c1e135db849f86dca5112979.webp 640w, /_zaakiy/images/5db558801788464dfbd8c002e657b100.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/reservation-flow-desktop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1448,
+      "height": 1086,
+      "src": "/_zaakiy/images/afa3aece77c6f7f1d96f5a756f81e73e.png",
+      "srcSet": "/_zaakiy/images/651cc345f57a5bcf408b0aa476323a22.png 640w, /_zaakiy/images/afa3aece77c6f7f1d96f5a756f81e73e.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/2f416676efdf0fe9cd94b790f58756c1.avif 640w, /_zaakiy/images/6d2b7397186d857e56d9550423528c23.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/c7fdb068f3a43c68db870f24f5edbbce.webp 640w, /_zaakiy/images/b61dbc450c8bf97a65ef498f60034f74.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/reservation-flow-mobile.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/74d2bbf30b59c29a2d38e7d3e407a992.png",
+      "srcSet": "/_zaakiy/images/74d2bbf30b59c29a2d38e7d3e407a992.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/023cec9ce995e7aacaf513324381b7ae.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/a60b03ec67f4f0ce426a8ddc485a2aae.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/room-discovery-desktop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/a53046ae036a68ce65e09fbbdf3886a5.png",
+      "srcSet": "/_zaakiy/images/a53046ae036a68ce65e09fbbdf3886a5.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/eb972b8c0d27cc40e72c7e1f0a8c5e2e.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/a3820d71d80ec193e77e49df46e28b92.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/nest-e-portal/room-discovery-mobile.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/63f57e7fc34ca19aefdfa0ea2b73937f.png",
+      "srcSet": "/_zaakiy/images/63f57e7fc34ca19aefdfa0ea2b73937f.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/034a2cbb1c80d0013a81e82221a2c595.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/fbb14833e833a3f42764292cfbb8a2fb.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/amenity-mockup.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1920,
+      "height": 1334,
+      "src": "/_zaakiy/images/e5a29ef5b34aa406f7900ebebd0000e7.png",
+      "srcSet": "/_zaakiy/images/605692692d34e1013bba2c424c4eaeed.png 640w, /_zaakiy/images/df0a50a23ca5ea99d7ca9a9d4ca8a99e.png 1080w, /_zaakiy/images/e5a29ef5b34aa406f7900ebebd0000e7.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/c1f356334a44926b39eb5c4d65e79a80.avif 640w, /_zaakiy/images/e8676dc1f4264af191d260c18b822f53.avif 1080w, /_zaakiy/images/662f1c14777ce8f9ace2b295073a531b.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/5894cdd0f4f015fd2305fd42de88b42b.webp 640w, /_zaakiy/images/eb46e429a1dad9b07151d9874338f9af.webp 1080w, /_zaakiy/images/7606f859501604bc1f8add1bc992ada5.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/amenity-photo.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3043,
+      "height": 4096,
+      "src": "/_zaakiy/images/c4ea1daa1ee73c53788ede1f15c04bc7.jpg",
+      "srcSet": "/_zaakiy/images/fe291f049087a7ae1387cb2428241bbf.jpg 640w, /_zaakiy/images/02e1be6b95d207d881ed710fd8317de3.jpg 1080w, /_zaakiy/images/c4ea1daa1ee73c53788ede1f15c04bc7.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/e3dfcd4652336776ade0769ed53637be.avif 640w, /_zaakiy/images/afbd6c5c2586e7d02f20320fa719440d.avif 1080w, /_zaakiy/images/ec5bfdeebe4c0c72bdb3806488acdb1a.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/757e7b9ddc00b923835d698de1688769.webp 640w, /_zaakiy/images/a869b3707d4c371a5fb0dce475e1b3f2.webp 1080w, /_zaakiy/images/cafd5bb2633e6ce551dda3a892ab2b62.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/hero.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2880,
+      "height": 1238,
+      "src": "/_zaakiy/images/59d3f4d82c6affc214f6e20c64c698a0.png",
+      "srcSet": "/_zaakiy/images/c79ac1f07bed039f6dc67046054b8f45.png 640w, /_zaakiy/images/d65606f3bfaf4e95f13e4c295f3fad8c.png 1080w, /_zaakiy/images/59d3f4d82c6affc214f6e20c64c698a0.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/63c66c0a4d42dd0ca2580c4a4971cd65.avif 640w, /_zaakiy/images/01269ff3c8eb805f6f8d53b445c6dcae.avif 1080w, /_zaakiy/images/29d0de9a5728041ab95be3727b5713a4.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/7e0004449809c41c83de180ce1c4c011.webp 640w, /_zaakiy/images/513f4e98ac2cac809285937d9e8c84b1.webp 1080w, /_zaakiy/images/fc9b059774719470c5e024a478a70c17.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/home-automation-left.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3000,
+      "height": 2000,
+      "src": "/_zaakiy/images/9f1653545c3e39434b42ec9acd61358b.png",
+      "srcSet": "/_zaakiy/images/56348b6a2e391d7c1d8ddab7a2dc3a34.png 640w, /_zaakiy/images/29156037054bfd190c773895ba363860.png 1080w, /_zaakiy/images/9f1653545c3e39434b42ec9acd61358b.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d8c1ace0eb2d60d6434dfef5b28e89e2.avif 640w, /_zaakiy/images/b8b1d753b25a7b3f48dbd12b3f90deca.avif 1080w, /_zaakiy/images/0044f78d4aea5e5ea276e018e40cd24b.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/25f703cbe664d11c80b64d6e82f059c4.webp 640w, /_zaakiy/images/a8e14df4f30b7e4fb83cd173057c243b.webp 1080w, /_zaakiy/images/e060ec6c4cab1846d2f9ec168f2738a0.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/home-automation-right.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3000,
+      "height": 2000,
+      "src": "/_zaakiy/images/1a623dcba8c0c29fbe2a502ec83ebc42.png",
+      "srcSet": "/_zaakiy/images/49707581581d8b336948a66543eff7b9.png 640w, /_zaakiy/images/ed10d4e9d0e8497b9e5a833e561e341e.png 1080w, /_zaakiy/images/1a623dcba8c0c29fbe2a502ec83ebc42.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b58baa587cda5d35e6a4fdcd2a7a1f39.avif 640w, /_zaakiy/images/de36e764bacfddb053ba967b9ce1cf19.avif 1080w, /_zaakiy/images/0de8f2ccd11a328a5c66efd09a623e32.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/723035ce4748e4e8c029aa7a4b800222.webp 640w, /_zaakiy/images/446282e7993c32e5c881a5f0a8dd8d04.webp 1080w, /_zaakiy/images/5d68834d09a39982429043ad0dbb353f.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/home-page-mockup.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1760,
+      "height": 3824,
+      "src": "/_zaakiy/images/88c6e7d5c0c91267df3cd047528ad3a4.jpg",
+      "srcSet": "/_zaakiy/images/ea012cf69ae334e1142ebedf6281f400.jpg 640w, /_zaakiy/images/416811d5bd92d86a33145b5405c554df.jpg 1080w, /_zaakiy/images/88c6e7d5c0c91267df3cd047528ad3a4.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/1a3eacaa698ea4b51d381f54cb365684.avif 640w, /_zaakiy/images/2dcd5efa3368eae9365edacf10b9a8c6.avif 1080w, /_zaakiy/images/111c3a13c54812d5f1c850ed03133c78.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/a2e2a09802983921d9eb16ead01161d9.webp 640w, /_zaakiy/images/ae0b3571585677b5ea873e9c4b94e637.webp 1080w, /_zaakiy/images/6b179a002f6aedad19678e35f73cf783.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/home-scroll-mockup.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1760,
+      "height": 3824,
+      "src": "/_zaakiy/images/780c6bd6d338c2df732b95b12237a1ab.jpg",
+      "srcSet": "/_zaakiy/images/5415513505f77476e4ab91af21ef3851.jpg 640w, /_zaakiy/images/9834ed068b58836a4579c9dc64a5e5d8.jpg 1080w, /_zaakiy/images/780c6bd6d338c2df732b95b12237a1ab.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/c65bd1d65620acce0df80ee86122c00d.avif 640w, /_zaakiy/images/ff31f79f9a9af7560c6514934f8e8753.avif 1080w, /_zaakiy/images/c0e6156dd62a18a88ed0714de5b60fbc.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/e2bc9c4c049c1d659a429e2f7b7291a4.webp 640w, /_zaakiy/images/7b0466686290bdcf97e7ab5b7c65eb00.webp 1080w, /_zaakiy/images/fbc7454a27a89f2f7ec67ee8b27cb4b7.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/my-contribution.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1768,
+      "height": 889,
+      "src": "/_zaakiy/images/b9ef1807650c8852ee364903b926c05f.png",
+      "srcSet": "/_zaakiy/images/78562ede3df973f4fac81880d1123cdb.png 640w, /_zaakiy/images/3fa178b3e7fce9dc1f584903dd3b5de5.png 1080w, /_zaakiy/images/b9ef1807650c8852ee364903b926c05f.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/aa26e1a78044003e56af355a2e7cd233.avif 640w, /_zaakiy/images/77be2951b803c9dabaeaa70326ace15f.avif 1080w, /_zaakiy/images/bae0fb66dc2fdb22f6f80f836f772b7f.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/7849f187e7c20e692ecc3f8006a773f3.webp 640w, /_zaakiy/images/1b696f30e624e3752e37317da3537e90.webp 1080w, /_zaakiy/images/2647786c0b25965000c7f679a1a803db.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/overview-lifestyle.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2846,
+      "src": "/_zaakiy/images/88fc3f602e05cf33e4fbc05e05c3950f.jpg",
+      "srcSet": "/_zaakiy/images/467ac880b751bc8bda611bc4d865873b.jpg 640w, /_zaakiy/images/cee286828087db3840b569b40af16afb.jpg 1080w, /_zaakiy/images/88fc3f602e05cf33e4fbc05e05c3950f.jpg 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/753536895c014286675ae003207d3180.avif 640w, /_zaakiy/images/f9f26c83e3baa46adb40bbceaab38751.avif 1080w, /_zaakiy/images/b788479a88a359696b1fef603f556ac8.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/a2b7538b33343f9e3a51682f6a09ee7e.webp 640w, /_zaakiy/images/73d9cd4a2ce3f5cf05a7f82821a1ca1b.webp 1080w, /_zaakiy/images/9ff57f6df7534d54a740d44f0202651d.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/service-requests-mockup.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3000,
+      "height": 4000,
+      "src": "/_zaakiy/images/18b04d4e2ccf3f707b4784a78ba210cf.png",
+      "srcSet": "/_zaakiy/images/735b399622f499156ef9c59c32047498.png 640w, /_zaakiy/images/6002dede1e681a00b54f5bcf5e54932f.png 1080w, /_zaakiy/images/18b04d4e2ccf3f707b4784a78ba210cf.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/ef0608be811341da949a7adc946722b0.avif 640w, /_zaakiy/images/35bf4cad3f75484d0960bbfc3a859ede.avif 1080w, /_zaakiy/images/44692a18460f7c6fb2bc84d015974e2a.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/8cc9c2101c9e65ae5affbe0a1e355352.webp 640w, /_zaakiy/images/d5b54e91fd3a760292db5810342fadce.webp 1080w, /_zaakiy/images/35750ffec337ad31390aba991918b9fa.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/real-estate-community-app/service-requests-photo.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1024,
+      "height": 683,
+      "src": "/_zaakiy/images/94f497e692e817e40bd2fa927b8b0650.png",
+      "srcSet": "/_zaakiy/images/94f497e692e817e40bd2fa927b8b0650.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/52f1a4032d5be975e0cd12b6864ddd77.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/ada4a55209d5c9eccc99d3edaf5fa911.webp 640w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/booth-mockup.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/aa466e9df11389d3876f9093698d96a4.png",
+      "srcSet": "/_zaakiy/images/aa466e9df11389d3876f9093698d96a4.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/04736c9229ab7add3604faeee69848c0.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/0dedec54396a923429cd956f588b879e.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/brand-logo.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1220,
+      "height": 636,
+      "src": "/_zaakiy/images/d84f23c1a21698de8202e3d62f70f69e.png",
+      "srcSet": "/_zaakiy/images/7a8daa41f03122a616f8f114b35694f9.png 640w, /_zaakiy/images/d84f23c1a21698de8202e3d62f70f69e.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/ed2ba5d66f1d5a02b343bc69e7ffbf8a.avif 640w, /_zaakiy/images/f8ab8d6575759b85f1eb0bbddc194779.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/0b8e7fb805c2c155b2b3b4d638ef4d55.webp 640w, /_zaakiy/images/0c3daaf7b75e0ee88937aff58de46aaa.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/contribution.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1220,
+      "height": 715,
+      "src": "/_zaakiy/images/08d3ea5edf5a422d08f1aca98a75fb13.png",
+      "srcSet": "/_zaakiy/images/269a024001696018dfe41cb106591225.png 640w, /_zaakiy/images/08d3ea5edf5a422d08f1aca98a75fb13.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/ada39f62d10b07ff0c7f037ae02e6602.avif 640w, /_zaakiy/images/c5a1dc7b430057f0a0c4b7957b48e209.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/2909c13159b2c00373143e8d8abaac83.webp 640w, /_zaakiy/images/a2f97a05a8e66b5756a76024debd7f5e.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/directory-listing.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/6462448c635295a4e9aa2549163a663e.png",
+      "srcSet": "/_zaakiy/images/6462448c635295a4e9aa2549163a663e.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b65a348e8a233a456dc58c1d50416c93.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/591e533166bf0d8994961779b53ff9d0.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/hero.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1520,
+      "height": 946,
+      "src": "/_zaakiy/images/f022bb7344c5af1364d1c27e4ae8e7b6.png",
+      "srcSet": "/_zaakiy/images/f4d657c364d923f88e1093db91582727.png 640w, /_zaakiy/images/c053a6493de970b3dad0d74129807dfc.png 1080w, /_zaakiy/images/f022bb7344c5af1364d1c27e4ae8e7b6.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a15807e7725aa9403e4de01c1ad9168c.avif 640w, /_zaakiy/images/08648194b92975b5b379f87e3d4abec0.avif 1080w, /_zaakiy/images/62e07cb14713dca8117fd24255d5b70a.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/ce67fb2bd577cbc38171e7cfa0f29f09.webp 640w, /_zaakiy/images/e197199d51f6668c38d5c3f810511ceb.webp 1080w, /_zaakiy/images/e4e73de7f478bf5d2c7d9b79dbb09ce1.webp 1520w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/icon-discover.png": {
+      "schema": "zaakiy.image/1",
+      "width": 110,
+      "height": 110,
+      "src": "/_zaakiy/images/1b0fc391f0ed0a45e0997d2f7a958080.png",
+      "srcSet": "/_zaakiy/images/1b0fc391f0ed0a45e0997d2f7a958080.png 110w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a11c14273bd654c1f3664e9b3eb783f5.avif 110w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b5c2f4c986ee4465aba719ee181f7b26.webp 110w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/icon-explore.png": {
+      "schema": "zaakiy.image/1",
+      "width": 110,
+      "height": 110,
+      "src": "/_zaakiy/images/681c63301728051be34fa1fa13e6664e.png",
+      "srcSet": "/_zaakiy/images/681c63301728051be34fa1fa13e6664e.png 110w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/db3e0914f96abd249881f433cf0052bd.avif 110w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/9dc0156161556b7f9473a771a1798ab6.webp 110w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/icon-roles.png": {
+      "schema": "zaakiy.image/1",
+      "width": 110,
+      "height": 110,
+      "src": "/_zaakiy/images/5d927635f2db473aed643edb72c99860.png",
+      "srcSet": "/_zaakiy/images/5d927635f2db473aed643edb72c99860.png 110w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/739993bc63f841e01f4c9a09cc8c2f7b.avif 110w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/cb30c9cb7dd24a941ab9b6be57c22c14.webp 110w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/mentor-admin-workspaces.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1220,
+      "height": 636,
+      "src": "/_zaakiy/images/3073d10481200c475f86ec7ca23d0c7e.png",
+      "srcSet": "/_zaakiy/images/b59cc0d2da998b19f54d2307c6a00335.png 640w, /_zaakiy/images/3073d10481200c475f86ec7ca23d0c7e.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/76ea9136e8dfc512241cf95ac040a349.avif 640w, /_zaakiy/images/9e96c55869a7b5039b268288c841fc3d.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/797519645b55361ccb104f3f6beed3b6.webp 640w, /_zaakiy/images/eb36b799c5282fd9bd7f43cac01ef11d.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/presentations-engagement.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1220,
+      "height": 636,
+      "src": "/_zaakiy/images/0ee2ebd75d9c70127363de7d52e43bb6.png",
+      "srcSet": "/_zaakiy/images/5acf23da58aa9f1def4ff95f6a34f99b.png 640w, /_zaakiy/images/0ee2ebd75d9c70127363de7d52e43bb6.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/76ad97e7f97e67b4b1ed9c97bbf2b114.avif 640w, /_zaakiy/images/c9b988311c1eaeedf8db7741cdeb52fe.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/7923938fbd66a135fbe3b1845977b6d1.webp 640w, /_zaakiy/images/faf739443f60bf04b451b869600e085f.webp 1080w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/trainee-laptop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/9fac834001b644160d32a45c606ad864.png",
+      "srcSet": "/_zaakiy/images/9fac834001b644160d32a45c606ad864.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a13f1f82cff655930abd40623c420f90.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/29e22d7fb5164cd714f6d13b54d30fb6.webp 586w"
+        }
+      ]
+    },
+    "/assets/case-studies/talent-hub/trainee-profile.png": {
+      "schema": "zaakiy.image/1",
+      "width": 586,
+      "height": 636,
+      "src": "/_zaakiy/images/ce7b7131f2c67938cb7370cfed5d3964.png",
+      "srcSet": "/_zaakiy/images/ce7b7131f2c67938cb7370cfed5d3964.png 586w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/8e21424dd19398883a2487e231afafe9.avif 586w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b7351b6c3a67054b9eafc93f29544631.webp 586w"
+        }
+      ]
+    },
+    "/assets/clients/client-logo-2.png": {
+      "schema": "zaakiy.image/1",
+      "width": 345,
+      "height": 261,
+      "src": "/_zaakiy/images/f9e40c259bf397339b98fb230f9c56ce.png",
+      "srcSet": "/_zaakiy/images/20e000c317031f745fadbdc9ffb9ba30.png 160w, /_zaakiy/images/f9e40c259bf397339b98fb230f9c56ce.png 320w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/6abc125531f61498c7c358887066731a.avif 160w, /_zaakiy/images/28b0d4c71b3b4fa99ed6fe1c3ccbbe04.avif 320w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/4481be903194322f8d219a320065ae71.webp 160w, /_zaakiy/images/3f181186d41ccd1ded55b1e9f42b5183.webp 320w"
+        }
+      ]
+    },
+    "/assets/clients/client-logo-3.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3840,
+      "height": 1267,
+      "src": "/_zaakiy/images/b026aa65150097c022a5d235f438246e.png",
+      "srcSet": "/_zaakiy/images/cf372ce5c1594eded3fb3c8cb54b99ce.png 160w, /_zaakiy/images/b026aa65150097c022a5d235f438246e.png 320w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b4ea34e8b14fa010bfa55f02191f6ac8.avif 160w, /_zaakiy/images/8bdc55d6491f24a489ba8244cfc22c03.avif 320w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b75f827638cff11d36752542cbe33a61.webp 160w, /_zaakiy/images/9e6bddfb48633449899445097bcaa609.webp 320w"
+        }
+      ]
+    },
+    "/assets/clients/client-logo-4.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1024,
+      "height": 1024,
+      "src": "/_zaakiy/images/1d3421ac51b1c07d7e4b52f5c4ee3e4d.png",
+      "srcSet": "/_zaakiy/images/cccc0b90c1e44634fa820c42f4995be8.png 160w, /_zaakiy/images/1d3421ac51b1c07d7e4b52f5c4ee3e4d.png 320w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/56058d75709228a868cfde64bc108146.avif 160w, /_zaakiy/images/9ca6e091f9b6ec3e658ad03c3c2f2231.avif 320w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/57c68b395c64c77ed2fae2da5f23ea80.webp 160w, /_zaakiy/images/5785026d7fa545fa359a2ace78805642.webp 320w"
+        }
+      ]
+    },
+    "/assets/clients/client-logo-5.png": {
+      "schema": "zaakiy.image/1",
+      "width": 500,
+      "height": 144,
+      "src": "/_zaakiy/images/58b28fe14b4bfc05f5182fd0d9f57fd9.png",
+      "srcSet": "/_zaakiy/images/472c7b1150a8f9415d3c251cb6f8d03c.png 160w, /_zaakiy/images/58b28fe14b4bfc05f5182fd0d9f57fd9.png 320w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/2c3d77ce0818298c33dd2ce97b566f1c.avif 160w, /_zaakiy/images/8798833b8f55d71ee8eb45f1175afbf7.avif 320w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/fbc3b24dfa2dd07afad63b2589f1b1b6.webp 160w, /_zaakiy/images/3d3294d82c4254c660351cdb3de4a0ad.webp 320w"
+        }
+      ]
+    },
+    "/assets/clients/client-logo-6.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3840,
+      "height": 2499,
+      "src": "/_zaakiy/images/c09d1ac70ecd7b89720eeb247d8418b4.png",
+      "srcSet": "/_zaakiy/images/0de64796e7c17fca15140013cea49bdc.png 160w, /_zaakiy/images/c09d1ac70ecd7b89720eeb247d8418b4.png 320w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/33bfcf479af5033acc259ba4a18fc4b8.avif 160w, /_zaakiy/images/2024ad18dcf76820addb09cc08fc1c24.avif 320w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/151639a61571285a45fefb780c53d8f5.webp 160w, /_zaakiy/images/6547c734f294e219f8370a3d5c969f9e.webp 320w"
+        }
+      ]
+    },
+    "/assets/clients/client-logo-7.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1024,
+      "height": 374,
+      "src": "/_zaakiy/images/c7d901bf8bb110c11f0e764eac716049.png",
+      "srcSet": "/_zaakiy/images/aca33965f8936626ff5aaa6dc0a29b0e.png 160w, /_zaakiy/images/c7d901bf8bb110c11f0e764eac716049.png 320w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/667e2fd08c8d95f918b56a1075fccab7.avif 160w, /_zaakiy/images/cafe6d4fc31e49356df2512a889c5bf3.avif 320w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/2f7fa9f1452902653279f9f82ce3e7ea.webp 160w, /_zaakiy/images/be1d93c0a0c5e4a1be45dce144ad2b60.webp 320w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-1-dx-transparent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 685,
+      "height": 561,
+      "src": "/_zaakiy/images/d8e61054e9dedead61c48df0e7494172.png",
+      "srcSet": "/_zaakiy/images/acb22ca5f612a1905ec5d3835eded240.png 320w, /_zaakiy/images/23ae4690890b7a3ea5070b14859fbd01.png 480w, /_zaakiy/images/d8e61054e9dedead61c48df0e7494172.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d05f46f341ef5ab63bb2825cbff9462e.avif 320w, /_zaakiy/images/dee68acac3b7df1f19921721c7173a40.avif 480w, /_zaakiy/images/6cbcdf1774da4ea2ece84e9d15fe7bfd.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b2c59884359f07d715b4dd3689ec56af.webp 320w, /_zaakiy/images/a46d65de217af5852f022e9f4c620871.webp 480w, /_zaakiy/images/2608db11b97f592edf8db33b5d627411.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-1-dx.png": {
+      "schema": "zaakiy.image/1",
+      "width": 685,
+      "height": 561,
+      "src": "/_zaakiy/images/52675599575016abe06e968e011c8eb3.png",
+      "srcSet": "/_zaakiy/images/47dfc0da2ba577c1c0c33f8ad17cf5d1.png 320w, /_zaakiy/images/595903e8bfde478f7b7bfa4bd138cee7.png 480w, /_zaakiy/images/52675599575016abe06e968e011c8eb3.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/49b52855a3ef9ee9eaabc329dc8d0d44.avif 320w, /_zaakiy/images/ab02fada8b8378f5bbe31c54562453e2.avif 480w, /_zaakiy/images/da2396bb8a1756741bdfe831346f403b.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/7cf1dc483635539e507b145d5d4ef5c5.webp 320w, /_zaakiy/images/3cb949cb23613f5cc50afb3e14329ec2.webp 480w, /_zaakiy/images/76dcb7f775d529228c923c6c4216ce28.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-2-etihad-transparent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 668,
+      "height": 536,
+      "src": "/_zaakiy/images/8b9e4674a2cfe6ffcb7adc596971b9e5.png",
+      "srcSet": "/_zaakiy/images/5b247c237bf180dde2e99aa54fd24160.png 320w, /_zaakiy/images/f7594b396a7be9fbe863fba36991e6e8.png 480w, /_zaakiy/images/8b9e4674a2cfe6ffcb7adc596971b9e5.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/ff7766dfeda823495a1b4724a44c4d81.avif 320w, /_zaakiy/images/60cdc1a96744a7f167cce98bc379a781.avif 480w, /_zaakiy/images/f33dcb3b7b490ba503d9102a842b2ad7.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/dec896c8f30134e3ac144f6f3552bcbd.webp 320w, /_zaakiy/images/3dd5aa223ba2ea81452876b49d20ffd1.webp 480w, /_zaakiy/images/3d025d807562ffb2df52b243d8b9cb84.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-2-etihad.png": {
+      "schema": "zaakiy.image/1",
+      "width": 668,
+      "height": 536,
+      "src": "/_zaakiy/images/c2e129c30df6013e4eab90be88b88e0d.png",
+      "srcSet": "/_zaakiy/images/4ab177c0a0588c6e510cd0edebfab1b9.png 320w, /_zaakiy/images/4cf6d3649acc53f2039f0299a35f6d0a.png 480w, /_zaakiy/images/c2e129c30df6013e4eab90be88b88e0d.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/21a706eed1bda8bdcc5cfb4da0569504.avif 320w, /_zaakiy/images/5156585a5636b1b72e2d238adb989a3d.avif 480w, /_zaakiy/images/e3f0fe070e086612c24a51c0fb941ad6.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/dca85c1dac04f62cbaa663daeffb8c68.webp 320w, /_zaakiy/images/3ed90d6da92702630dc45b36e8cd419f.webp 480w, /_zaakiy/images/7ee6165cea3136b690afeeb157b98a12.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-3-sobha-transparent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 618,
+      "height": 468,
+      "src": "/_zaakiy/images/e73847c2f4eae3d3132fc85b8be14855.png",
+      "srcSet": "/_zaakiy/images/33e453eff8fba79683fd390636d304ab.png 320w, /_zaakiy/images/e73847c2f4eae3d3132fc85b8be14855.png 480w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/b1172eb0763ae9dccd780353aadc3682.avif 320w, /_zaakiy/images/a5f66062b9483868416c45aa0c5390f7.avif 480w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/4c36c9417bb383763385671b648050e7.webp 320w, /_zaakiy/images/56722d010dafb62e9b92a8a3fa91838c.webp 480w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-3-sobha.png": {
+      "schema": "zaakiy.image/1",
+      "width": 618,
+      "height": 468,
+      "src": "/_zaakiy/images/c145838067bed20a9ccb70ef2c93874e.png",
+      "srcSet": "/_zaakiy/images/298154227a53d15075b2ab8683ef3c00.png 320w, /_zaakiy/images/c145838067bed20a9ccb70ef2c93874e.png 480w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d7d6e034b5281e446f78d71977b2bb09.avif 320w, /_zaakiy/images/ea4631632a4c4481aab3814140288f51.avif 480w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/2c7ce0ba7b4cfb37a634b98da0844b37.webp 320w, /_zaakiy/images/ece14087f2a42ba60fcfdc30aa62dc50.webp 480w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-4-talent-transparent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 669,
+      "height": 539,
+      "src": "/_zaakiy/images/e7463d7e0a5976c5aeed4c902c3b88dd.png",
+      "srcSet": "/_zaakiy/images/7d375fe6569ab099bc4b0d64a6c21170.png 320w, /_zaakiy/images/19cdf070ec201e1044c54c7737a02e49.png 480w, /_zaakiy/images/e7463d7e0a5976c5aeed4c902c3b88dd.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/e505292575b9c9290b7c00a41efb89e6.avif 320w, /_zaakiy/images/c7269a884ef0727e6ef62f141b21a896.avif 480w, /_zaakiy/images/fe4816472682747101c2f1c6563f88f6.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/d949ac2b2445fe0bde477d42f6704a9c.webp 320w, /_zaakiy/images/6757f3cba9b9d1f47b3932cb124e2dcd.webp 480w, /_zaakiy/images/f696af3783f71e9ea37c3867e8f89a24.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-4-talent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 669,
+      "height": 539,
+      "src": "/_zaakiy/images/580c8651db8e3c5b8dce3dfc01095a23.png",
+      "srcSet": "/_zaakiy/images/3eefc774439f88333cb90179b3ad46d0.png 320w, /_zaakiy/images/0b8e9d5eab7be4f33691cd143194311a.png 480w, /_zaakiy/images/580c8651db8e3c5b8dce3dfc01095a23.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/42fca0eae8da813eac3b9913eba329db.avif 320w, /_zaakiy/images/bf13af09a2a9f0d37bcb1a159d90e1a2.avif 480w, /_zaakiy/images/3e631e7766996f5d573ead98531872d7.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/1636a75f1a9e674d2ad6bd789e075594.webp 320w, /_zaakiy/images/6804186d0b20d822a6d6f641561de3a6.webp 480w, /_zaakiy/images/05b7d4d095e19621f9f49ab988b525da.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-5-nest-transparent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 678,
+      "height": 551,
+      "src": "/_zaakiy/images/c94afe025d541a483b628893ee828821.png",
+      "srcSet": "/_zaakiy/images/7d1b0cab8c09b8328f953fe24f0ec35a.png 320w, /_zaakiy/images/f5f8ac7fcf29705fb7ed9b16a15485c3.png 480w, /_zaakiy/images/c94afe025d541a483b628893ee828821.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/72bc52f756e9ee17d804262ea11843fa.avif 320w, /_zaakiy/images/9de1bd3c3193c56b5c4525276f7430a4.avif 480w, /_zaakiy/images/31ff02d22c15c6b53c146330b1eeac20.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/91f8e652c3aebdf1030e921785ea6042.webp 320w, /_zaakiy/images/39a151e6f44b42a0f101f44e3f46c19c.webp 480w, /_zaakiy/images/7d4b5953721a02deb6bb1cc56d2b58d9.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/card-5-nest.png": {
+      "schema": "zaakiy.image/1",
+      "width": 678,
+      "height": 551,
+      "src": "/_zaakiy/images/ff0d82649e8aad80177abe26e3f3601b.png",
+      "srcSet": "/_zaakiy/images/f9908509b60472c508a1eeb33132f93c.png 320w, /_zaakiy/images/7383f4cfc55dd47b2527376352d94716.png 480w, /_zaakiy/images/ff0d82649e8aad80177abe26e3f3601b.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/1ce97f8a34aebbb06adfd5d763e0d113.avif 320w, /_zaakiy/images/8c799ac2dd82c9bb953512f0aa911da2.avif 480w, /_zaakiy/images/033b460b444a0ecbd14bb008576e1adc.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/9843b47731728509078c484f62dcec37.webp 320w, /_zaakiy/images/0d12d7327309fd4062f470fe18d57243.webp 480w, /_zaakiy/images/27668fc825d87571bbc1d1462572d46c.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/hero-dx.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1236,
+      "height": 937,
+      "src": "/_zaakiy/images/1ed8f15a02efbfd16a361cc50de3966f.png",
+      "srcSet": "/_zaakiy/images/a5a4faf12e6d991d386b110b0343abaa.png 320w, /_zaakiy/images/464c996c42605f839ad3c70dc19829f9.png 480w, /_zaakiy/images/1ed8f15a02efbfd16a361cc50de3966f.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/bdf69f085588272953be769ce47858f6.avif 320w, /_zaakiy/images/92a8ac739cdcafdb6bdfdbfc749d76c4.avif 480w, /_zaakiy/images/d01d86dc36e335706f6fdc36c10d8c5b.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/cb3931eff175d822751da91e1a1cdbd7.webp 320w, /_zaakiy/images/c481da18a17536639ef8f63c84e6bb77.webp 480w, /_zaakiy/images/32d6f583381bc5cf637342341d557f0d.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/hero-etihad.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1236,
+      "height": 937,
+      "src": "/_zaakiy/images/e91435cd6cbe77f77af2dc1cca09b4eb.png",
+      "srcSet": "/_zaakiy/images/7cadf65560dfb6293e625e4b15b5fd6b.png 320w, /_zaakiy/images/96b45751ade036e890a2c6924e389ee2.png 480w, /_zaakiy/images/e91435cd6cbe77f77af2dc1cca09b4eb.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/eb11faf0932c66e044c5083b25b649fb.avif 320w, /_zaakiy/images/c69651834365dbcfa19590c99c50e81c.avif 480w, /_zaakiy/images/e902e3e3127753cfadca58a0b5c2f78b.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/d753b712b183d19acdae7e12242f4400.webp 320w, /_zaakiy/images/af1e3f8ceac91830c662166ec9cb84dd.webp 480w, /_zaakiy/images/898500febd48142151cb53d86a02c9bd.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/hero-nest.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1236,
+      "height": 937,
+      "src": "/_zaakiy/images/8578670690f916a887c2aa4fb7548795.png",
+      "srcSet": "/_zaakiy/images/f7ef287bb4f47f3668b20ae08d378e14.png 320w, /_zaakiy/images/fd3e162b7fbeeee0e29fb70100adaaac.png 480w, /_zaakiy/images/8578670690f916a887c2aa4fb7548795.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/106fd5c68a2687e18cb9c1553d1a2ad3.avif 320w, /_zaakiy/images/999d71caa952e929d73df41ac24f3976.avif 480w, /_zaakiy/images/3f2e8409440500fc6e1163942f05be7a.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/9a91036355db2e9ec86c87e818016352.webp 320w, /_zaakiy/images/14b705285b360ea1584134603c7b3529.webp 480w, /_zaakiy/images/acfb0adcf28a6c38936e3eb523ed8d38.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/hero-sobha.jpg": {
+      "schema": "zaakiy.image/1",
+      "width": 1236,
+      "height": 937,
+      "src": "/_zaakiy/images/c538c13728e1df1054c96444ff4e42c0.png",
+      "srcSet": "/_zaakiy/images/468a55396049453edde8039902430ef3.png 320w, /_zaakiy/images/f40c75c6be4f7b99b19056b2c846a737.png 480w, /_zaakiy/images/c538c13728e1df1054c96444ff4e42c0.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a386cb2fb64972ee2d2ca638e4a722a6.avif 320w, /_zaakiy/images/c706ee59be633f13eadcc413c6f04d5a.avif 480w, /_zaakiy/images/6483a572da85ad6999d281d88186defb.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/3388e412c890e8dafdce8d46a9e76afe.webp 320w, /_zaakiy/images/7647b1be761238927e68c53b87e88f9b.webp 480w, /_zaakiy/images/6aff5b35ebb16a6ef9499caaba4c92a9.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/cards/hero-talent.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1236,
+      "height": 937,
+      "src": "/_zaakiy/images/df056e8d295371e02a467f4e7c5b2569.png",
+      "srcSet": "/_zaakiy/images/41915fbe736d82510acd09ff41f02da5.png 320w, /_zaakiy/images/2830def20b8f64ce5139b7436b6147d3.png 480w, /_zaakiy/images/df056e8d295371e02a467f4e7c5b2569.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/9a974b3e78930b2b289194ba91bc1351.avif 320w, /_zaakiy/images/0b3d581a758317aae7d1ffd80659b9ea.avif 480w, /_zaakiy/images/22e03c797546a8f71bd3cafd79305c85.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/2a0fa9ec102ea050f639d604ad28ae53.webp 320w, /_zaakiy/images/a985f459ad750282faab1d31d09f361e.webp 480w, /_zaakiy/images/8fd401840bd209d977e582350218e8f2.webp 640w"
+        }
+      ]
+    },
+    "/assets/hero/hero-collage-cards.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2472,
+      "height": 608,
+      "src": "/_zaakiy/images/c5ba5b9849124f47ef26a408aa299b48.png",
+      "srcSet": "/_zaakiy/images/85ab493171ffc7a1f89300218e388b29.png 640w, /_zaakiy/images/f50ca957cbdd14d5dc07a5ee7644f918.png 1080w, /_zaakiy/images/c5ba5b9849124f47ef26a408aa299b48.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/0316afa9e617943d51956c7630369e36.avif 640w, /_zaakiy/images/b741baf1ed02ddcf2fb1e26a6e163c88.avif 1080w, /_zaakiy/images/b8a78c84cc3788de1af0805ce16c73ca.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/e8c2ca1f2e770dc5a355ccb00c23dd1b.webp 640w, /_zaakiy/images/a177c9971b2fcff39c116b0976a766dc.webp 1080w, /_zaakiy/images/dcb7d58e1480f961a05aa979a7515a25.webp 1520w"
+        }
+      ]
+    },
+    "/assets/hero/hero-showcase-collage.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2472,
+      "height": 608,
+      "src": "/_zaakiy/images/c5ba5b9849124f47ef26a408aa299b48.png",
+      "srcSet": "/_zaakiy/images/85ab493171ffc7a1f89300218e388b29.png 640w, /_zaakiy/images/f50ca957cbdd14d5dc07a5ee7644f918.png 1080w, /_zaakiy/images/c5ba5b9849124f47ef26a408aa299b48.png 1520w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/0316afa9e617943d51956c7630369e36.avif 640w, /_zaakiy/images/b741baf1ed02ddcf2fb1e26a6e163c88.avif 1080w, /_zaakiy/images/b8a78c84cc3788de1af0805ce16c73ca.avif 1520w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/e8c2ca1f2e770dc5a355ccb00c23dd1b.webp 640w, /_zaakiy/images/a177c9971b2fcff39c116b0976a766dc.webp 1080w, /_zaakiy/images/dcb7d58e1480f961a05aa979a7515a25.webp 1520w"
+        }
+      ]
+    },
+    "/assets/hero/khaleel-portrait.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1122,
+      "height": 1402,
+      "src": "/_zaakiy/images/d511973da6975dc0a474322fdc703731.png",
+      "srcSet": "/_zaakiy/images/747f6f29bac3b79a90c00282bab4d07e.png 192w, /_zaakiy/images/a8adb98dcfe77868e68894e3eca3e364.png 440w, /_zaakiy/images/d511973da6975dc0a474322fdc703731.png 640w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/def18c95aecef7bdd61276ef318c2ebc.avif 192w, /_zaakiy/images/7598a727e212ca1fbf5dc9d7c2fca8c6.avif 440w, /_zaakiy/images/edadced00e8406348925754afc290ffa.avif 640w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/6ed1535f37d9da1b50c2db82956c904e.webp 192w, /_zaakiy/images/4903251ebb4c23912eb346a35576be87.webp 440w, /_zaakiy/images/d03a413714eb914a981e768b59a400d4.webp 640w"
+        }
+      ]
+    },
+    "/assets/projects/bourn-hall-bg.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1536,
+      "height": 1024,
+      "src": "/_zaakiy/images/2126121c51cab12a5608ed7ca9a71291.png",
+      "srcSet": "/_zaakiy/images/7a960f4834219c88dc92f842672c3e05.png 480w, /_zaakiy/images/ea0f0556abc7b659a554d12025b2684e.png 768w, /_zaakiy/images/2126121c51cab12a5608ed7ca9a71291.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/983eab6a70dc179d5fdacc73e73117d4.avif 480w, /_zaakiy/images/a336a9779f4ac6cb5531361b016ce1f7.avif 768w, /_zaakiy/images/e8ca15e9e8a3e8945c1af4fb1cc543a8.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/029326ee563ae3ab1a1a2919fdc26e3c.webp 480w, /_zaakiy/images/b55f27e0741a9dfc87b73e5215a744fb.webp 768w, /_zaakiy/images/ff53bd97c41961aea43fdf7382c98122.webp 1080w"
+        }
+      ]
+    },
+    "/assets/projects/bourn-hall-laptop.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2763,
+      "src": "/_zaakiy/images/01c074c7506a50ad0a6d9a8519c8bce6.png",
+      "srcSet": "/_zaakiy/images/9adb4e2cbc7fea0f56cd700b96b8ecc7.png 480w, /_zaakiy/images/d614e0f67a59d8cb1aaeac7a8b17431a.png 768w, /_zaakiy/images/01c074c7506a50ad0a6d9a8519c8bce6.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a9f9e5d856ddecacf36690529081dba9.avif 480w, /_zaakiy/images/ae003cff676f84c8b1db5eea4a7bd09d.avif 768w, /_zaakiy/images/0a00402a7b6f966aff1b75ae6587a2a2.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/da05c2c2e0a9792912d86d8fd2419fce.webp 480w, /_zaakiy/images/23e094b588a2cd901bc5378fa4acb744.webp 768w, /_zaakiy/images/4e9c5a3ab7847ec0eedf68491baf9ccf.webp 1080w"
+        }
+      ]
+    },
+    "/assets/projects/dx-symposium.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 4020,
+      "src": "/_zaakiy/images/dd363e8e56baa3c60f210ff776e9bfb3.png",
+      "srcSet": "/_zaakiy/images/9edeb86c2e44f9cbc48079a83f2d7f8c.png 480w, /_zaakiy/images/3182101de86ff3a5feafea8a79495de1.png 768w, /_zaakiy/images/dd363e8e56baa3c60f210ff776e9bfb3.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/fad8a4b3adf13d9781720e45e35b949d.avif 480w, /_zaakiy/images/b3509cc27637fbb14b1fa4268c66189c.avif 768w, /_zaakiy/images/b437c5169229075a2c33dc078072dd84.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/7b7c7b5964e273cbd09483c288576452.webp 480w, /_zaakiy/images/01231f29e6610b6fddc9cb3d188c50c2.webp 768w, /_zaakiy/images/e5305fa2a3515551ade882a4b8cc0eab.webp 1080w"
+        }
+      ]
+    },
+    "/assets/projects/etihad-po.png": {
+      "schema": "zaakiy.image/1",
+      "width": 2660,
+      "height": 1896,
+      "src": "/_zaakiy/images/332465b46f8faf8e8a3b8be8533e9937.png",
+      "srcSet": "/_zaakiy/images/c288625bdc3510775bc460c3de1053b7.png 480w, /_zaakiy/images/33f36daacef8b1be6f6d4e603e9a7067.png 768w, /_zaakiy/images/332465b46f8faf8e8a3b8be8533e9937.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/f7c7cbe59a97495eaf2197b3577addda.avif 480w, /_zaakiy/images/fe60b517bf2ca4f43940bf698134f18f.avif 768w, /_zaakiy/images/105fea29a0169c8566ea4c40d9f4e2df.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/e9d6740d82e35490e1d7e318650db0eb.webp 480w, /_zaakiy/images/74544282c5e4ef0af70d61142040983d.webp 768w, /_zaakiy/images/0284564cb9d00453ffe2fd22cfd8a5d2.webp 1080w"
+        }
+      ]
+    },
+    "/assets/projects/nest-e-portal.png": {
+      "schema": "zaakiy.image/1",
+      "width": 3740,
+      "height": 2600,
+      "src": "/_zaakiy/images/6b599f4afc31a10d15637ab465360b3a.jpg",
+      "srcSet": "/_zaakiy/images/81222b155c25e74b6e71c894ba644a76.jpg 480w, /_zaakiy/images/b28975c5aa638750ebe247848f1ea978.jpg 768w, /_zaakiy/images/6b599f4afc31a10d15637ab465360b3a.jpg 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/55bf8ef187c31e05b95eac1b7a3a33b1.avif 480w, /_zaakiy/images/47adda9ca4528550e2f7498359603c55.avif 768w, /_zaakiy/images/e902c3efd9852ddba51961e1fb54eab8.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/efe1cf36c9b15455e526783d3043a137.webp 480w, /_zaakiy/images/a8049220675fffec4566cc453ebda0d8.webp 768w, /_zaakiy/images/5e53fdb6d7651109cefc891e738ab4e8.webp 1080w"
+        }
+      ]
+    },
+    "/assets/projects/real-estate-app.png": {
+      "schema": "zaakiy.image/1",
+      "width": 4096,
+      "height": 2846,
+      "src": "/_zaakiy/images/cee286828087db3840b569b40af16afb.jpg",
+      "srcSet": "/_zaakiy/images/d6dd4b712240c884164c19d75d5bc4c6.jpg 480w, /_zaakiy/images/62c767cf272e5a322e8f2af89794c2c7.jpg 768w, /_zaakiy/images/cee286828087db3840b569b40af16afb.jpg 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/22173f9f2df866e3d811555b50b54450.avif 480w, /_zaakiy/images/853f5be66c303b4206f013bff4c83c76.avif 768w, /_zaakiy/images/f9f26c83e3baa46adb40bbceaab38751.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/b4b63823973f1fc59a9ed93dd7f787ec.webp 480w, /_zaakiy/images/3e180219e23a5ae49ee58cb3b964df93.webp 768w, /_zaakiy/images/73d9cd4a2ce3f5cf05a7f82821a1ca1b.webp 1080w"
+        }
+      ]
+    },
+    "/assets/projects/talent-hub.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1520,
+      "height": 946,
+      "src": "/_zaakiy/images/c053a6493de970b3dad0d74129807dfc.png",
+      "srcSet": "/_zaakiy/images/218cc92cb8ab6915a84fffedf3d7ff95.png 480w, /_zaakiy/images/9cd0e7806c5cf6790d4c1e135df16171.png 768w, /_zaakiy/images/c053a6493de970b3dad0d74129807dfc.png 1080w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a85465ae451f8c6bf9b1ff53831be043.avif 480w, /_zaakiy/images/a4eb196c3556c88c5b4a7de6e5a827ab.avif 768w, /_zaakiy/images/08648194b92975b5b379f87e3d4abec0.avif 1080w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/5d12e35d5624e81ebbd220d9f580eace.webp 480w, /_zaakiy/images/fcc4293d96c80c096a80e125e1fa90eb.webp 768w, /_zaakiy/images/e197199d51f6668c38d5c3f810511ceb.webp 1080w"
+        }
+      ]
+    },
+    "/assets/services/service-01-digital.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1536,
+      "height": 1024,
+      "src": "/_zaakiy/images/1a509454ba6b8113ef0c90d689fd807a.png",
+      "srcSet": "/_zaakiy/images/6957e54b1ec6e5c0094fb3876d4df596.png 320w, /_zaakiy/images/1a509454ba6b8113ef0c90d689fd807a.png 600w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/1f5f83a9e8934ec7a679e4f82e054678.avif 320w, /_zaakiy/images/899833887e922aa1dfa74ead581047be.avif 600w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/f2a7826444bbcd79790af609b36bbf22.webp 320w, /_zaakiy/images/f1e6bcdfed8e230bf2c88431fe142bbd.webp 600w"
+        }
+      ]
+    },
+    "/assets/services/service-02-visuals.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1536,
+      "height": 1024,
+      "src": "/_zaakiy/images/e3ed0ac35b573a5b51a34737500245c2.png",
+      "srcSet": "/_zaakiy/images/ca1eedc380b36180ff68227cafdd36fd.png 320w, /_zaakiy/images/e3ed0ac35b573a5b51a34737500245c2.png 600w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d0f06aa69418e159cc636e4cccd0f31a.avif 320w, /_zaakiy/images/c5e3d0ac56ddb448b6aea227a984474f.avif 600w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/389c9c33d91fa068704e0d1d073dd2ef.webp 320w, /_zaakiy/images/3418b93911bbd8c06ccec01c764bc22b.webp 600w"
+        }
+      ]
+    },
+    "/assets/services/service-03-delivery.png": {
+      "schema": "zaakiy.image/1",
+      "width": 1536,
+      "height": 1024,
+      "src": "/_zaakiy/images/af1924581cd7d396d523e8387088adb1.png",
+      "srcSet": "/_zaakiy/images/d050b9c7d6201d7af5dd29355b8b27f2.png 320w, /_zaakiy/images/af1924581cd7d396d523e8387088adb1.png 600w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/d65378da1eafc34c72e7356d3cc347c2.avif 320w, /_zaakiy/images/66a84752ee460171daf017e53e268089.avif 600w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/8c1fd58e15124101723c9066f461b1cf.webp 320w, /_zaakiy/images/a477c181321ec1cd44f8b82d6cf4840f.webp 600w"
+        }
+      ]
+    },
+    "/assets/testimonials/praveen-kumar.png": {
+      "schema": "zaakiy.image/1",
+      "width": 160,
+      "height": 160,
+      "src": "/_zaakiy/images/1de36e0dc54e4e628f680d4439c068d4.png",
+      "srcSet": "/_zaakiy/images/1de36e0dc54e4e628f680d4439c068d4.png 160w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/c49c5ed30ac3bba89a6a6c8a5bc3094d.avif 160w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/0da074068edb3cf4978027f1c98a105e.webp 160w"
+        }
+      ]
+    },
+    "/assets/tools/adobe-express-icon.png": {
+      "schema": "zaakiy.image/1",
+      "width": 960,
+      "height": 926,
+      "src": "/_zaakiy/images/1279be8e08ed0a1f0435962d3b820315.png",
+      "srcSet": "/_zaakiy/images/1279be8e08ed0a1f0435962d3b820315.png 140w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/fa25f272d603a17f0d38a84f66dbfb3e.avif 140w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/23140e0593dbc0fcd120de88ff3e4d7c.webp 140w"
+        }
+      ]
+    },
+    "/assets/tools/claude-icon.png": {
+      "schema": "zaakiy.image/1",
+      "width": 512,
+      "height": 512,
+      "src": "/_zaakiy/images/5d34d151fd2a7626cc65251ce47fd2cb.png",
+      "srcSet": "/_zaakiy/images/5d34d151fd2a7626cc65251ce47fd2cb.png 140w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/a98a8ef23d910849d531153095747608.avif 140w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/96829399f279f66212df30511b215010.webp 140w"
+        }
+      ]
+    },
+    "/assets/tools/tool-purple-icon.png": {
+      "schema": "zaakiy.image/1",
+      "width": 640,
+      "height": 480,
+      "src": "/_zaakiy/images/63e6442fd7e173a341ca3945c42e5514.png",
+      "srcSet": "/_zaakiy/images/63e6442fd7e173a341ca3945c42e5514.png 140w",
+      "sources": [
+        {
+          "type": "image/avif",
+          "srcSet": "/_zaakiy/images/23cdb2e2d07f434528fc11ec5a9ea222.avif 140w"
+        },
+        {
+          "type": "image/webp",
+          "srcSet": "/_zaakiy/images/a239ebf0bd6e3420a5b37e4c108354aa.webp 140w"
+        }
+      ]
+    }
+  }
+}

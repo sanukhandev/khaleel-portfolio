@@ -1,7 +1,7 @@
 import { For } from "@zaakiyjs/core";
 import { SERVICE_ITEMS } from "../../data/portfolio";
 import { messagesSignal } from "../../i18n/locale";
-import { isSafeAssetUrl } from "../ui/SafeImg";
+import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 
 const INDEXED_SERVICES = SERVICE_ITEMS.map((item, idx) => ({
   ...item,
@@ -27,14 +27,15 @@ export function ServicesSection() {
                 class="kp-service-row"
               >
                 <div class="kp-service-thumb">
-                  <img
-                    src="/assets/services/service-web-mobile.png"
+                  <span
+                    class="kp-pic-host"
                     ref={(el) => {
-                      if (el && isSafeAssetUrl(item.image)) {
-                        el.setAttribute("src", item.image);
-                      }
+                      mountZaakiyPicture(el, item.image, {
+                        alt: messagesSignal.value.Home.Services.items[item.key].title,
+                        sizes: "294px",
+                        priority: false,
+                      });
                     }}
-                    alt={messagesSignal.value.Home.Services.items[item.key].title}
                   />
                 </div>
 

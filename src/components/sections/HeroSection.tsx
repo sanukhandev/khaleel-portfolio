@@ -4,6 +4,7 @@ import { animateElement } from "@zaakiyjs/motion";
 import { messagesSignal } from "../../i18n/locale";
 import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
 import { EASE_BLOSSOM, EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
+import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 
 interface ClipBox {
   collapsed: string;
@@ -262,9 +263,15 @@ export function HeroSection() {
               onMouseLeave={handleAvatarLeave}
               class="kp-hero-avatar"
             >
-              <img
-                src="/assets/hero/khaleel-portrait.png"
-                alt={messagesSignal.value.Home.Hero.portraitAlt}
+              <span
+                class="kp-pic-host"
+                ref={(el) => {
+                  mountZaakiyPicture(el, "/assets/hero/khaleel-portrait.png", {
+                    alt: messagesSignal.value.Home.Hero.portraitAlt,
+                    sizes: "96px",
+                    priority: true,
+                  });
+                }}
               />
             </div>
           </div>
@@ -349,7 +356,16 @@ export function HeroSection() {
                 aria-label="DX Symposium"
                 class="kp-hero-card-link"
               >
-                <img src="/assets/hero/cards/hero-dx.png" alt="DX Symposium" />
+                <span
+                  class="kp-pic-host"
+                  ref={(el) => {
+                    mountZaakiyPicture(el, "/assets/hero/cards/hero-dx.png", {
+                      alt: "DX Symposium",
+                      sizes: "(max-width: 1236px) 26vw, 320px",
+                      priority: true,
+                    });
+                  }}
+                />
               </a>
             </div>
 
@@ -368,7 +384,16 @@ export function HeroSection() {
                 aria-label="Etihad PO Management"
                 class="kp-hero-card-link"
               >
-                <img src="/assets/hero/cards/hero-etihad.png" alt="Etihad PO Management" />
+                <span
+                  class="kp-pic-host"
+                  ref={(el) => {
+                    mountZaakiyPicture(el, "/assets/hero/cards/hero-etihad.png", {
+                      alt: "Etihad PO Management",
+                      sizes: "(max-width: 1236px) 26vw, 320px",
+                      priority: true,
+                    });
+                  }}
+                />
               </a>
             </div>
 
@@ -387,7 +412,16 @@ export function HeroSection() {
                 aria-label="Sobha Realty Community App"
                 class="kp-hero-card-link"
               >
-                <img src="/assets/hero/cards/hero-sobha.jpg" alt="Sobha Realty Community App" />
+                <span
+                  class="kp-pic-host"
+                  ref={(el) => {
+                    mountZaakiyPicture(el, "/assets/hero/cards/hero-sobha.jpg", {
+                      alt: "Sobha Realty Community App",
+                      sizes: "(max-width: 1236px) 26vw, 320px",
+                      priority: true,
+                    });
+                  }}
+                />
               </a>
             </div>
 
@@ -406,7 +440,16 @@ export function HeroSection() {
                 aria-label="Talent Hub"
                 class="kp-hero-card-link"
               >
-                <img src="/assets/hero/cards/hero-talent.png" alt="Talent Hub" />
+                <span
+                  class="kp-pic-host"
+                  ref={(el) => {
+                    mountZaakiyPicture(el, "/assets/hero/cards/hero-talent.png", {
+                      alt: "Talent Hub",
+                      sizes: "(max-width: 1236px) 26vw, 320px",
+                      priority: true,
+                    });
+                  }}
+                />
               </a>
             </div>
 
@@ -425,7 +468,16 @@ export function HeroSection() {
                 aria-label="Arada Nest E-Portal"
                 class="kp-hero-card-link"
               >
-                <img src="/assets/hero/cards/hero-nest.png" alt="Arada Nest E-Portal" />
+                <span
+                  class="kp-pic-host"
+                  ref={(el) => {
+                    mountZaakiyPicture(el, "/assets/hero/cards/hero-nest.png", {
+                      alt: "Arada Nest E-Portal",
+                      sizes: "(max-width: 1236px) 26vw, 320px",
+                      priority: true,
+                    });
+                  }}
+                />
               </a>
             </div>
           </div>
@@ -496,7 +548,16 @@ export function HeroSection() {
               }}
               class="kp-hero-overlay-imgwrap"
             >
-              <img src="/assets/hero/khaleel-portrait.png" alt="" />
+              <span
+                class="kp-pic-host"
+                ref={(el) => {
+                  mountZaakiyPicture(el, "/assets/hero/khaleel-portrait.png", {
+                    alt: "",
+                    sizes: "280px",
+                    priority: false,
+                  });
+                }}
+              />
             </div>
           </div>
 

@@ -78,6 +78,11 @@ svg {
   display: block;
 }
 
+.kp-pic-host,
+.kp-pic-host picture {
+  display: contents;
+}
+
 /* RTL Arabic Typography — Almarai Google Font */
 [dir="rtl"] body,
 [dir="rtl"] .kp-body,

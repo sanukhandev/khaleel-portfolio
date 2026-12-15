@@ -3,7 +3,7 @@ import { computed } from "@zaakiyjs/signals";
 import type { ProjectItem } from "../../data/projects";
 import { messagesSignal } from "../../i18n/locale";
 import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
-import { isSafeAssetUrl } from "./SafeImg";
+import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 
 export interface IndexedProject {
   readonly project: ProjectItem;
@@ -49,24 +49,31 @@ export function ProjectCard(props: ProjectCardProps) {
           class="kp-project-thumb"
           style={{ backgroundColor: backingColor.value }}
         >
-          <img
-            src="/assets/projects/sobha-cover.jpg"
+          <span
+            class="kp-pic-host"
             ref={(el) => {
-              const src = projectSig.value.coverImage;
-              if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+              mountZaakiyPicture(el, projectSig.value.coverImage, {
+                alt: titleSignal.value,
+                sizes: "(max-width: 768px) 100vw, 50vw",
+                priority: false,
+                imgClass: "kp-project-img kp-project-img--base",
+              });
             }}
-            alt={titleSignal.value}
-            class="kp-project-img kp-project-img--base"
           />
           <Show when={hasOverlay.value}>
-            <img
-              src="/assets/projects/sobha-cover.jpg"
+            <span
+              class="kp-pic-host"
               ref={(el) => {
-                const src = projectSig.value.overlayImage ?? "";
-                if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+                const overlay = projectSig.value.overlayImage;
+                if (overlay) {
+                  mountZaakiyPicture(el, overlay, {
+                    alt: "",
+                    sizes: "(max-width: 768px) 100vw, 50vw",
+                    priority: false,
+                    imgClass: "kp-project-img kp-project-img--overlay",
+                  });
+                }
               }}
-              alt=""
-              class="kp-project-img kp-project-img--overlay"
             />
           </Show>
         </div>

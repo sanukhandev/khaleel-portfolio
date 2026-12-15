@@ -3,6 +3,7 @@ import { computed, effect, signal } from "@zaakiyjs/signals";
 import { TESTIMONIAL_KEYS } from "../../data/portfolio";
 import { isRtlSignal, messagesSignal } from "../../i18n/locale";
 import { EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
+import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 import { ArrowIcon } from "../ui/ArrowIcon";
 
 const AUTOPLAY_INTERVAL_MS = 6000;
@@ -239,9 +240,19 @@ export function TestimonialsSection() {
                   <div class="kp-testimonial-top">
                     <div class="kp-testimonial-author">
                       <div class="kp-testimonial-avatar">
-                        <img
-                          src="/assets/testimonials/praveen-kumar.png"
-                          alt={messagesSignal.value.Home.Testimonials.items[item.key].name}
+                        <span
+                          class="kp-pic-host"
+                          ref={(el) => {
+                            mountZaakiyPicture(
+                              el,
+                              "/assets/testimonials/praveen-kumar.png",
+                              {
+                                alt: messagesSignal.value.Home.Testimonials.items[item.key].name,
+                                sizes: "80px",
+                                priority: false,
+                              }
+                            );
+                          }}
                         />
                       </div>
 

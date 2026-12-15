@@ -10,7 +10,7 @@ import type { ProjectItem } from "../../data/projects";
 import { localeSignal, messagesSignal, type AppLocale } from "../../i18n/locale";
 import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
 import { ArrowIcon } from "../ui/ArrowIcon";
-import { isSafeAssetUrl } from "../ui/SafeImg";
+import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 
 function pick(text: LocalizedText | undefined, locale: AppLocale): string {
   if (!text) return "";
@@ -45,14 +45,15 @@ function ImageFrame(props: {
             }
             style={{ backgroundColor: bgColor.value }}
           >
-            <img
-              src="/assets/projects/sobha-cover.jpg"
+            <span
+              class="kp-pic-host"
               ref={(el) => {
-                const src = imgSig.value.src;
-                if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+                mountZaakiyPicture(el, imgSig.value.src, {
+                  alt: altText.value,
+                  sizes: "(max-width: 1280px) 100vw, 1520px",
+                  priority: props.priority ?? false,
+                });
               }}
-              alt={altText.value}
-              loading={props.priority ? "eager" : "lazy"}
             />
           </div>
         }
@@ -61,14 +62,15 @@ function ImageFrame(props: {
           class="kp-figure-auto"
           style={{ backgroundColor: bgColor.value }}
         >
-          <img
-            src="/assets/projects/sobha-cover.jpg"
+          <span
+            class="kp-pic-host"
             ref={(el) => {
-              const src = imgSig.value.src;
-              if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+              mountZaakiyPicture(el, imgSig.value.src, {
+                alt: altText.value,
+                sizes: "(max-width: 1280px) 100vw, 1520px",
+                priority: props.priority ?? false,
+              });
             }}
-            alt={altText.value}
-            loading={props.priority ? "eager" : "lazy"}
           />
         </div>
       </Show>
@@ -181,15 +183,20 @@ function CaseStudySectionBlock(props: { readonly entry: () => SectionEntry }) {
                       </span>
                     }
                   >
-                    <img
-                      src="/assets/icons/arrow-right-dark.svg"
+                    <span
+                      class="kp-pic-host"
                       ref={(el) => {
                         const src = entry.item.icon ?? "";
-                        if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+                        if (src) {
+                          mountZaakiyPicture(el, src, {
+                            alt: "",
+                            sizes: "44px",
+                            priority: false,
+                            width: 44,
+                            height: 44,
+                          });
+                        }
                       }}
-                      alt=""
-                      width={44}
-                      height={44}
                     />
                   </Show>
                   <div class="kp-case-head">
@@ -442,15 +449,15 @@ export function CaseStudyRenderer(props: CaseStudyRendererProps) {
           class="kp-case-cover"
           style={{ backgroundColor: study.heroBackingColor ?? "" }}
         >
-          <img
-            src="/assets/projects/sobha-cover.jpg"
+          <span
+            class="kp-pic-host"
             ref={(el) => {
-              if (el && isSafeAssetUrl(study.heroImage)) {
-                el.setAttribute("src", study.heroImage);
-              }
+              mountZaakiyPicture(el, study.heroImage, {
+                alt: heroHeading.value,
+                sizes: "(max-width: 1520px) 100vw, 1520px",
+                priority: true,
+              });
             }}
-            alt={heroHeading.value}
-            loading="eager"
           />
         </div>
       </section>

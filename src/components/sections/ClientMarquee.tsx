@@ -1,6 +1,6 @@
 import { For } from "@zaakiyjs/core";
 import { CLIENT_LOGOS } from "../../data/portfolio";
-import { isSafeAssetUrl } from "../ui/SafeImg";
+import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 
 const OPACITY_MAP: Record<string, string> = {
   "opacity-45": "0.45",
@@ -35,26 +35,19 @@ export function ClientMarquee() {
             <For each={REPEATED_LOGOS} by={(logo) => logo.uid}>
               {(logo) => (
                 <div class="kp-marquee-item">
-                  <img
-                    src="/assets/logos/etihad.png"
+                  <span
+                    class="kp-pic-host"
                     ref={(el) => {
-                      if (el && isSafeAssetUrl(logo.src)) {
-                        el.setAttribute("src", logo.src);
-                      }
+                      mountZaakiyPicture(el, logo.src, {
+                        alt: logo.name,
+                        sizes: "160px",
+                        priority: false,
+                        imgClass: "kp-marquee-logo kp-marquee-logo--contain",
+                        width: logo.width,
+                        height: logo.height,
+                        opacity: logo.opacity,
+                      });
                     }}
-                    alt={logo.name}
-                    width={logo.width}
-                    height={logo.height}
-                    style={{
-                      width: `${logo.width}px`,
-                      height: `${logo.height}px`,
-                      opacity: logo.opacity,
-                    }}
-                    class={
-                      logo.fit === "fill"
-                        ? "kp-marquee-logo kp-marquee-logo--fill"
-                        : "kp-marquee-logo kp-marquee-logo--contain"
-                    }
                   />
                 </div>
               )}
