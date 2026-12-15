@@ -1,9 +1,9 @@
-import { CASE_STUDIES } from "@/data/case-studies";
-import { TOOL_ITEMS } from "@/data/portfolio";
-import { RESUME_CONTEXT } from "@/data/resume-context";
-import type { AppLocale } from "@/i18n/routing";
-import enMessages from "@/messages/en.json";
-import arMessages from "@/messages/ar.json";
+import { CASE_STUDIES } from "../data/case-studies";
+import { TOOL_ITEMS } from "../data/portfolio";
+import { RESUME_CONTEXT } from "../data/resume-context";
+import type { AppLocale } from "../i18n/locale";
+import enMessages from "../messages/en.json";
+import arMessages from "../messages/ar.json";
 
 interface ChatDocument {
   title: string;

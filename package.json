@@ -2,29 +2,42 @@
   "name": "khaleel-portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "framer-motion": "^15.0.2",
-    "next": "16.5.1",
-    "next-intl": "^4.17.2",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "tailwind-merge": "^3.7.3"
+    "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
+    "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz",
+    "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz",
+    "@zaakiyjs/router": "file:.zaakiy-packages/zaakiyjs-router-0.1.0-beta.0.tgz",
+    "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz",
+    "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@types/node": "^22.0.0",
+    "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz",
+    "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz",
+    "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz",
+    "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz",
+    "typescript": "5.9.3",
+    "vite": "6.4.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
+      "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz",
+      "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz",
+      "@zaakiyjs/router": "file:.zaakiy-packages/zaakiyjs-router-0.1.0-beta.0.tgz",
+      "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz",
+      "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz",
+      "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz",
+      "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz",
+      "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz",
+      "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz"
+    }
   }
 }

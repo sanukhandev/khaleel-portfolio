@@ -1,53 +1,60 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { SERVICE_ITEMS } from "@/data/portfolio";
-import { FadeIn } from "@/components/motion/FadeIn";
+import { For } from "@zaakiyjs/core";
+import { SERVICE_ITEMS } from "../../data/portfolio";
+import { messagesSignal } from "../../i18n/locale";
+import { isSafeAssetUrl } from "../ui/SafeImg";
+
+const INDEXED_SERVICES = SERVICE_ITEMS.map((item, idx) => ({
+  ...item,
+  delayMs: idx * 80,
+}));
 
 export function ServicesSection() {
-  const t = useTranslations("Home.Services");
-
   return (
-    <section className="w-full pb-20 lg:pb-[150px]">
-      <div className="container-portfolio">
-        <FadeIn className="mb-14 lg:mb-[84px]">
-          <h2 className="font-display text-[38px] sm:text-[50px] lg:text-[62px] font-normal leading-[1.05] tracking-[-0.64px] text-black">
-            {t("title")}
+    <section class="kp-services">
+      <div class="kp-container">
+        <div data-reveal="true" class="kp-section-head">
+          <h2 class="kp-section-title">
+            {messagesSignal.value.Home.Services.title}
           </h2>
-        </FadeIn>
+        </div>
 
-        <div className="border-t border-hairline">
-          {SERVICE_ITEMS.map((item, idx) => (
-            <FadeIn
-              key={item.key}
-              delay={idx * 0.08}
-              className="group flex flex-col gap-8 border-b border-hairline py-10 lg:flex-row lg:items-center lg:justify-between lg:py-[54px] lg:pe-10"
-            >
-              <div className="relative h-[200px] w-full max-w-[294px] shrink-0 overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={t(`items.${item.key}.title`)}
-                  fill
-                  sizes="294px"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                />
-              </div>
+        <div class="kp-services-list">
+          <For each={INDEXED_SERVICES} by={(item) => item.key}>
+            {(item) => (
+              <div
+                data-reveal="true"
+                data-reveal-delay={item.delayMs}
+                class="kp-service-row"
+              >
+                <div class="kp-service-thumb">
+                  <img
+                    src="/assets/services/service-web-mobile.png"
+                    ref={(el) => {
+                      if (el && isSafeAssetUrl(item.image)) {
+                        el.setAttribute("src", item.image);
+                      }
+                    }}
+                    alt={messagesSignal.value.Home.Services.items[item.key].title}
+                  />
+                </div>
 
-              <div className="flex flex-1 flex-col gap-6 sm:flex-row sm:items-start lg:max-w-[1107px] lg:gap-[54px]">
-                <span className="w-[68px] shrink-0 font-display text-[36px] lg:text-[48px] font-semibold leading-[1.12] tracking-[-0.64px] text-black">
-                  {t(`items.${item.key}.number`)}
-                </span>
+                <div class="kp-service-body">
+                  <span class="kp-service-num">
+                    {messagesSignal.value.Home.Services.items[item.key].number}
+                  </span>
 
-                <div className="flex flex-col gap-5 lg:gap-8 tracking-[-0.64px]">
-                  <h3 className="font-display text-[22px] lg:text-[24px] font-semibold leading-[1.4] text-black">
-                    {t(`items.${item.key}.title`)}
-                  </h3>
-                  <p className="font-sans text-[16px] lg:text-[18px] font-normal leading-[32px] text-ink-body">
-                    {t(`items.${item.key}.description`)}
-                  </p>
+                  <div class="kp-service-text">
+                    <h3 class="kp-service-title">
+                      {messagesSignal.value.Home.Services.items[item.key].title}
+                    </h3>
+                    <p class="kp-service-desc">
+                      {messagesSignal.value.Home.Services.items[item.key].description}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </FadeIn>
-          ))}
+            )}
+          </For>
         </div>
       </div>
     </section>

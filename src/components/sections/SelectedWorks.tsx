@@ -1,52 +1,44 @@
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { FEATURED_PROJECTS } from "@/data/projects";
-import { ProjectCard } from "@/components/ui/ProjectCard";
-import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { FadeIn } from "@/components/motion/FadeIn";
+import { For } from "@zaakiyjs/core";
+import { FEATURED_PROJECTS } from "../../data/projects";
+import { messagesSignal } from "../../i18n/locale";
+import { handleNavClick } from "../../router/app-router";
+import { ProjectCard } from "../ui/ProjectCard";
+import { ArrowIcon } from "../ui/ArrowIcon";
+
+const INDEXED_FEATURED = FEATURED_PROJECTS.map((project, index) => ({
+  project,
+  index,
+}));
 
 export function SelectedWorks() {
-  const t = useTranslations("Home.SelectedWorks");
-  const tWorks = useTranslations("Works.items");
-
   return (
-    <section id="selected-works" className="w-full scroll-mt-24">
-      <div className="border-t border-hairline" />
+    <section id="selected-works" class="kp-works-section">
+      <div class="kp-divider" />
 
-      <div className="container-portfolio pt-16 lg:pt-[84px] pb-20 lg:pb-[100px]">
-        {/* Section Header */}
-        <FadeIn className="mb-14 lg:mb-[84px] flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="font-display text-[38px] sm:text-[50px] lg:text-[62px] font-normal leading-[1.05] tracking-[-0.64px] text-black">
-            {t("title")}
+      <div class="kp-container kp-works-inner">
+        <div data-reveal="true" class="kp-section-head">
+          <h2 class="kp-section-title">
+            {messagesSignal.value.Home.SelectedWorks.title}
           </h2>
 
-          <Link
+          <a
             href="/works"
-            className="group inline-flex items-center gap-2 font-display text-[16px] font-semibold leading-[22px] tracking-[-0.64px] text-black transition-opacity hover:opacity-70"
+            onClick={(e) => handleNavClick(e, "/works")}
+            class="kp-see-all"
           >
-            <span>{t("seeAll")}</span>
-            <ArrowIcon
-              variant="dark"
-              className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-            />
-          </Link>
-        </FadeIn>
+            <span>{messagesSignal.value.Home.SelectedWorks.seeAll}</span>
+            <ArrowIcon variant="dark" />
+          </a>
+        </div>
 
-        {/* 2x2 Featured Grid */}
-        <div className="grid grid-cols-1 gap-x-[39px] gap-y-16 md:grid-cols-2 lg:gap-y-[100px]">
-          {FEATURED_PROJECTS.map((project, idx) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              title={tWorks(`${project.slug}.title`)}
-              category={tWorks(`${project.slug}.category`)}
-              index={idx}
-            />
-          ))}
+        <div class="kp-projects-grid">
+          <For each={INDEXED_FEATURED} by={(item) => item.project.slug}>
+            {(item) => <ProjectCard entry={() => item} />}
+          </For>
         </div>
       </div>
 
-      <div className="border-b border-hairline" />
+      <div class="kp-divider" />
     </section>
   );
 }

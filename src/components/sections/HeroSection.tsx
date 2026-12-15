@@ -1,132 +1,9 @@
-"use client";
-
-import { useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { EASE_EDITORIAL } from "@/lib/motion";
-
-const EASE_BLOSSOM: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-const HERO_CARDS = [
-  {
-    id: "dx",
-    href: "/works/dx-symposium",
-    src: "/assets/hero/cards/hero-dx.png",
-    alt: "DX Symposium",
-    style: { left: "1%", top: "6%", width: "24.8%" },
-    zClass: "z-10 hover:z-40",
-    rotate: -9,
-    initial: { opacity: 0, x: 180, y: 120, rotate: 0, scale: 0.74 },
-    delay: 0.46,
-  },
-  {
-    id: "etihad",
-    href: "/works/etihad-po-management",
-    src: "/assets/hero/cards/hero-etihad.png",
-    alt: "Etihad PO Management",
-    style: { left: "17.5%", top: "14%", width: "24.8%" },
-    zClass: "z-20 hover:z-40",
-    rotate: -6,
-    initial: { opacity: 0, x: 95, y: 105, rotate: 0, scale: 0.8 },
-    delay: 0.34,
-  },
-  {
-    id: "sobha",
-    href: "/works/real-estate-community-app",
-    src: "/assets/hero/cards/hero-sobha.jpg",
-    alt: "Sobha Realty Community App",
-    style: { left: "37.6%", top: "24%", width: "24.8%" },
-    zClass: "z-30 hover:z-40",
-    rotate: 0,
-    initial: { opacity: 0, x: 0, y: 90, rotate: 0, scale: 0.84 },
-    delay: 0.22,
-  },
-  {
-    id: "talent",
-    href: "/works/talent-hub",
-    src: "/assets/hero/cards/hero-talent.png",
-    alt: "Talent Hub",
-    style: { left: "57.7%", top: "14%", width: "24.8%" },
-    zClass: "z-20 hover:z-40",
-    rotate: 6,
-    initial: { opacity: 0, x: -95, y: 105, rotate: 0, scale: 0.8 },
-    delay: 0.34,
-  },
-  {
-    id: "nest",
-    href: "/works/nest-e-portal",
-    src: "/assets/hero/cards/hero-nest.png",
-    alt: "Arada Nest E-Portal",
-    style: { left: "74.2%", top: "6%", width: "24.8%" },
-    zClass: "z-10 hover:z-40",
-    rotate: 9,
-    initial: { opacity: 0, x: -180, y: 120, rotate: 0, scale: 0.74 },
-    delay: 0.46,
-  },
-] as const;
-
-function SubtleWordReveal({
-  text,
-  delayStart = 0,
-  stagger = 0.04,
-  className,
-}: {
-  text: string;
-  delayStart?: number;
-  stagger?: number;
-  className?: string;
-}) {
-  const words = text.trim().split(/\s+/);
-
-  return (
-    <>
-      {words.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          className="inline-block overflow-hidden align-baseline pb-[0.12em] -mb-[0.12em] me-[0.22em] last:me-0"
-        >
-          <motion.span
-            className={`inline-block ${className ?? ""}`}
-            initial={{ y: "100%", opacity: 0 }}
-            animate={{ y: "0%", opacity: 1 }}
-            transition={{
-              duration: 0.6,
-              delay: delayStart + idx * stagger,
-              ease: EASE_EDITORIAL,
-            }}
-          >
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </>
-  );
-}
-
-function StaticWords({
-  text,
-  className,
-}: {
-  text: string;
-  className?: string;
-}) {
-  const words = text.trim().split(/\s+/);
-
-  return (
-    <>
-      {words.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          className="inline-block overflow-hidden align-baseline pb-[0.12em] -mb-[0.12em] me-[0.22em] last:me-0"
-        >
-          <span className={`inline-block ${className ?? ""}`}>{word}</span>
-        </span>
-      ))}
-    </>
-  );
-}
+import { For, onMount, Show } from "@zaakiyjs/core";
+import { computed, signal } from "@zaakiyjs/signals";
+import { animateElement } from "@zaakiyjs/motion";
+import { messagesSignal } from "../../i18n/locale";
+import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
+import { EASE_BLOSSOM, EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
 
 interface ClipBox {
   collapsed: string;
@@ -137,42 +14,79 @@ interface ClipBox {
   cardHeight: number;
 }
 
+interface WordItem {
+  readonly id: string;
+  readonly word: string;
+  readonly delayMs: number;
+}
+
+function splitWords(
+  text: string,
+  prefix: string,
+  delayStartMs: number,
+  staggerMs: number
+): WordItem[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  return trimmed.split(/\s+/).map((word, idx) => ({
+    id: `${prefix}-${idx}-${word}`,
+    word,
+    delayMs: Math.round(delayStartMs + idx * staggerMs),
+  }));
+}
+
 export function HeroSection() {
-  const t = useTranslations("Home.Hero");
-  const [avatarExpanded, setAvatarExpanded] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const avatarSlotRef = useRef<HTMLDivElement>(null);
-  const [clipBox, setClipBox] = useState<ClipBox | null>(null);
+  const avatarExpanded = signal(false);
+  const clipBox = signal<ClipBox | null>(null);
 
-  const greetingText = t("greeting");
-  const startText = t("statementStart").trim();
-  const highlightText = t("statementHighlight").trim();
-  const endText = t("statementEnd").trim();
+  let sectionEl: HTMLElement | null = null;
+  let avatarSlotEl: HTMLDivElement | null = null;
+  let highlighterEl: HTMLSpanElement | null = null;
+  let scrollIndicatorEl: HTMLAnchorElement | null = null;
+  const cardEls: Record<string, HTMLDivElement | null> = {};
 
-  const startWordCount = startText ? startText.split(/\s+/).length : 0;
-  const highlightWordCount = highlightText
-    ? highlightText.split(/\s+/).length
-    : 0;
+  const greetingWords = computed(() =>
+    splitWords(messagesSignal.value.Home.Hero.greeting, "g", 40, 60)
+  );
+  const startWords = computed(() =>
+    splitWords(messagesSignal.value.Home.Hero.statementStart, "s", 250, 40)
+  );
+  const highlightWords = computed(() => {
+    const startCount = startWords.value.length;
+    const baseDelay = 250 + startCount * 40;
+    return splitWords(
+      messagesSignal.value.Home.Hero.statementHighlight,
+      "h",
+      baseDelay,
+      40
+    );
+  });
+  const endWords = computed(() => {
+    const startCount = startWords.value.length;
+    const hlCount = highlightWords.value.length;
+    const baseDelay = 250 + (startCount + hlCount) * 40;
+    return splitWords(
+      messagesSignal.value.Home.Hero.statementEnd,
+      "e",
+      baseDelay,
+      40
+    );
+  });
 
-  const statementBaseDelay = 0.25;
-  const wordStagger = 0.04;
-  const highlightDelay = statementBaseDelay + startWordCount * wordStagger;
-  const endDelay = highlightDelay + highlightWordCount * wordStagger;
+  const hasStartText = computed(() => startWords.value.length > 0);
+  const hasEndText = computed(() => endWords.value.length > 0);
 
   const measureClipBox = () => {
-    const section = sectionRef.current;
-    const slot = avatarSlotRef.current;
-    if (!section || !slot) return;
+    if (!sectionEl || !avatarSlotEl) return;
 
-    const sRect = section.getBoundingClientRect();
-    const aRect = slot.getBoundingClientRect();
+    const sRect = sectionEl.getBoundingClientRect();
+    const aRect = avatarSlotEl.getBoundingClientRect();
 
     const slotTop = Math.max(0, aRect.top - sRect.top);
     const slotLeft = Math.max(0, aRect.left - sRect.left);
     const slotRight = Math.max(0, sRect.right - aRect.right);
     const slotBottom = Math.max(0, sRect.bottom - aRect.bottom);
 
-    // Enlarged portrait card centered right on the avatar slot (compact, not full height)
     const cardW = Math.min(280, sRect.width * 0.72);
     const cardH = Math.min(340, sRect.height - 32);
     const centerX = slotLeft + aRect.width / 2;
@@ -189,287 +103,453 @@ export function HeroSection() {
     const expRight = Math.max(16, sRect.width - (expLeft + cardW));
     const expBottom = Math.max(16, sRect.height - (expTop + cardH));
 
-    setClipBox({
+    clipBox.value = {
       collapsed: `inset(${slotTop}px ${slotRight}px ${slotBottom}px ${slotLeft}px round 17.6px)`,
       expanded: `inset(${expTop}px ${expRight}px ${expBottom}px ${expLeft}px round 22px)`,
       cardLeft: expLeft,
       cardTop: expTop,
       cardWidth: cardW,
       cardHeight: cardH,
-    });
+    };
   };
 
-  useLayoutEffect(() => {
+  onMount(() => {
     measureClipBox();
     window.addEventListener("resize", measureClipBox);
-    return () => window.removeEventListener("resize", measureClipBox);
-  }, []);
+
+    if (!prefersReducedMotion()) {
+      if (avatarSlotEl) {
+        animateElement(avatarSlotEl, {
+          keyframes: [
+            { opacity: 0, transform: "scale(0.94)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          duration: 600,
+          delay: 200,
+          easing: EASE_EDITORIAL,
+          fill: "both",
+          reducedMotion: "respect",
+        });
+      }
+
+      if (highlighterEl) {
+        const hlDelay = 250 + startWords.value.length * 40 + 80;
+        animateElement(highlighterEl, {
+          keyframes: [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+          duration: 720,
+          delay: hlDelay,
+          easing: EASE_EDITORIAL,
+          fill: "both",
+          reducedMotion: "respect",
+        });
+      }
+
+      if (sectionEl) {
+        const wordEls = sectionEl.querySelectorAll<HTMLElement>("[data-hero-word]");
+        wordEls.forEach((el) => {
+          const delayMs = Number(el.dataset.heroDelay ?? "0") || 0;
+          animateElement(el, {
+            keyframes: [
+              { opacity: 0, transform: "translateY(100%)" },
+              { opacity: 1, transform: "translateY(0%)" },
+            ],
+            duration: 600,
+            delay: delayMs,
+            easing: EASE_EDITORIAL,
+            fill: "both",
+            reducedMotion: "respect",
+          });
+        });
+      }
+
+      const cardConfigs = [
+        { id: "dx", from: "translate(180px, 120px) rotate(0deg) scale(0.74)", to: "translate(0px, 0px) rotate(-9deg) scale(1)", delay: 460 },
+        { id: "etihad", from: "translate(95px, 105px) rotate(0deg) scale(0.8)", to: "translate(0px, 0px) rotate(-6deg) scale(1)", delay: 340 },
+        { id: "sobha", from: "translate(0px, 90px) rotate(0deg) scale(0.84)", to: "translate(0px, 0px) rotate(0deg) scale(1)", delay: 220 },
+        { id: "talent", from: "translate(-95px, 105px) rotate(0deg) scale(0.8)", to: "translate(0px, 0px) rotate(6deg) scale(1)", delay: 340 },
+        { id: "nest", from: "translate(-180px, 120px) rotate(0deg) scale(0.74)", to: "translate(0px, 0px) rotate(9deg) scale(1)", delay: 460 },
+      ];
+
+      for (const cfg of cardConfigs) {
+        const el = cardEls[cfg.id];
+        if (!el) continue;
+        animateElement(el, {
+          keyframes: [
+            { opacity: 0, transform: cfg.from },
+            { opacity: 1, transform: cfg.to },
+          ],
+          duration: 950,
+          delay: cfg.delay,
+          easing: EASE_BLOSSOM,
+          fill: "backwards",
+          reducedMotion: "respect",
+        });
+      }
+
+      if (scrollIndicatorEl) {
+        animateElement(scrollIndicatorEl, {
+          keyframes: [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0px)" },
+          ],
+          duration: 650,
+          delay: 720,
+          easing: EASE_EDITORIAL,
+          fill: "both",
+          reducedMotion: "respect",
+        });
+      }
+    }
+
+    return () => {
+      window.removeEventListener("resize", measureClipBox);
+    };
+  });
 
   const handleAvatarEnter = () => {
     measureClipBox();
-    setAvatarExpanded(true);
+    avatarExpanded.value = true;
   };
+
+  const handleAvatarLeave = () => {
+    avatarExpanded.value = false;
+  };
+
+  const overlayClipPath = computed(() => {
+    const box = clipBox.value;
+    if (!box) return "inset(0px)";
+    return avatarExpanded.value ? box.expanded : box.collapsed;
+  });
+
+  const overlayOpacity = computed(() => (avatarExpanded.value ? "1" : "0"));
+  const frameLeft = computed(() => (clipBox.value ? `${clipBox.value.cardLeft}px` : "0px"));
+  const frameTop = computed(() => (clipBox.value ? `${clipBox.value.cardTop}px` : "0px"));
+  const frameWidth = computed(() => (clipBox.value ? `${clipBox.value.cardWidth}px` : "0px"));
+  const frameHeight = computed(() => (clipBox.value ? `${clipBox.value.cardHeight}px` : "0px"));
+  const overlayImgTransform = computed(() => (avatarExpanded.value ? "scale(1)" : "scale(1.08)"));
 
   return (
     <section
-      ref={sectionRef}
-      className="relative w-full overflow-hidden pt-14 pb-10 lg:pt-[110px] lg:pb-14"
+      ref={(el) => {
+        sectionEl = el;
+      }}
+      class="kp-hero"
     >
-      {/* Base Layer: Normal Solid Hero Text & Content (never moves, never changes color outside image) */}
-      <div className="container-portfolio relative z-10 flex flex-col items-center">
-        {/* Heading + Portrait Avatar */}
-        <div className="flex max-w-[1146px] flex-col items-center gap-6 text-center">
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <h1 className="font-display text-[44px] sm:text-[62px] lg:text-[80px] font-medium leading-[1.05] tracking-[-2.48px] text-ink">
-              <SubtleWordReveal
-                text={greetingText}
-                delayStart={0.04}
-                stagger={0.06}
-              />
+      <div class="kp-container kp-hero-inner">
+        <div class="kp-hero-copy">
+          <div class="kp-hero-title-row">
+            <h1 class="kp-hero-h1">
+              <For each={greetingWords.value} by={(item) => item.id}>
+                {(item) => (
+                  <span class="kp-word-mask">
+                    <span
+                      data-hero-word="true"
+                      data-hero-delay={item.delayMs}
+                      class="kp-word-inner"
+                    >
+                      {item.word}
+                    </span>
+                  </span>
+                )}
+              </For>
             </h1>
 
-            {/* Fixed 96×96 Avatar Slot & Hover Trigger */}
-            <motion.div
-              ref={avatarSlotRef}
+            <div
+              ref={(el) => {
+                avatarSlotEl = el;
+              }}
               onMouseEnter={handleAvatarEnter}
-              onMouseLeave={() => setAvatarExpanded(false)}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: EASE_EDITORIAL }}
-              className="relative z-30 size-[68px] sm:size-[84px] lg:size-[96px] shrink-0 overflow-hidden rounded-[17.6px] cursor-pointer"
+              onMouseLeave={handleAvatarLeave}
+              class="kp-hero-avatar"
             >
-              <Image
+              <img
                 src="/assets/hero/khaleel-portrait.png"
-                alt={t("portraitAlt")}
-                fill
-                priority
-                sizes="96px"
-                className="object-cover"
+                alt={messagesSignal.value.Home.Hero.portraitAlt}
               />
-            </motion.div>
+            </div>
           </div>
 
-          <p className="font-sans text-[28px] sm:text-[42px] lg:text-[62px] font-normal leading-[1.2] lg:leading-[74px] tracking-[-1.2px] lg:tracking-[-2.48px] text-ink-muted">
-            {startText && (
-              <span className="me-[0.22em]">
-                <SubtleWordReveal
-                  text={startText}
-                  delayStart={statementBaseDelay}
-                  stagger={wordStagger}
-                />
+          <p class="kp-hero-statement">
+            <Show when={hasStartText.value}>
+              <span class="kp-hero-gap">
+                <For each={startWords.value} by={(item) => item.id}>
+                  {(item) => (
+                    <span class="kp-word-mask">
+                      <span
+                        data-hero-word="true"
+                        data-hero-delay={item.delayMs}
+                        class="kp-word-inner"
+                      >
+                        {item.word}
+                      </span>
+                    </span>
+                  )}
+                </For>
               </span>
-            )}
-            <span className="relative me-[0.22em] inline-block overflow-hidden px-2.5 py-0 lg:px-3.5 lg:py-0.5 leading-[1.12] align-baseline">
-              {/* Directional Crimson Highlighter Fill: L->R in EN, R->L in AR */}
-              <motion.span
-                aria-hidden="true"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{
-                  duration: 0.72,
-                  delay: highlightDelay + 0.08,
-                  ease: EASE_EDITORIAL,
+            </Show>
+
+            <span class="kp-hero-badge">
+              <span
+                ref={(el) => {
+                  highlighterEl = el;
                 }}
-                className="pointer-events-none absolute inset-0 origin-left rtl:origin-right bg-brand-crimson"
+                aria-hidden="true"
+                class="kp-hero-badge-bg"
               />
-              <span className="relative z-10 whitespace-nowrap text-white">
-                <SubtleWordReveal
-                  text={highlightText}
-                  delayStart={highlightDelay}
-                  stagger={wordStagger}
-                  className="text-white"
-                />
+              <span class="kp-hero-badge-text">
+                <For each={highlightWords.value} by={(item) => item.id}>
+                  {(item) => (
+                    <span class="kp-word-mask">
+                      <span
+                        data-hero-word="true"
+                        data-hero-delay={item.delayMs}
+                        class="kp-word-inner"
+                      >
+                        {item.word}
+                      </span>
+                    </span>
+                  )}
+                </For>
               </span>
             </span>
-            {endText && (
-              <SubtleWordReveal
-                text={endText}
-                delayStart={endDelay}
-                stagger={wordStagger}
-              />
-            )}
+
+            <Show when={hasEndText.value}>
+              <For each={endWords.value} by={(item) => item.id}>
+                {(item) => (
+                  <span class="kp-word-mask">
+                    <span
+                      data-hero-word="true"
+                      data-hero-delay={item.delayMs}
+                      class="kp-word-inner"
+                    >
+                      {item.word}
+                    </span>
+                  </span>
+                )}
+              </For>
+            </Show>
           </p>
         </div>
 
         {/* 5 Individual Figma Project Cards — Bottom-Up Flower Blossom Fan */}
-        <div dir="ltr" className="mt-14 lg:mt-[100px] w-full max-w-[1236px]">
-          <div className="relative aspect-[1236/304] w-full">
-            {HERO_CARDS.map((card) => (
-              <motion.div
-                key={card.id}
-                style={{
-                  ...card.style,
-                  transformOrigin: "bottom center",
+        <div dir="ltr" class="kp-hero-fan-wrap">
+          <div class="kp-hero-fan">
+            <div
+              ref={(el) => {
+                cardEls.dx = el;
+              }}
+              class="kp-hero-card kp-hero-card--dx"
+            >
+              <a
+                href="/works/dx-symposium"
+                ref={(el) => {
+                  if (el) el.setAttribute("href", buildLocalizedHref("/works/dx-symposium"));
                 }}
-                initial={card.initial}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                  y: 0,
-                  rotate: card.rotate,
-                  scale: 1,
-                }}
-                whileHover={{
-                  y: -12,
-                  scale: 1.04,
-                  transition: { duration: 0.35, ease: EASE_EDITORIAL },
-                }}
-                transition={{
-                  duration: 0.95,
-                  delay: card.delay,
-                  ease: EASE_BLOSSOM,
-                }}
-                className={`absolute aspect-[4/3] ${card.zClass}`}
+                onClick={(e) => handleNavClick(e, "/works/dx-symposium")}
+                aria-label="DX Symposium"
+                class="kp-hero-card-link"
               >
-                <Link
-                  href={card.href}
-                  aria-label={card.alt}
-                  className="relative block size-full overflow-hidden rounded-[12px] md:rounded-[18px]"
-                >
-                  <Image
-                    src={card.src}
-                    alt={card.alt}
-                    fill
-                    priority
-                    sizes="(max-width: 1236px) 26vw, 320px"
-                    className="object-cover"
-                  />
-                </Link>
-              </motion.div>
-            ))}
+                <img src="/assets/hero/cards/hero-dx.png" alt="DX Symposium" />
+              </a>
+            </div>
+
+            <div
+              ref={(el) => {
+                cardEls.etihad = el;
+              }}
+              class="kp-hero-card kp-hero-card--etihad"
+            >
+              <a
+                href="/works/etihad-po-management"
+                ref={(el) => {
+                  if (el) el.setAttribute("href", buildLocalizedHref("/works/etihad-po-management"));
+                }}
+                onClick={(e) => handleNavClick(e, "/works/etihad-po-management")}
+                aria-label="Etihad PO Management"
+                class="kp-hero-card-link"
+              >
+                <img src="/assets/hero/cards/hero-etihad.png" alt="Etihad PO Management" />
+              </a>
+            </div>
+
+            <div
+              ref={(el) => {
+                cardEls.sobha = el;
+              }}
+              class="kp-hero-card kp-hero-card--sobha"
+            >
+              <a
+                href="/works/real-estate-community-app"
+                ref={(el) => {
+                  if (el) el.setAttribute("href", buildLocalizedHref("/works/real-estate-community-app"));
+                }}
+                onClick={(e) => handleNavClick(e, "/works/real-estate-community-app")}
+                aria-label="Sobha Realty Community App"
+                class="kp-hero-card-link"
+              >
+                <img src="/assets/hero/cards/hero-sobha.jpg" alt="Sobha Realty Community App" />
+              </a>
+            </div>
+
+            <div
+              ref={(el) => {
+                cardEls.talent = el;
+              }}
+              class="kp-hero-card kp-hero-card--talent"
+            >
+              <a
+                href="/works/talent-hub"
+                ref={(el) => {
+                  if (el) el.setAttribute("href", buildLocalizedHref("/works/talent-hub"));
+                }}
+                onClick={(e) => handleNavClick(e, "/works/talent-hub")}
+                aria-label="Talent Hub"
+                class="kp-hero-card-link"
+              >
+                <img src="/assets/hero/cards/hero-talent.png" alt="Talent Hub" />
+              </a>
+            </div>
+
+            <div
+              ref={(el) => {
+                cardEls.nest = el;
+              }}
+              class="kp-hero-card kp-hero-card--nest"
+            >
+              <a
+                href="/works/nest-e-portal"
+                ref={(el) => {
+                  if (el) el.setAttribute("href", buildLocalizedHref("/works/nest-e-portal"));
+                }}
+                onClick={(e) => handleNavClick(e, "/works/nest-e-portal")}
+                aria-label="Arada Nest E-Portal"
+                class="kp-hero-card-link"
+              >
+                <img src="/assets/hero/cards/hero-nest.png" alt="Arada Nest E-Portal" />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Exact Figma Mouse Scroll Indicator (Node 115:62) — 24px below cards */}
-        <motion.a
+        {/* Exact Figma Mouse Scroll Indicator (Node 115:62) */}
+        <a
+          ref={(el) => {
+            scrollIndicatorEl = el;
+          }}
           href="#selected-works"
-          aria-label={t("scrollDown")}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.72, ease: EASE_EDITORIAL }}
-          className="group mt-6 inline-flex items-center justify-center transition-opacity duration-300 hover:opacity-70"
+          aria-label={messagesSignal.value.Home.Hero.scrollDown}
+          class="kp-scroll-link"
         >
-          <div className="relative h-[88px] w-[35px]">
+          <div class="kp-scroll-box">
             <img
               src="/assets/icons/scroll-mouse-body.svg"
               alt=""
               aria-hidden="true"
-              className="absolute left-[28%] top-[20%] h-[32%] w-[44%] object-contain"
+              class="kp-scroll-body"
             />
-            <motion.img
+            <img
               src="/assets/icons/scroll-mouse-wheel.svg"
               alt=""
               aria-hidden="true"
-              className="absolute left-1/2 top-[29%] h-[4.5px] w-[2px] -translate-x-1/2 object-contain"
-              animate={{
-                y: [0, 8, 0],
-                opacity: [1, 0.25, 1],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: EASE_EDITORIAL,
-              }}
+              class="kp-scroll-wheel"
             />
-            <motion.img
+            <img
               src="/assets/icons/scroll-chevron.svg"
               alt=""
               aria-hidden="true"
-              className="absolute left-[27%] top-[73%] h-[9%] w-[46%] object-contain"
-              animate={{
-                y: [0, 4, 0],
-                opacity: [0.3, 0.85, 0.3],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: EASE_EDITORIAL,
-              }}
+              class="kp-scroll-chev-1"
             />
-            <motion.img
+            <img
               src="/assets/icons/scroll-chevron.svg"
               alt=""
               aria-hidden="true"
-              className="absolute left-[27%] top-[86%] h-[9%] w-[46%] object-contain"
-              animate={{
-                y: [0, 4, 0],
-                opacity: [0.15, 0.55, 0.15],
-              }}
-              transition={{
-                duration: 2,
-                delay: 0.22,
-                repeat: Infinity,
-                ease: EASE_EDITORIAL,
-              }}
+              class="kp-scroll-chev-2"
             />
           </div>
-        </motion.a>
+        </a>
       </div>
 
-      {/* Clipped Enlarged Portrait Card + Pixel-Exact White-Outline Text ONLY inside the card bounds */}
-      {clipBox && (
-        <motion.div
+      {/* Clipped Enlarged Portrait Card + White-Outline Text Clone */}
+      <Show when={clipBox.value !== null}>
+        <div
           aria-hidden="true"
-          initial={false}
-          animate={{
-            clipPath: avatarExpanded ? clipBox.expanded : clipBox.collapsed,
-            opacity: avatarExpanded ? 1 : 0,
+          style={{
+            clipPath: overlayClipPath.value,
+            opacity: overlayOpacity.value,
+            transition: `clip-path 650ms ${EASE_EDITORIAL}, opacity 650ms ${EASE_EDITORIAL}`,
           }}
-          transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
-          className="pointer-events-none absolute inset-0 z-20"
+          class="kp-hero-overlay"
         >
-          {/* Portrait Image fitted directly to the card frame (no section-wide over-zoom) */}
           <div
             style={{
-              left: clipBox.cardLeft,
-              top: clipBox.cardTop,
-              width: clipBox.cardWidth,
-              height: clipBox.cardHeight,
+              left: frameLeft.value,
+              top: frameTop.value,
+              width: frameWidth.value,
+              height: frameHeight.value,
             }}
-            className="absolute overflow-hidden"
+            class="kp-hero-overlay-frame"
           >
-            <motion.div
-              animate={{ scale: avatarExpanded ? 1 : 1.08 }}
-              transition={{ duration: 0.75, ease: EASE_EDITORIAL }}
-              className="relative size-full"
+            <div
+              style={{
+                transform: overlayImgTransform.value,
+                transition: `transform 750ms ${EASE_EDITORIAL}`,
+              }}
+              class="kp-hero-overlay-imgwrap"
             >
-              <Image
-                src="/assets/hero/khaleel-portrait.png"
-                alt=""
-                fill
-                sizes="(max-width: 768px) 86vw, 440px"
-                className="object-cover object-top"
-              />
-            </motion.div>
+              <img src="/assets/hero/khaleel-portrait.png" alt="" />
+            </div>
           </div>
 
-          {/* Exact-Position White-Outlined Text Clone (clipped strictly to the portrait card) */}
-          <div className="container-portfolio relative z-10 flex flex-col items-center pt-14 lg:pt-[110px]">
-            <div className="flex max-w-[1146px] flex-col items-center gap-6 text-center">
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                <div className="font-display text-[44px] sm:text-[62px] lg:text-[80px] font-medium leading-[1.05] tracking-[-2.48px] text-transparent [-webkit-text-stroke:1.25px_#ffffff] lg:[-webkit-text-stroke:1.75px_#ffffff]">
-                  <StaticWords text={greetingText} />
+          <div class="kp-container kp-hero-overlay-copy">
+            <div class="kp-hero-copy">
+              <div class="kp-hero-title-row">
+                <div class="kp-hero-h1 kp-outline-h1">
+                  <For each={greetingWords.value} by={(item) => item.id}>
+                    {(item) => (
+                      <span class="kp-word-mask">
+                        <span class="kp-word-inner">{item.word}</span>
+                      </span>
+                    )}
+                  </For>
                 </div>
-                <div className="size-[68px] sm:size-[84px] lg:size-[96px] shrink-0" />
+                <div class="kp-hero-avatar" />
               </div>
 
-              <div className="font-sans text-[28px] sm:text-[42px] lg:text-[62px] font-normal leading-[1.2] lg:leading-[74px] tracking-[-1.2px] lg:tracking-[-2.48px] text-transparent [-webkit-text-stroke:1.25px_#ffffff] lg:[-webkit-text-stroke:1.5px_#ffffff]">
-                {startText && (
-                  <span className="me-[0.22em]">
-                    <StaticWords text={startText} />
+              <div class="kp-hero-statement kp-outline-stmt">
+                <Show when={hasStartText.value}>
+                  <span class="kp-hero-gap">
+                    <For each={startWords.value} by={(item) => item.id}>
+                      {(item) => (
+                        <span class="kp-word-mask">
+                          <span class="kp-word-inner">{item.word}</span>
+                        </span>
+                      )}
+                    </For>
                   </span>
-                )}
-                <span className="relative me-[0.22em] inline-block px-2.5 py-0 lg:px-3.5 lg:py-0.5 leading-[1.12] align-baseline">
-                  <span className="whitespace-nowrap">
-                    <StaticWords text={highlightText} />
-                  </span>
+                </Show>
+                <span class="kp-hero-badge">
+                  <For each={highlightWords.value} by={(item) => item.id}>
+                    {(item) => (
+                      <span class="kp-word-mask">
+                        <span class="kp-word-inner">{item.word}</span>
+                      </span>
+                    )}
+                  </For>
                 </span>
-                {endText && <StaticWords text={endText} />}
+                <Show when={hasEndText.value}>
+                  <For each={endWords.value} by={(item) => item.id}>
+                    {(item) => (
+                      <span class="kp-word-mask">
+                        <span class="kp-word-inner">{item.word}</span>
+                      </span>
+                    )}
+                  </For>
+                </Show>
               </div>
             </div>
           </div>
-        </motion.div>
-      )}
+        </div>
+      </Show>
     </section>
   );
 }

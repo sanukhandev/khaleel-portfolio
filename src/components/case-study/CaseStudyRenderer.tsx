@@ -1,493 +1,536 @@
-"use client";
-
-import Image from "next/image";
-import { FadeIn } from "@/components/motion/FadeIn";
-import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { Link } from "@/i18n/navigation";
+import { For, Show } from "@zaakiyjs/core";
+import { computed } from "@zaakiyjs/signals";
 import type {
   CaseStudyData,
   CaseStudyImage,
+  CaseStudySection,
   LocalizedText,
-} from "@/data/case-studies/types";
-import type { ProjectItem } from "@/data/projects";
-import { cn } from "@/lib/cn";
+} from "../../data/case-studies/types";
+import type { ProjectItem } from "../../data/projects";
+import { localeSignal, messagesSignal, type AppLocale } from "../../i18n/locale";
+import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
+import { ArrowIcon } from "../ui/ArrowIcon";
+import { isSafeAssetUrl } from "../ui/SafeImg";
 
-type LocaleKey = "en" | "ar";
-
-function pick(text: LocalizedText | undefined, locale: LocaleKey): string {
+function pick(text: LocalizedText | undefined, locale: AppLocale): string {
   if (!text) return "";
   return text[locale] || text.en;
 }
 
-function ImageFrame({
-  image,
-  locale,
-  priority = false,
-}: {
-  image: CaseStudyImage;
-  locale: LocaleKey;
-  priority?: boolean;
+function ImageFrame(props: {
+  readonly image: () => CaseStudyImage;
+  readonly priority?: boolean;
 }) {
-  const aspectClass =
-    image.aspect === "tall"
-      ? "aspect-[4/5]"
-      : image.aspect === "square"
-        ? "aspect-square"
-        : image.aspect === "standard"
-          ? "aspect-[4/3]"
-          : image.aspect === "auto"
-            ? "aspect-auto"
-            : "aspect-[16/10]";
-
-  if (image.aspect === "auto") {
-    return (
-      <figure className="flex flex-col gap-3">
-        <div
-          className="w-full overflow-hidden border border-hairline/60"
-          style={image.bgColor ? { backgroundColor: image.bgColor } : undefined}
-        >
-          <img
-            src={image.src}
-            alt={pick(image.alt, locale)}
-            className="h-auto w-full object-contain"
-            loading={priority ? "eager" : "lazy"}
-          />
-        </div>
-        {image.caption && (
-          <figcaption className="font-sans text-sm text-ink-body">
-            {pick(image.caption, locale)}
-          </figcaption>
-        )}
-      </figure>
-    );
-  }
+  const imgSig = computed(() => props.image());
+  const altText = computed(() => pick(imgSig.value.alt, localeSignal.value));
+  const captionText = computed(() => pick(imgSig.value.caption, localeSignal.value));
+  const isAuto = computed(() => imgSig.value.aspect === "auto");
+  const hasCaption = computed(() => Boolean(imgSig.value.caption));
+  const bgColor = computed(() => imgSig.value.bgColor ?? "");
 
   return (
-    <figure className="flex flex-col gap-3">
-      <div
-        className={cn(
-          "relative w-full overflow-hidden border border-hairline/50",
-          aspectClass
-        )}
-        style={image.bgColor ? { backgroundColor: image.bgColor } : undefined}
+    <figure class="kp-figure">
+      <Show
+        when={isAuto.value}
+        fallback={
+          <div
+            class={
+              imgSig.value.aspect === "tall"
+                ? "kp-figure-frame kp-figure-frame--tall"
+                : imgSig.value.aspect === "square"
+                  ? "kp-figure-frame kp-figure-frame--square"
+                  : imgSig.value.aspect === "standard"
+                    ? "kp-figure-frame kp-figure-frame--standard"
+                    : "kp-figure-frame kp-figure-frame--wide"
+            }
+            style={{ backgroundColor: bgColor.value }}
+          >
+            <img
+              src="/assets/projects/sobha-cover.jpg"
+              ref={(el) => {
+                const src = imgSig.value.src;
+                if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+              }}
+              alt={altText.value}
+              loading={props.priority ? "eager" : "lazy"}
+            />
+          </div>
+        }
       >
-        <Image
-          src={image.src}
-          alt={pick(image.alt, locale)}
-          fill
-          priority={priority}
-          sizes="(max-width: 1280px) 100vw, 1520px"
-          className="object-cover"
-        />
-      </div>
-      {image.caption && (
-        <figcaption className="font-sans text-sm text-ink-body">
-          {pick(image.caption, locale)}
-        </figcaption>
-      )}
+        <div
+          class="kp-figure-auto"
+          style={{ backgroundColor: bgColor.value }}
+        >
+          <img
+            src="/assets/projects/sobha-cover.jpg"
+            ref={(el) => {
+              const src = imgSig.value.src;
+              if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+            }}
+            alt={altText.value}
+            loading={props.priority ? "eager" : "lazy"}
+          />
+        </div>
+      </Show>
+      <Show when={hasCaption.value}>
+        <figcaption class="kp-figcaption">{captionText.value}</figcaption>
+      </Show>
     </figure>
   );
 }
 
-interface CaseStudyRendererProps {
-  study: CaseStudyData;
-  locale: LocaleKey;
-  nextProject: ProjectItem;
-  nextProjectTitle: string;
-  labels: {
-    backToWorks: string;
-    nextProject: string;
-    viewLive: string;
-  };
+interface SectionEntry {
+  readonly id: string;
+  readonly section: CaseStudySection;
+  readonly accentColor: string;
 }
 
-export function CaseStudyRenderer({
-  study,
-  locale,
-  nextProject,
-  nextProjectTitle,
-  labels,
-}: CaseStudyRendererProps) {
-  return (
-    <article className="flex flex-col gap-20 lg:gap-[100px] pt-14 lg:pt-[140px] pb-20 lg:pb-[120px]">
-      {/* 1. Hero Header + Full Cover */}
-      <section className="container-editorial flex flex-col gap-12 lg:gap-16">
-        <FadeIn className="flex flex-col gap-6">
-          <Link
-            href="/works"
-            className="inline-flex w-fit items-center gap-2 font-display text-sm font-semibold text-ink-body transition-colors hover:text-black"
+function CaseStudySectionBlock(props: { readonly entry: () => SectionEntry }) {
+  const sec = props.entry().section;
+  const accentColor = props.entry().accentColor;
+
+  if (sec.type === "text-block") {
+    const eyebrowText = computed(() => pick(sec.eyebrow, localeSignal.value));
+    const headingText = computed(() => pick(sec.heading, localeSignal.value));
+    const paragraphs = sec.paragraphs.map((p, idx) => ({ id: idx, p }));
+    const highlights = (sec.highlights ?? []).map((h, idx) => ({ id: idx, h }));
+    const secImage = sec.image;
+
+    return (
+      <section class="kp-editorial kp-case-sec">
+        <div class="kp-case-narrow kp-case-sec-stack">
+          <div data-reveal="true" class="kp-case-head">
+            <Show when={Boolean(sec.eyebrow)}>
+              <span class="kp-case-eyebrow">{eyebrowText.value}</span>
+            </Show>
+            <h2 class="kp-case-h2">{headingText.value}</h2>
+          </div>
+
+          <div
+            data-reveal="true"
+            data-reveal-delay={60}
+            class="kp-case-paragraphs"
           >
-            <ArrowIcon variant="dark" direction="backward" className="size-4" />
-            <span>{labels.backToWorks}</span>
-          </Link>
+            <For each={paragraphs} by={(item) => item.id}>
+              {(item) => <p>{item.p[localeSignal.value]}</p>}
+            </For>
+          </div>
 
-          <h1 className="font-display text-[36px] sm:text-[50px] xl:text-[62px] font-normal leading-[1.13] tracking-[-2.48px] text-black">
-            {pick(study.heroHeading, locale)}
-          </h1>
-          <p className="font-sans text-[18px] lg:text-[24px] font-normal leading-[32px] tracking-[-0.64px] text-ink-body">
-            {pick(study.heroSubtitle, locale)}
-          </p>
-        </FadeIn>
+          <Show when={highlights.length > 0}>
+            <div
+              data-reveal="true"
+              data-reveal-delay={100}
+              class="kp-case-highlights"
+            >
+              <For each={highlights} by={(item) => item.id}>
+                {(item) => (
+                  <div class="kp-case-highlight-card">
+                    {item.h[localeSignal.value]}
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
 
-        <FadeIn
-          delay={0.1}
-          className="relative aspect-[1520/946] w-full overflow-hidden"
-          style={
-            study.heroBackingColor
-              ? { backgroundColor: study.heroBackingColor }
-              : undefined
-          }
+          <Show when={Boolean(secImage)}>
+            <div data-reveal="true" data-reveal-delay={120}>
+              {secImage && <ImageFrame image={() => secImage} />}
+            </div>
+          </Show>
+        </div>
+      </section>
+    );
+  }
+
+  if (sec.type === "pillars") {
+    const headingText = computed(() => pick(sec.heading, localeSignal.value));
+    const introText = computed(() => pick(sec.intro, localeSignal.value));
+    const items = sec.items.map((item, idx) => ({
+      id: idx,
+      num: `0${idx + 1}`,
+      delayMs: idx * 80,
+      item,
+    }));
+
+    return (
+      <section class="kp-editorial kp-case-sec">
+        <div class="kp-case-narrow kp-case-sec-stack kp-case-sec-stack--lg">
+          <div data-reveal="true" class="kp-case-head">
+            <h2 class="kp-case-h2">{headingText.value}</h2>
+            <Show when={Boolean(sec.intro)}>
+              <p class="kp-case-paragraphs">{introText.value}</p>
+            </Show>
+          </div>
+
+          <div class="kp-case-grid-3">
+            <For each={items} by={(entry) => entry.id}>
+              {(entry) => (
+                <div
+                  data-reveal="true"
+                  data-reveal-delay={entry.delayMs}
+                  class="kp-case-pillar"
+                >
+                  <Show
+                    when={Boolean(entry.item.icon)}
+                    fallback={
+                      <span
+                        class="kp-service-num"
+                        style={{ color: accentColor }}
+                      >
+                        {entry.num}
+                      </span>
+                    }
+                  >
+                    <img
+                      src="/assets/icons/arrow-right-dark.svg"
+                      ref={(el) => {
+                        const src = entry.item.icon ?? "";
+                        if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+                      }}
+                      alt=""
+                      width={44}
+                      height={44}
+                    />
+                  </Show>
+                  <div class="kp-case-head">
+                    <h3 class="kp-project-title">
+                      {entry.item.title[localeSignal.value]}
+                    </h3>
+                    <p class="kp-service-desc">
+                      {entry.item.description[localeSignal.value]}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </For>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (sec.type === "showcase") {
+    const headingText = computed(() => pick(sec.heading, localeSignal.value));
+    const descText = computed(() => pick(sec.description, localeSignal.value));
+    const steps = (sec.steps ?? []).map((step, idx) => ({
+      id: idx,
+      num: step.number || `0${idx + 1}`,
+      delayMs: idx * 60,
+      step,
+    }));
+    const images = sec.images.map((img, idx) => ({
+      id: idx,
+      delayMs: (idx % 2) * 80,
+      img,
+    }));
+
+    return (
+      <section class="kp-editorial kp-case-sec">
+        <div class="kp-case-wide kp-case-sec-stack kp-case-sec-stack--lg">
+          <div data-reveal="true" class="kp-case-narrow kp-case-head">
+            <h2 class="kp-case-h2">{headingText.value}</h2>
+            <Show when={Boolean(sec.description)}>
+              <p class="kp-case-paragraphs">{descText.value}</p>
+            </Show>
+          </div>
+
+          <Show when={steps.length > 0}>
+            <div class="kp-case-narrow kp-case-grid-3">
+              <For each={steps} by={(entry) => entry.id}>
+                {(entry) => (
+                  <div
+                    data-reveal="true"
+                    data-reveal-delay={entry.delayMs}
+                    class="kp-case-step"
+                  >
+                    <span class="kp-case-eyebrow">{entry.num}</span>
+                    <h3 class="kp-project-title">
+                      {entry.step.title[localeSignal.value]}
+                    </h3>
+                    <p class="kp-service-desc">
+                      {entry.step.description[localeSignal.value]}
+                    </p>
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
+
+          <div
+            class={
+              sec.columns === 2
+                ? "kp-case-images kp-case-images--2"
+                : "kp-case-images"
+            }
+          >
+            <For each={images} by={(entry) => entry.id}>
+              {(entry) => (
+                <div data-reveal="true" data-reveal-delay={entry.delayMs}>
+                  <ImageFrame image={() => entry.img} />
+                </div>
+              )}
+            </For>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (sec.type === "visual-language") {
+    const headingText = computed(() => pick(sec.heading, localeSignal.value));
+    const descText = computed(() => pick(sec.description, localeSignal.value));
+    const videoLabel = computed(() =>
+      pick(sec.videoPlaceholderLabel, localeSignal.value)
+    );
+    const palette = sec.palette ?? [];
+    const images = sec.images.map((img, idx) => ({
+      id: idx,
+      delayMs: idx * 80,
+      img,
+    }));
+
+    return (
+      <section class="kp-editorial kp-case-sec">
+        <div class="kp-case-wide kp-case-sec-stack kp-case-sec-stack--lg">
+          <div data-reveal="true" class="kp-case-narrow kp-case-head">
+            <h2 class="kp-case-h2">{headingText.value}</h2>
+            <Show when={Boolean(sec.description)}>
+              <p class="kp-case-paragraphs">{descText.value}</p>
+            </Show>
+          </div>
+
+          <Show when={palette.length > 0}>
+            <div data-reveal="true" class="kp-case-narrow kp-palette-grid">
+              <For each={palette} by={(swatch) => swatch.hex}>
+                {(swatch) => (
+                  <div class="kp-swatch">
+                    <div
+                      class="kp-swatch-color"
+                      style={{ backgroundColor: swatch.hex }}
+                    />
+                    <div class="kp-swatch-info">
+                      <span>{swatch.name}</span>
+                      <span class="kp-swatch-hex">{swatch.hex}</span>
+                    </div>
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
+
+          <Show when={images.length > 0}>
+            <div class="kp-case-images">
+              <For each={images} by={(entry) => entry.id}>
+                {(entry) => (
+                  <div data-reveal="true" data-reveal-delay={entry.delayMs}>
+                    <ImageFrame image={() => entry.img} />
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
+
+          <Show when={Boolean(sec.videoPlaceholderLabel)}>
+            <div data-reveal="true" class="kp-case-narrow kp-video-placeholder">
+              <span>{videoLabel.value}</span>
+            </div>
+          </Show>
+        </div>
+      </section>
+    );
+  }
+
+  // learnings
+  const headingText = computed(() => pick(sec.heading, localeSignal.value));
+  const paragraphs = sec.paragraphs.map((p, idx) => ({ id: idx, p }));
+  const bullets = (sec.bullets ?? []).map((b, idx) => ({ id: idx, b }));
+
+  return (
+    <section class="kp-editorial kp-case-sec">
+      <div class="kp-case-narrow kp-case-sec-stack">
+        <div data-reveal="true">
+          <h2 class="kp-case-h2">{headingText.value}</h2>
+        </div>
+        <div
+          data-reveal="true"
+          data-reveal-delay={60}
+          class="kp-case-paragraphs"
         >
-          <Image
-            src={study.heroImage}
-            alt={pick(study.heroHeading, locale)}
-            fill
-            priority
-            sizes="(max-width: 1520px) 100vw, 1520px"
-            className="object-cover"
+          <For each={paragraphs} by={(item) => item.id}>
+            {(item) => <p>{item.p[localeSignal.value]}</p>}
+          </For>
+        </div>
+        <Show when={bullets.length > 0}>
+          <ul class="kp-bullets">
+            <For each={bullets} by={(item) => item.id}>
+              {(item) => (
+                <li class="kp-bullet-item">
+                  <span
+                    class="kp-bullet-dot"
+                    style={{ backgroundColor: accentColor }}
+                  />
+                  <span>{item.b[localeSignal.value]}</span>
+                </li>
+              )}
+            </For>
+          </ul>
+        </Show>
+      </div>
+    </section>
+  );
+}
+
+export interface CaseStudyEntry {
+  readonly slug: string;
+  readonly study: CaseStudyData;
+  readonly nextProject: ProjectItem;
+}
+
+export interface CaseStudyRendererProps {
+  readonly entry: () => CaseStudyEntry;
+}
+
+export function CaseStudyRenderer(props: CaseStudyRendererProps) {
+  const study = props.entry().study;
+  const nextProject = props.entry().nextProject;
+
+  const heroHeading = computed(() =>
+    pick(study.heroHeading, localeSignal.value)
+  );
+  const heroSubtitle = computed(() =>
+    pick(study.heroSubtitle, localeSignal.value)
+  );
+  const overview = computed(() => pick(study.overview, localeSignal.value));
+  const liveText = computed(
+    () =>
+      pick(study.liveLabel, localeSignal.value) ||
+      messagesSignal.value.CaseStudy.viewLive
+  );
+  const nextProjectTitle = computed(
+    () => messagesSignal.value.Works.items[nextProject.slug].title
+  );
+
+  const metadataRows = study.metadata.map((row, idx) => ({ id: idx, row }));
+  const indexedSections: SectionEntry[] = study.sections.map((section, idx) => ({
+    id: `${study.slug}-${idx}`,
+    section,
+    accentColor: study.accentColor,
+  }));
+  const nextPath = `/works/${nextProject.slug}`;
+
+  return (
+    <article class="kp-case">
+      {/* 1. Hero Header + Full Cover */}
+      <section class="kp-editorial kp-case-hero">
+        <div data-reveal="true" class="kp-case-head">
+          <a
+            href="/works"
+            onClick={(e) => handleNavClick(e, "/works")}
+            class="kp-back-link"
+          >
+            <ArrowIcon variant="dark" direction="backward" size="sm" />
+            <span>{messagesSignal.value.CaseStudy.backToWorks}</span>
+          </a>
+
+          <h1 class="kp-about-h1">{heroHeading.value}</h1>
+          <p class="kp-case-subtitle">{heroSubtitle.value}</p>
+        </div>
+
+        <div
+          data-reveal="true"
+          data-reveal-delay={100}
+          class="kp-case-cover"
+          style={{ backgroundColor: study.heroBackingColor ?? "" }}
+        >
+          <img
+            src="/assets/projects/sobha-cover.jpg"
+            ref={(el) => {
+              if (el && isSafeAssetUrl(study.heroImage)) {
+                el.setAttribute("src", study.heroImage);
+              }
+            }}
+            alt={heroHeading.value}
+            loading="eager"
           />
-        </FadeIn>
+        </div>
       </section>
 
-      {/* 2. Overview & Metadata Table (matches Figma px-[350px] split) */}
-      <section className="container-editorial">
-        <div className="mx-auto flex max-w-[1220px] flex-col gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
-          <FadeIn className="flex max-w-[540px] flex-col items-start gap-10">
-            <p className="font-sans text-[20px] lg:text-[24px] font-normal leading-[34px] tracking-[-0.64px] text-black">
-              {pick(study.overview, locale)}
-            </p>
-            {study.liveUrl ? (
+      {/* 2. Overview & Metadata Table */}
+      <section class="kp-editorial">
+        <div class="kp-case-narrow kp-case-overview-split">
+          <div data-reveal="true" class="kp-case-overview-left">
+            <p class="kp-case-overview-lead">{overview.value}</p>
+            <Show
+              when={Boolean(study.liveUrl)}
+              fallback={
+                <span class="kp-live-btn">
+                  <span>{liveText.value}</span>
+                  <ArrowIcon variant="dark" />
+                </span>
+              }
+            >
               <a
-                href={study.liveUrl}
+                href="https://example.com"
+                ref={(el) => {
+                  const url = study.liveUrl;
+                  if (el && url && url.startsWith("https://")) {
+                    el.setAttribute("href", url);
+                  }
+                }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-[4px] border border-hairline px-5 py-3 font-display text-[16px] font-semibold tracking-[-0.64px] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+                class="kp-live-btn kp-live-btn--link"
               >
-                <span>{pick(study.liveLabel, locale) || labels.viewLive}</span>
-                <ArrowIcon
-                  variant="dark"
-                  className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:invert"
-                />
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 rounded-[4px] border border-hairline px-5 py-3 font-display text-[16px] font-semibold tracking-[-0.64px] text-ink">
-                <span>{pick(study.liveLabel, locale) || labels.viewLive}</span>
+                <span>{liveText.value}</span>
                 <ArrowIcon variant="dark" />
-              </span>
-            )}
-          </FadeIn>
+              </a>
+            </Show>
+          </div>
 
-          <FadeIn
-            delay={0.08}
-            className="flex w-full max-w-[480px] flex-col divide-y divide-hairline border-y border-hairline"
+          <div
+            data-reveal="true"
+            data-reveal-delay={80}
+            class="kp-meta-table"
           >
-            {study.metadata.map((row, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between gap-6 py-4 text-[17px] lg:text-[18px] tracking-[-0.64px]"
-              >
-                <span className="font-sans font-medium text-ink-body shrink-0">
-                  {pick(row.label, locale)}
-                </span>
-                <span className="font-sans font-normal text-black text-end">
-                  {pick(row.value, locale)}
-                </span>
-              </div>
-            ))}
-          </FadeIn>
+            <For each={metadataRows} by={(entry) => entry.id}>
+              {(entry) => (
+                <div class="kp-meta-row">
+                  <span class="kp-meta-label">
+                    {entry.row.label[localeSignal.value]}
+                  </span>
+                  <span class="kp-meta-value">
+                    {entry.row.value[localeSignal.value]}
+                  </span>
+                </div>
+              )}
+            </For>
+          </div>
         </div>
       </section>
 
       {/* 3. Modular Editorial Sections */}
-      {study.sections.map((section, sIdx) => {
-        if (section.type === "text-block") {
-          return (
-            <section
-              key={sIdx}
-              className="container-editorial border-t border-hairline pt-16 lg:pt-[84px]"
-            >
-              <div className="mx-auto flex max-w-[1220px] flex-col gap-10">
-                <FadeIn className="flex flex-col gap-4">
-                  {section.eyebrow && (
-                    <span className="font-display text-sm font-semibold uppercase tracking-widest text-ink-muted">
-                      {pick(section.eyebrow, locale)}
-                    </span>
-                  )}
-                  <h2 className="font-display text-[32px] sm:text-[44px] xl:text-[62px] font-normal leading-[1.08] tracking-[-1.2px] text-black">
-                    {pick(section.heading, locale)}
-                  </h2>
-                </FadeIn>
-
-                <FadeIn
-                  delay={0.06}
-                  className="flex max-w-[920px] flex-col gap-5 font-sans text-[18px] lg:text-[20px] font-normal leading-[34px] tracking-[-0.4px] text-ink-body"
-                >
-                  {section.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx}>{pick(p, locale)}</p>
-                  ))}
-                </FadeIn>
-
-                {section.highlights && section.highlights.length > 0 && (
-                  <FadeIn
-                    delay={0.1}
-                    className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 pt-2"
-                  >
-                    {section.highlights.map((h, hIdx) => (
-                      <div
-                        key={hIdx}
-                        className="border border-hairline bg-surface-blush/60 p-6 font-sans text-[16px] leading-[26px] text-ink"
-                      >
-                        {pick(h, locale)}
-                      </div>
-                    ))}
-                  </FadeIn>
-                )}
-
-                {section.image && (
-                  <FadeIn delay={0.12} className="pt-4">
-                    <ImageFrame image={section.image} locale={locale} />
-                  </FadeIn>
-                )}
-              </div>
-            </section>
-          );
-        }
-
-        if (section.type === "pillars") {
-          return (
-            <section
-              key={sIdx}
-              className="container-editorial border-t border-hairline pt-16 lg:pt-[84px]"
-            >
-              <div className="mx-auto flex max-w-[1220px] flex-col gap-12">
-                <FadeIn className="flex flex-col gap-4">
-                  <h2 className="font-display text-[32px] sm:text-[44px] xl:text-[62px] font-normal leading-[1.08] tracking-[-1.2px] text-black">
-                    {pick(section.heading, locale)}
-                  </h2>
-                  {section.intro && (
-                    <p className="max-w-[820px] font-sans text-[18px] lg:text-[20px] leading-[32px] text-ink-body">
-                      {pick(section.intro, locale)}
-                    </p>
-                  )}
-                </FadeIn>
-
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                  {section.items.map((item, iIdx) => (
-                    <FadeIn
-                      key={iIdx}
-                      delay={iIdx * 0.08}
-                      className="flex flex-col justify-between gap-10 border border-hairline bg-surface-blush p-8"
-                    >
-                      {item.icon ? (
-                        <img
-                          src={item.icon}
-                          alt=""
-                          width={44}
-                          height={44}
-                          aria-hidden="true"
-                          className="size-11 object-contain"
-                        />
-                      ) : (
-                        <span
-                          className="font-display text-3xl font-semibold"
-                          style={{ color: study.accentColor }}
-                        >
-                          0{iIdx + 1}
-                        </span>
-                      )}
-                      <div className="flex flex-col gap-3">
-                        <h3 className="font-display text-[22px] lg:text-[24px] font-semibold leading-[32px] text-black">
-                          {pick(item.title, locale)}
-                        </h3>
-                        <p className="font-sans text-[16px] lg:text-[17px] leading-[28px] text-ink-body">
-                          {pick(item.description, locale)}
-                        </p>
-                      </div>
-                    </FadeIn>
-                  ))}
-                </div>
-              </div>
-            </section>
-          );
-        }
-
-        if (section.type === "showcase") {
-          const cols = section.columns === 2 ? "md:grid-cols-2" : "grid-cols-1";
-          return (
-            <section
-              key={sIdx}
-              className="container-editorial border-t border-hairline pt-16 lg:pt-[84px]"
-            >
-              <div className="mx-auto flex max-w-[1520px] flex-col gap-12">
-                <FadeIn className="mx-auto flex w-full max-w-[1220px] flex-col gap-5">
-                  <h2 className="font-display text-[32px] sm:text-[44px] xl:text-[62px] font-normal leading-[1.08] tracking-[-1.2px] text-black">
-                    {pick(section.heading, locale)}
-                  </h2>
-                  {section.description && (
-                    <p className="max-w-[840px] font-sans text-[18px] lg:text-[20px] leading-[32px] text-ink-body">
-                      {pick(section.description, locale)}
-                    </p>
-                  )}
-                </FadeIn>
-
-                {section.steps && section.steps.length > 0 && (
-                  <div className="mx-auto grid w-full max-w-[1220px] grid-cols-1 gap-6 md:grid-cols-3">
-                    {section.steps.map((step, stIdx) => (
-                      <FadeIn
-                        key={stIdx}
-                        delay={stIdx * 0.06}
-                        className="flex flex-col gap-3 border-t-2 border-black pt-5"
-                      >
-                        <span className="font-display text-sm font-semibold text-ink-muted">
-                          {step.number || `0${stIdx + 1}`}
-                        </span>
-                        <h3 className="font-display text-[20px] lg:text-[22px] font-semibold text-black">
-                          {pick(step.title, locale)}
-                        </h3>
-                        <p className="font-sans text-[16px] leading-[26px] text-ink-body">
-                          {pick(step.description, locale)}
-                        </p>
-                      </FadeIn>
-                    ))}
-                  </div>
-                )}
-
-                <div className={cn("grid gap-8", cols)}>
-                  {section.images.map((img, imgIdx) => (
-                    <FadeIn key={imgIdx} delay={(imgIdx % 2) * 0.08}>
-                      <ImageFrame image={img} locale={locale} />
-                    </FadeIn>
-                  ))}
-                </div>
-              </div>
-            </section>
-          );
-        }
-
-        if (section.type === "visual-language") {
-          return (
-            <section
-              key={sIdx}
-              className="container-editorial border-t border-hairline pt-16 lg:pt-[84px]"
-            >
-              <div className="mx-auto flex max-w-[1520px] flex-col gap-12">
-                <FadeIn className="mx-auto flex w-full max-w-[1220px] flex-col gap-5">
-                  <h2 className="font-display text-[32px] sm:text-[44px] xl:text-[62px] font-normal leading-[1.08] tracking-[-1.2px] text-black">
-                    {pick(section.heading, locale)}
-                  </h2>
-                  {section.description && (
-                    <p className="max-w-[840px] font-sans text-[18px] lg:text-[20px] leading-[32px] text-ink-body">
-                      {pick(section.description, locale)}
-                    </p>
-                  )}
-                </FadeIn>
-
-                {section.palette && section.palette.length > 0 && (
-                  <FadeIn className="mx-auto grid w-full max-w-[1220px] grid-cols-2 gap-4 sm:grid-cols-4">
-                    {section.palette.map((swatch) => (
-                      <div
-                        key={swatch.hex}
-                        className="flex flex-col border border-hairline"
-                      >
-                        <div
-                          className="h-20 w-full"
-                          style={{ backgroundColor: swatch.hex }}
-                        />
-                        <div className="flex items-center justify-between px-3 py-2.5 text-sm">
-                          <span className="font-display font-medium text-ink">
-                            {swatch.name}
-                          </span>
-                          <span className="font-mono text-xs text-ink-body uppercase">
-                            {swatch.hex}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </FadeIn>
-                )}
-
-                {section.images.length > 0 && (
-                  <div className="grid grid-cols-1 gap-8">
-                    {section.images.map((img, imgIdx) => (
-                      <FadeIn key={imgIdx} delay={imgIdx * 0.08}>
-                        <ImageFrame image={img} locale={locale} />
-                      </FadeIn>
-                    ))}
-                  </div>
-                )}
-
-                {section.videoPlaceholderLabel && (
-                  <FadeIn className="mx-auto flex aspect-[16/9] w-full max-w-[1220px] items-center justify-center border border-hairline bg-[#F8F9FB]">
-                    <span className="font-sans text-[20px] lg:text-[24px] tracking-[-0.64px] text-ink-subtle">
-                      {pick(section.videoPlaceholderLabel, locale)}
-                    </span>
-                  </FadeIn>
-                )}
-              </div>
-            </section>
-          );
-        }
-
-        // learnings
-        return (
-          <section
-            key={sIdx}
-            className="container-editorial border-t border-hairline pt-16 lg:pt-[84px]"
-          >
-            <div className="mx-auto flex max-w-[1220px] flex-col gap-8">
-              <FadeIn>
-                <h2 className="font-display text-[32px] sm:text-[44px] xl:text-[62px] font-normal leading-[1.08] tracking-[-1.2px] text-black">
-                  {pick(section.heading, locale)}
-                </h2>
-              </FadeIn>
-              <FadeIn
-                delay={0.06}
-                className="flex max-w-[920px] flex-col gap-5 font-sans text-[18px] lg:text-[20px] leading-[34px] text-ink-body"
-              >
-                {section.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx}>{pick(p, locale)}</p>
-                ))}
-              </FadeIn>
-              {section.bullets && section.bullets.length > 0 && (
-                <ul className="grid max-w-[920px] grid-cols-1 gap-3 pt-2">
-                  {section.bullets.map((b, bIdx) => (
-                    <li
-                      key={bIdx}
-                      className="flex items-start gap-3 font-sans text-[17px] leading-[28px] text-ink"
-                    >
-                      <span
-                        className="mt-2.5 size-1.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: study.accentColor }}
-                      />
-                      <span>{pick(b, locale)}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </section>
-        );
-      })}
+      <For each={indexedSections} by={(entry) => entry.id}>
+        {(entry) => <CaseStudySectionBlock entry={() => entry} />}
+      </For>
 
       {/* 4. Next Project Banner */}
-      <section className="container-editorial border-t border-hairline pt-16">
-        <Link
-          href={`/works/${nextProject.slug}`}
-          className="group flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+      <section class="kp-editorial kp-next-project">
+        <a
+          href="/works"
+          ref={(el) => {
+            if (el) el.setAttribute("href", buildLocalizedHref(nextPath));
+          }}
+          onClick={(e) => handleNavClick(e, nextPath)}
+          class="kp-next-link"
         >
-          <div className="flex flex-col gap-2">
-            <span className="font-sans text-[18px] text-ink-subtle">
-              {labels.nextProject}
+          <div class="kp-case-head">
+            <span class="kp-next-label">
+              {messagesSignal.value.CaseStudy.nextProject}
             </span>
-            <h2 className="font-display text-[32px] sm:text-[44px] lg:text-[54px] font-normal tracking-[-1.2px] text-black transition-opacity group-hover:opacity-70">
-              {nextProjectTitle}
-            </h2>
+            <h2 class="kp-next-title">{nextProjectTitle.value}</h2>
           </div>
-          <ArrowIcon
-            variant="dark"
-            className="size-10 group-hover:translate-x-2 rtl:group-hover:-translate-x-2"
-          />
-        </Link>
+          <ArrowIcon variant="dark" size="lg" />
+        </a>
       </section>
     </article>
   );

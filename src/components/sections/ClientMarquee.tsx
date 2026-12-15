@@ -1,47 +1,64 @@
-"use client";
+import { For } from "@zaakiyjs/core";
+import { CLIENT_LOGOS } from "../../data/portfolio";
+import { isSafeAssetUrl } from "../ui/SafeImg";
 
-import Image from "next/image";
-import { CLIENT_LOGOS } from "@/data/portfolio";
-import { cn } from "@/lib/cn";
+const OPACITY_MAP: Record<string, string> = {
+  "opacity-45": "0.45",
+  "opacity-50": "0.5",
+  "opacity-55": "0.55",
+  "opacity-60": "0.6",
+  "opacity-65": "0.65",
+};
+
+const REPEATED_LOGOS = [
+  ...CLIENT_LOGOS.map((logo) => ({
+    ...logo,
+    uid: `${logo.id}-a`,
+    opacity: OPACITY_MAP[logo.opacityClass] ?? "0.55",
+  })),
+  ...CLIENT_LOGOS.map((logo) => ({
+    ...logo,
+    uid: `${logo.id}-b`,
+    opacity: OPACITY_MAP[logo.opacityClass] ?? "0.55",
+  })),
+];
 
 export function ClientMarquee() {
-  const repeated = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
-
   return (
-    <section aria-label="Client brands" className="w-full py-6">
-      <div className="container-portfolio relative overflow-hidden">
-        {/* Left & Right White Fade Masks matching Figma 86px gradients */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 lg:w-[86px] bg-gradient-to-r from-white via-white/80 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 lg:w-[86px] bg-gradient-to-l from-white via-white/80 to-transparent"
-        />
+    <section aria-label="Client brands" class="kp-marquee-section">
+      <div class="kp-container kp-marquee-shell">
+        <div aria-hidden="true" class="kp-marquee-fade-left" />
+        <div aria-hidden="true" class="kp-marquee-fade-right" />
 
-        {/* Isolated LTR track so marquee runs smoothly in both LTR and RTL */}
-        <div dir="ltr" className="overflow-hidden">
-          <div className="animate-marquee items-center gap-16 lg:gap-[119px]">
-            {repeated.map((logo, idx) => (
-              <div
-                key={`${logo.id}-${idx}`}
-                className="flex h-[74px] w-[158px] shrink-0 items-center justify-center"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={logo.width}
-                  height={logo.height}
-                  style={{ width: logo.width, height: logo.height }}
-                  className={cn(
-                    logo.fit === "fill" ? "object-fill" : "object-contain",
-                    "transition-opacity duration-300 hover:opacity-100",
-                    logo.opacityClass
-                  )}
-                />
-              </div>
-            ))}
+        <div dir="ltr" class="kp-marquee-viewport">
+          <div class="kp-marquee-track">
+            <For each={REPEATED_LOGOS} by={(logo) => logo.uid}>
+              {(logo) => (
+                <div class="kp-marquee-item">
+                  <img
+                    src="/assets/logos/etihad.png"
+                    ref={(el) => {
+                      if (el && isSafeAssetUrl(logo.src)) {
+                        el.setAttribute("src", logo.src);
+                      }
+                    }}
+                    alt={logo.name}
+                    width={logo.width}
+                    height={logo.height}
+                    style={{
+                      width: `${logo.width}px`,
+                      height: `${logo.height}px`,
+                      opacity: logo.opacity,
+                    }}
+                    class={
+                      logo.fit === "fill"
+                        ? "kp-marquee-logo kp-marquee-logo--fill"
+                        : "kp-marquee-logo kp-marquee-logo--contain"
+                    }
+                  />
+                </div>
+              )}
+            </For>
           </div>
         </div>
       </div>

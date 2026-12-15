@@ -1,115 +1,256 @@
-"use client";
+import { For, onMount, ownEffect, Show } from "@zaakiyjs/core";
+import { computed, effect, signal } from "@zaakiyjs/signals";
+import { TESTIMONIAL_KEYS } from "../../data/portfolio";
+import { isRtlSignal, messagesSignal } from "../../i18n/locale";
+import { EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
+import { ArrowIcon } from "../ui/ArrowIcon";
 
-import { useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { TESTIMONIAL_KEYS } from "@/data/portfolio";
-import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { FadeIn } from "@/components/motion/FadeIn";
-import { EASE_EDITORIAL } from "@/lib/motion";
+const AUTOPLAY_INTERVAL_MS = 6000;
+const SWIPE_THRESHOLD_PX = 45;
+
+const INDEXED_TESTIMONIALS = TESTIMONIAL_KEYS.map((key, idx) => ({ key, idx }));
 
 export function TestimonialsSection() {
-  const t = useTranslations("Home.Testimonials");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndex = signal(0);
+  const stride = signal(486);
+  const isPaused = signal(false);
+
+  let trackEl: HTMLDivElement | null = null;
+  let viewportEl: HTMLDivElement | null = null;
+  let firstCardEl: HTMLElement | null = null;
+  let touchStartX: number | null = null;
+
   const total = TESTIMONIAL_KEYS.length;
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+    const prev = activeIndex.value;
+    activeIndex.value = prev === 0 ? total - 1 : prev - 1;
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % total);
+    activeIndex.value = (activeIndex.value + 1) % total;
   };
 
-  const progressPercent = ((activeIndex + 1) / total) * 100;
+  onMount(() => {
+    const measureStride = () => {
+      if (!firstCardEl || !trackEl) return;
+      const cardWidth = firstCardEl.getBoundingClientRect().width;
+      const styles = window.getComputedStyle(trackEl);
+      const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+      const nextStride = Math.round(cardWidth + gap);
+      if (nextStride > 0) {
+        stride.value = nextStride;
+      }
+    };
+
+    measureStride();
+
+    const observer = new ResizeObserver(measureStride);
+    if (firstCardEl) observer.observe(firstCardEl);
+    if (trackEl) observer.observe(trackEl);
+
+    const onTouchStart = (e: TouchEvent) => {
+      touchStartX = e.touches[0]?.clientX ?? null;
+      isPaused.value = true;
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      const startX = touchStartX;
+      const endX = e.changedTouches[0]?.clientX ?? null;
+      touchStartX = null;
+      isPaused.value = false;
+
+      if (startX === null || endX === null) return;
+      const deltaX = endX - startX;
+      if (Math.abs(deltaX) < SWIPE_THRESHOLD_PX) return;
+
+      const isRtl = isRtlSignal.value;
+      if (deltaX < 0) {
+        if (isRtl) handlePrev();
+        else handleNext();
+      } else {
+        if (isRtl) handleNext();
+        else handlePrev();
+      }
+    };
+
+    const vp = viewportEl;
+    if (vp) {
+      vp.addEventListener("touchstart", onTouchStart, { passive: true });
+      vp.addEventListener("touchend", onTouchEnd, { passive: true });
+    }
+
+    return () => {
+      observer.disconnect();
+      if (vp) {
+        vp.removeEventListener("touchstart", onTouchStart);
+        vp.removeEventListener("touchend", onTouchEnd);
+      }
+    };
+  });
+
+  ownEffect(() =>
+    effect(() => {
+      if (isPaused.value || prefersReducedMotion() || total <= 1) return;
+      const timer = window.setInterval(() => {
+        activeIndex.value = (activeIndex.value + 1) % total;
+      }, AUTOPLAY_INTERVAL_MS);
+      return () => {
+        window.clearInterval(timer);
+      };
+    })
+  );
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    const isRtl = isRtlSignal.value;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      if (isRtl) handlePrev();
+      else handleNext();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      if (isRtl) handleNext();
+      else handlePrev();
+    }
+  };
+
+  const progressOrigin = computed(() => (isRtlSignal.value ? "right" : "left"));
+  const progressTransform = computed(
+    () => `scaleX(${(activeIndex.value + 1) / total})`
+  );
+  const trackTransform = computed(() => {
+    const x = isRtlSignal.value
+      ? activeIndex.value * stride.value
+      : -(activeIndex.value * stride.value);
+    return `translateX(${x}px)`;
+  });
 
   return (
-    <section className="w-full py-20 lg:py-[150px] overflow-hidden">
-      <div className="container-portfolio flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-20 xl:gap-[160px]">
-        {/* Left Column: Quote Icon + Heading + Controls */}
-        <FadeIn className="flex w-full shrink-0 flex-col items-start gap-10 lg:w-[325px] lg:gap-[54px]">
+    <section
+      aria-labelledby="testimonials-heading"
+      aria-roledescription="carousel"
+      onMouseEnter={() => {
+        isPaused.value = true;
+      }}
+      onMouseLeave={() => {
+        isPaused.value = false;
+      }}
+      onFocus={() => {
+        isPaused.value = true;
+      }}
+      onBlur={() => {
+        isPaused.value = false;
+      }}
+      onKeyDown={handleKeyDown}
+      class="kp-testimonials"
+    >
+      <div class="kp-container kp-testimonials-row">
+        <div data-reveal="true" class="kp-testimonials-left">
           <img
             src="/assets/icons/quote-lg.svg"
             alt=""
             width={77}
             height={55}
             aria-hidden="true"
-            className="h-[55px] w-[77px] object-contain"
+            class="kp-quote-lg"
           />
 
-          <div className="flex w-full flex-col gap-8">
-            <h2 className="font-display text-[42px] lg:text-[62px] font-normal leading-[1.04] tracking-[-0.64px] text-black">
-              <span className="block">{t("titleLine1")}</span>
-              <span className="block">{t("titleLine2")}</span>
+          <div class="kp-testimonials-head">
+            <h2 id="testimonials-heading" class="kp-testimonials-title">
+              <span>{messagesSignal.value.Home.Testimonials.titleLine1}</span>
+              <span>{messagesSignal.value.Home.Testimonials.titleLine2}</span>
             </h2>
 
-            {/* Prev / Progress Bar / Next */}
-            <div className="flex w-full items-center gap-6">
+            <div class="kp-carousel-controls">
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label={t("prevLabel")}
-                className="inline-flex size-8 items-center justify-center transition-opacity hover:opacity-60 cursor-pointer"
+                aria-label={messagesSignal.value.Home.Testimonials.prevLabel}
+                class="kp-carousel-btn"
               >
-                <ArrowIcon variant="muted" direction="backward" />
+                <Show
+                  when={activeIndex.value === 0}
+                  fallback={<ArrowIcon variant="dark" direction="backward" />}
+                >
+                  <ArrowIcon variant="muted" direction="backward" />
+                </Show>
               </button>
 
-              <div className="relative h-[3px] flex-1 overflow-hidden bg-hairline">
-                <motion.div
-                  className="absolute inset-y-0 start-0 bg-black"
-                  animate={{ width: `${progressPercent}%` }}
-                  transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
+              <div class="kp-progress-track">
+                <div
+                  class="kp-progress-fill"
+                  style={{
+                    transformOrigin: progressOrigin.value,
+                    transform: progressTransform.value,
+                    transition: `transform 450ms ${EASE_EDITORIAL}`,
+                  }}
                 />
               </div>
 
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label={t("nextLabel")}
-                className="inline-flex size-8 items-center justify-center transition-opacity hover:opacity-60 cursor-pointer"
+                aria-label={messagesSignal.value.Home.Testimonials.nextLabel}
+                class="kp-carousel-btn"
               >
-                <ArrowIcon variant="dark" direction="forward" />
+                <Show
+                  when={activeIndex.value === total - 1}
+                  fallback={<ArrowIcon variant="dark" direction="forward" />}
+                >
+                  <ArrowIcon variant="muted" direction="forward" />
+                </Show>
               </button>
             </div>
           </div>
-        </FadeIn>
+        </div>
 
-        {/* Right Column: Horizontal Dark Gradient Cards */}
-        <div className="flex-1 overflow-x-auto pb-4 lg:overflow-hidden">
-          <motion.div
-            animate={{ x: `-${activeIndex * 40}px` }}
-            transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
-            className="flex gap-6 lg:gap-10"
+        <div
+          ref={(el) => {
+            viewportEl = el;
+          }}
+          class="kp-carousel-viewport"
+        >
+          <div
+            ref={(el) => {
+              trackEl = el;
+            }}
+            style={{
+              transform: trackTransform.value,
+              transition: `transform 550ms ${EASE_EDITORIAL}`,
+            }}
+            class="kp-carousel-track"
           >
-            {TESTIMONIAL_KEYS.map((key, idx) => {
-              const isCurrent = idx === activeIndex;
-              return (
+            <For each={INDEXED_TESTIMONIALS} by={(item) => item.key}>
+              {(item) => (
                 <article
-                  key={key}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`bg-testimonial-card flex w-[320px] sm:w-[420px] lg:w-[446px] shrink-0 flex-col gap-10 border border-card-dark-border p-8 lg:p-10 transition-opacity duration-300 cursor-pointer ${
-                    isCurrent ? "opacity-100" : "opacity-65 hover:opacity-90"
-                  }`}
+                  ref={(el) => {
+                    if (item.idx === 0) firstCardEl = el;
+                  }}
+                  aria-current={activeIndex.value === item.idx ? "true" : undefined}
+                  onClick={() => {
+                    activeIndex.value = item.idx;
+                  }}
+                  class={
+                    activeIndex.value === item.idx
+                      ? "kp-testimonial-card kp-testimonial-card--active"
+                      : "kp-testimonial-card kp-testimonial-card--inactive"
+                  }
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex flex-col gap-4">
-                      <div className="relative size-20 overflow-hidden rounded-full">
-                        <Image
+                  <div class="kp-testimonial-top">
+                    <div class="kp-testimonial-author">
+                      <div class="kp-testimonial-avatar">
+                        <img
                           src="/assets/testimonials/praveen-kumar.png"
-                          alt={t(`items.${key}.name`)}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
+                          alt={messagesSignal.value.Home.Testimonials.items[item.key].name}
                         />
                       </div>
 
-                      <div className="flex flex-col gap-1 tracking-[-0.64px]">
-                        <h3 className="font-display text-[22px] lg:text-[24px] font-medium leading-[26px] text-white">
-                          {t(`items.${key}.name`)}
+                      <div class="kp-testimonial-meta">
+                        <h3 class="kp-testimonial-name">
+                          {messagesSignal.value.Home.Testimonials.items[item.key].name}
                         </h3>
-                        <p className="font-sans text-[16px] font-normal leading-[22px] text-on-dark-muted">
-                          {t(`items.${key}.role`)}
+                        <p class="kp-testimonial-role">
+                          {messagesSignal.value.Home.Testimonials.items[item.key].role}
                         </p>
                       </div>
                     </div>
@@ -120,17 +261,17 @@ export function TestimonialsSection() {
                       width={39}
                       height={28}
                       aria-hidden="true"
-                      className="h-7 w-[39px] shrink-0 object-contain"
+                      class="kp-quote-sm"
                     />
                   </div>
 
-                  <p className="font-sans text-[16px] lg:text-[18px] font-normal leading-[28px] tracking-[-0.64px] text-white">
-                    {t(`items.${key}.quote`)}
+                  <p class="kp-testimonial-quote">
+                    {messagesSignal.value.Home.Testimonials.items[item.key].quote}
                   </p>
                 </article>
-              );
-            })}
-          </motion.div>
+              )}
+            </For>
+          </div>
         </div>
       </div>
     </section>

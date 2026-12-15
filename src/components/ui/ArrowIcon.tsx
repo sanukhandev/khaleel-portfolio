@@ -1,38 +1,38 @@
-import { cn } from "@/lib/cn";
+import { Show } from "@zaakiyjs/core";
 
-interface ArrowIconProps {
-  variant?: "dark" | "light" | "muted";
-  direction?: "forward" | "backward";
-  className?: string;
+export interface ArrowIconProps {
+  readonly variant?: "dark" | "light" | "muted";
+  readonly direction?: "forward" | "backward";
+  readonly size?: "sm" | "md" | "lg";
 }
 
-const SRC_MAP = {
-  dark: "/assets/icons/arrow-right-dark.svg",
-  light: "/assets/icons/arrow-right-light.svg",
-  muted: "/assets/icons/arrow-right-muted.svg",
-} as const;
+export function ArrowIcon(props: ArrowIconProps) {
+  const variant = props.variant ?? "dark";
+  const backward = props.direction === "backward";
+  const size = props.size ?? "md";
 
-export function ArrowIcon({
-  variant = "dark",
-  direction = "forward",
-  className,
-}: ArrowIconProps) {
   return (
     <span
-      className={cn(
-        "relative inline-block size-6 shrink-0 transition-transform duration-300",
-        direction === "forward" ? "rtl:rotate-180" : "rotate-180 rtl:rotate-0",
-        className
-      )}
+      class={
+        backward
+          ? size === "sm"
+            ? "kp-arrow kp-arrow--back kp-arrow--sm"
+            : "kp-arrow kp-arrow--back"
+          : size === "lg"
+            ? "kp-arrow kp-arrow--fwd kp-arrow--lg"
+            : "kp-arrow kp-arrow--fwd"
+      }
       aria-hidden="true"
     >
-      <img
-        src={SRC_MAP[variant]}
-        alt=""
-        width={24}
-        height={24}
-        className="size-full object-contain"
-      />
+      <Show when={variant === "light"}>
+        <img src="/assets/icons/arrow-right-light.svg" alt="" width={24} height={24} />
+      </Show>
+      <Show when={variant === "muted"}>
+        <img src="/assets/icons/arrow-right-muted.svg" alt="" width={24} height={24} />
+      </Show>
+      <Show when={variant === "dark"}>
+        <img src="/assets/icons/arrow-right-dark.svg" alt="" width={24} height={24} />
+      </Show>
     </span>
   );
 }

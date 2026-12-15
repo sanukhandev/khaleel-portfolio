@@ -1,43 +1,58 @@
-import type { Transition, Variants } from "framer-motion";
+import { animateElement, observeViewport } from "@zaakiyjs/motion";
 
-export const EASE_EDITORIAL: [number, number, number, number] = [
-  0.22, 1, 0.36, 1,
-];
+export const EASE_EDITORIAL = "cubic-bezier(0.22, 1, 0.36, 1)";
+export const EASE_BLOSSOM = "cubic-bezier(0.16, 1, 0.3, 1)";
 
-export const EASE_SUBTLE: [number, number, number, number] = [
-  0.25, 0.1, 0.25, 1,
-];
+export function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
-export const TRANSITION_BASE: Transition = {
-  duration: 0.65,
-  ease: EASE_EDITORIAL,
-};
+/**
+ * Registers owner-scoped viewport reveals powered by @zaakiyjs/motion
+ * on all `[data-reveal]` elements within `root`.
+ * Returns a disposer that disconnects all IntersectionObservers.
+ */
+export function attachViewportReveals(root: ParentNode = document): () => void {
+  if (typeof document === "undefined" || prefersReducedMotion()) {
+    return () => {};
+  }
 
-export const TRANSITION_SLOW: Transition = {
-  duration: 0.85,
-  ease: EASE_EDITORIAL,
-};
+  const elements = root.querySelectorAll<HTMLElement>("[data-reveal]");
+  const disposers: Array<() => void> = [];
 
-export const VIEWPORT_ONCE = {
-  once: true,
-  amount: 0.15,
-} as const;
+  elements.forEach((el) => {
+    const delayMs = Number(el.dataset.revealDelay ?? "0") || 0;
+    const yOffset = Number(el.dataset.revealY ?? "18") || 18;
+    const durationMs = Number(el.dataset.revealDuration ?? "650") || 650;
 
-export const fadeUpVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: TRANSITION_BASE,
-  },
-};
+    const handle = observeViewport(el, {
+      once: true,
+      threshold: 0.15,
+      rootMargin: "0px 0px -32px 0px",
+      onEnter: () => {
+        animateElement(el, {
+          keyframes: [
+            { opacity: 0.15, transform: `translateY(${yOffset}px)` },
+            { opacity: 1, transform: "translateY(0px)" },
+          ],
+          duration: durationMs,
+          delay: delayMs,
+          easing: EASE_EDITORIAL,
+          fill: "both",
+          reducedMotion: "respect",
+        });
+      },
+    });
 
-export const staggerContainerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.04,
-    },
-  },
-};
+    disposers.push(() => handle.dispose());
+  });
+
+  return () => {
+    for (const dispose of disposers) {
+      dispose();
+    }
+  };
+}

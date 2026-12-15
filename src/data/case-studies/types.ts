@@ -1,4 +1,4 @@
-import type { ProjectSlug } from "@/data/projects";
+import type { ProjectSlug } from "../projects";
 
 export interface LocalizedText {
   en: string;

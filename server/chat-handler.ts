@@ -1,68 +1,44 @@
-import { NextResponse } from "next/server";
-import { retrieveChatContext } from "@/lib/chat-retrieval";
-import type { AppLocale } from "@/i18n/routing";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { retrieveChatContext } from "../src/lib/chat-retrieval";
+import type { AppLocale } from "../src/i18n/locale";
 
-export const runtime = "nodejs";
-
-function streamText(response: Response): ReadableStream<Uint8Array> {
-  const reader = response.body!.getReader();
-  const decoder = new TextDecoder();
-  const encoder = new TextEncoder();
-
-  return new ReadableStream({
-    async start(controller) {
-      let buffer = "";
-      const emit = (event: string) => {
-        for (const line of event.split(/\r?\n/)) {
-          if (!line.startsWith("data:")) continue;
-          try {
-            const data = JSON.parse(line.slice(5).trim());
-            const text = data.candidates?.[0]?.content?.parts
-              ?.filter((part: { text?: string; thought?: boolean }) => part.text && !part.thought)
-              .map((part: { text: string }) => part.text)
-              .join("");
-            if (text) controller.enqueue(encoder.encode(text));
-          } catch {
-            // Ignore non-JSON SSE control events.
-          }
-        }
-      };
-
-      try {
-        while (true) {
-          const { done, value } = await reader.read();
-          buffer += decoder.decode(value, { stream: !done });
-          let boundary = buffer.indexOf("\n\n");
-          while (boundary !== -1) {
-            emit(buffer.slice(0, boundary));
-            buffer = buffer.slice(boundary + 2);
-            boundary = buffer.indexOf("\n\n");
-          }
-          if (done) break;
-        }
-        if (buffer.trim()) emit(buffer);
-        controller.close();
-      } catch (error) {
-        controller.error(error);
-      }
-    },
-    cancel() {
-      return reader.cancel();
-    },
+function readBody(req: IncomingMessage): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on("data", (chunk: Buffer) => chunks.push(chunk));
+    req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    req.on("error", reject);
   });
 }
 
-export async function POST(request: Request) {
-  const apiKey = process.env.GEMINI_API_KEY;
+function sendJson(res: ServerResponse, status: number, payload: unknown): void {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.end(JSON.stringify(payload));
+}
+
+export async function handleChatRequest(
+  req: IncomingMessage,
+  res: ServerResponse,
+  apiKey: string | undefined
+): Promise<void> {
+  if (req.method !== "POST") {
+    sendJson(res, 405, { error: "method_not_allowed" });
+    return;
+  }
+
   if (!apiKey) {
-    return NextResponse.json({ error: "unavailable" }, { status: 503 });
+    sendJson(res, 503, { error: "unavailable" });
+    return;
   }
 
   let body: { locale?: AppLocale; messages?: { role: string; text: string }[] };
   try {
-    body = await request.json();
+    const raw = await readBody(req);
+    body = JSON.parse(raw);
   } catch {
-    return NextResponse.json({ error: "invalid" }, { status: 400 });
+    sendJson(res, 400, { error: "invalid" });
+    return;
   }
 
   if (
@@ -80,7 +56,8 @@ export async function POST(request: Request) {
     body.messages.reduce((total, message) => total + (message?.text?.length ?? 0), 0) > 12000 ||
     body.messages.at(-1)?.role !== "user"
   ) {
-    return NextResponse.json({ error: "invalid" }, { status: 400 });
+    sendJson(res, 400, { error: "invalid" });
+    return;
   }
 
   try {
@@ -90,7 +67,7 @@ export async function POST(request: Request) {
         .slice(-2)
         .map((message) => message.text)
         .join("\n"),
-      body.locale!,
+      body.locale,
       apiKey
     );
     const language = body.locale === "ar" ? "Arabic" : "English";
@@ -108,6 +85,7 @@ export async function POST(request: Request) {
       })),
       generationConfig: { maxOutputTokens: 300 },
     });
+
     let response: Response | undefined;
     for (const model of ["gemini-3.8-flash", "gemini-3.5-flash-lite"]) {
       response = await fetch(
@@ -137,17 +115,55 @@ export async function POST(request: Request) {
       console.error(`Gemini ${model} retry failed:`, response.status, await response.text());
       if (!isTransient) break;
     }
-    if (!response?.ok) throw new Error("All Gemini models failed");
-    if (!response.body) throw new Error("Gemini returned no response stream");
-    return new Response(streamText(response), {
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-cache, no-transform",
-        "X-Accel-Buffering": "no",
-      },
-    });
+
+    if (!response?.ok || !response.body) {
+      throw new Error("All Gemini models failed");
+    }
+
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache, no-transform");
+    res.setHeader("X-Accel-Buffering", "no");
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    const emit = (event: string) => {
+      for (const line of event.split(/\r?\n/)) {
+        if (!line.startsWith("data:")) continue;
+        try {
+          const data = JSON.parse(line.slice(5).trim());
+          const text = data.candidates?.[0]?.content?.parts
+            ?.filter((part: { text?: string; thought?: boolean }) => part.text && !part.thought)
+            .map((part: { text: string }) => part.text)
+            .join("");
+          if (text) res.write(text);
+        } catch {
+          // Ignore non-JSON SSE control events.
+        }
+      }
+    };
+
+    while (true) {
+      const { done, value } = await reader.read();
+      buffer += decoder.decode(value, { stream: !done });
+      let boundary = buffer.indexOf("\n\n");
+      while (boundary !== -1) {
+        emit(buffer.slice(0, boundary));
+        buffer = buffer.slice(boundary + 2);
+        boundary = buffer.indexOf("\n\n");
+      }
+      if (done) break;
+    }
+    if (buffer.trim()) emit(buffer);
+    res.end();
   } catch (error) {
     console.error("Gemini chat error:", error);
-    return NextResponse.json({ error: "unavailable" }, { status: 502 });
+    if (!res.headersSent) {
+      sendJson(res, 502, { error: "unavailable" });
+    } else {
+      res.end();
+    }
   }
 }

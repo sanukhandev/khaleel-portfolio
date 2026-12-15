@@ -1,4 +1,4 @@
-import type { ProjectSlug } from "@/data/projects";
+import type { ProjectSlug } from "../projects";
 import type { CaseStudyData } from "./types";
 import { bournHallStudy } from "./bourn-hall";
 import { realEstateCommunityAppStudy } from "./real-estate-community-app";

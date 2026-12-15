@@ -1,61 +1,81 @@
-"use client";
+import { Show } from "@zaakiyjs/core";
+import { computed } from "@zaakiyjs/signals";
+import type { ProjectItem } from "../../data/projects";
+import { messagesSignal } from "../../i18n/locale";
+import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
+import { isSafeAssetUrl } from "./SafeImg";
 
-import Image from "next/image";
-import { Link } from "@/i18n/navigation";
-import { FadeIn } from "@/components/motion/FadeIn";
-import type { ProjectItem } from "@/data/projects";
-
-interface ProjectCardProps {
-  project: ProjectItem;
-  title: string;
-  category: string;
-  index?: number;
+export interface IndexedProject {
+  readonly project: ProjectItem;
+  readonly index: number;
 }
 
-export function ProjectCard({
-  project,
-  title,
-  category,
-  index = 0,
-}: ProjectCardProps) {
+export interface ProjectCardProps {
+  readonly entry: () => IndexedProject;
+}
+
+export function ProjectCard(props: ProjectCardProps) {
+  const projectSig = computed(() => props.entry().project);
+  const indexSig = computed(() => props.entry().index);
+  const titleSignal = computed(
+    () => messagesSignal.value.Works.items[projectSig.value.slug].title
+  );
+  const categorySignal = computed(
+    () => messagesSignal.value.Works.items[projectSig.value.slug].category
+  );
+  const delayMs = computed(() => (indexSig.value % 2) * 80);
+  const backingColor = computed(() => projectSig.value.backingColor ?? "");
+  const hasOverlay = computed(() => Boolean(projectSig.value.overlayImage));
+
   return (
-    <FadeIn delay={(index % 2) * 0.08} className="group flex flex-col gap-6 lg:gap-8">
-      <Link href={`/works/${project.slug}`} className="block">
-        <div
-          className="relative aspect-[886/632] w-full overflow-hidden"
-          style={
-            project.backingColor
-              ? { backgroundColor: project.backingColor }
-              : undefined
+    <div
+      data-reveal="true"
+      data-reveal-delay={delayMs.value}
+      class="kp-project-card"
+    >
+      <a
+        href="/works"
+        ref={(el) => {
+          if (el) {
+            el.setAttribute(
+              "href",
+              buildLocalizedHref(`/works/${projectSig.value.slug}`)
+            );
           }
+        }}
+        onClick={(e) => handleNavClick(e, `/works/${projectSig.value.slug}`)}
+      >
+        <div
+          class="kp-project-thumb"
+          style={{ backgroundColor: backingColor.value }}
         >
-          <Image
-            src={project.coverImage}
-            alt={title}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          <img
+            src="/assets/projects/sobha-cover.jpg"
+            ref={(el) => {
+              const src = projectSig.value.coverImage;
+              if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+            }}
+            alt={titleSignal.value}
+            class="kp-project-img kp-project-img--base"
           />
-          {project.overlayImage && (
-            <Image
-              src={project.overlayImage}
+          <Show when={hasOverlay.value}>
+            <img
+              src="/assets/projects/sobha-cover.jpg"
+              ref={(el) => {
+                const src = projectSig.value.overlayImage ?? "";
+                if (el && isSafeAssetUrl(src)) el.setAttribute("src", src);
+              }}
               alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+              class="kp-project-img kp-project-img--overlay"
             />
-          )}
+          </Show>
         </div>
 
-        <div className="mt-6 lg:mt-8 flex flex-col gap-3 lg:gap-4 tracking-[-0.64px] text-black">
-          <h3 className="font-display text-[22px] lg:text-[24px] font-semibold leading-[32px] transition-opacity duration-300 group-hover:opacity-70">
-            {title}
-          </h3>
-          <p className="font-sans text-[16px] lg:text-[18px] font-normal leading-[24px] text-black/85">
-            {category}
-          </p>
+        <div class="kp-project-meta">
+          <h3 class="kp-project-title">{titleSignal.value}</h3>
+          <p class="kp-project-category">{categorySignal.value}</p>
         </div>
-      </Link>
-    </FadeIn>
+      </a>
+    </div>
   );
 }
