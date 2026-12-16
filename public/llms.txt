@@ -1,17 +1,33 @@
 # Khaleel Rahman — Digital & UI/UX Designer
 
-> Personal portfolio of Khaleel Rahman, a Digital Designer based in Dubai, UAE specializing in UI/UX, enterprise web and mobile products, branding, and editorial design.
+> Personal portfolio of Khaleel Rahman (خليل رحمن), a Digital & UI/UX Designer based in Dubai, UAE. Available in English (LTR) and Arabic (RTL), featuring selected product design, enterprise portal, branding, and visual design case studies.
 
-## Key Pages
-- Home: /
-- About: /about
-- Selected Works: /works
-- Arabic Home (RTL): /ar
+## English Pages
 
-## Case Studies
-- Bourn Hall Website: /works/bourn-hall
-- Real Estate Community App (Sobha Realty): /works/real-estate-community-app
-- DX Symposium: /works/dx-symposium
-- Nest E-Portal (Arada): /works/nest-e-portal
-- Etihad PO Management: /works/etihad-po-management
-- Talent Hub: /works/talent-hub
+- [Home](https://khaleeldesing.life/): Portfolio overview, hero showcase, client brands, selected works, testimonials, and services.
+- [About](https://khaleeldesing.life/about): Design philosophy, career journey across Sobha Realty, ULTS, and UAE enterprise teams, pillars, and tools.
+- [Works](https://khaleeldesing.life/works): Complete portfolio index of UI/UX, enterprise web/mobile, and branding projects.
+- [Bourn Hall Website](https://khaleeldesing.life/works/bourn-hall): Healthcare web redesign for Bourn Hall Fertility Clinic.
+- [Real Estate Community App](https://khaleeldesing.life/works/real-estate-community-app): Resident services and community management mobile app for Sobha Realty.
+- [DX Symposium](https://khaleeldesing.life/works/dx-symposium): Event identity, stage graphics, digital touchpoints, and print collateral.
+- [Nest E-Portal](https://khaleeldesing.life/works/nest-e-portal): Student living and operational dashboard portal for Arada.
+- [Etihad PO Management](https://khaleeldesing.life/works/etihad-po-management): Enterprise purchase order and vendor management platform for Etihad.
+- [Talent Hub](https://khaleeldesing.life/works/talent-hub): Learning, collaboration, and talent growth web platform.
+
+## الصفحات العربية (Arabic Pages — RTL)
+
+- [الرئيسية](https://khaleeldesing.life/ar): الصفحة الرئيسية لمعرض أعمال خليل رحمن باللغة العربية.
+- [عني](https://khaleeldesing.life/ar/about): فلسفة التصميم والمسيرة المهنية والأدوات المستخدمة.
+- [الأعمال](https://khaleeldesing.life/ar/works): فهرس كامل لمشاريع تصميم واجهات وتجربة المستخدم والهويات البصرية.
+- [موقع بورن هول](https://khaleeldesing.life/ar/works/bourn-hall): إعادة تصميم موقع عيادة بورن هول للخصوبة.
+- [تطبيق مجتمع العقارات](https://khaleeldesing.life/ar/works/real-estate-community-app): تطبيق إدارة المجتمع السكني لشركة شوبا العقارية.
+- [ندوة DX](https://khaleeldesing.life/ar/works/dx-symposium): الهوية البصرية وتجربة فعالية ندوة DX.
+- [بوابة نيست الإلكترونية](https://khaleeldesing.life/ar/works/nest-e-portal): بوابة السكن والعمليات لشركة أرادَ.
+- [إدارة أوامر الشراء - الاتحاد](https://khaleeldesing.life/ar/works/etihad-po-management): منصة مؤسسية لإدارة الموردين وأوامر الشراء.
+- [منصة المواهب](https://khaleeldesing.life/ar/works/talent-hub): منصة رقمية للتعلم والتعاون وتطوير المواهب.
+
+## Optional
+
+- [Resume (PDF)](https://khaleeldesing.life/resume.pdf): Downloadable resume of Khaleel Rahman.
+- [Sitemap](https://khaleeldesing.life/sitemap.xml): Bilingual XML sitemap with English and Arabic hreflang alternates.
+- [AI Catalog (ARD)](https://khaleeldesing.life/.well-known/ai-catalog.json): Machine-readable Agentic Resource Discovery manifest.

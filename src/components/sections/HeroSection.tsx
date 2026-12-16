@@ -1,9 +1,9 @@
-import { For, onMount, Show } from "@zaakiyjs/core";
-import { computed, signal } from "@zaakiyjs/signals";
+import { onMount, ownEffect, Show } from "@zaakiyjs/core";
+import { computed, effect, signal } from "@zaakiyjs/signals";
 import { animateElement } from "@zaakiyjs/motion";
-import { messagesSignal } from "../../i18n/locale";
+import { localeSignal, messagesSignal } from "../../i18n/locale";
 import { buildLocalizedHref, handleNavClick } from "../../router/app-router";
-import { EASE_BLOSSOM, EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
+import { EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
 import { mountZaakiyPicture } from "../../lib/zaakiy-images";
 
 interface ClipBox {
@@ -15,67 +15,83 @@ interface ClipBox {
   cardHeight: number;
 }
 
-interface WordItem {
-  readonly id: string;
-  readonly word: string;
-  readonly delayMs: number;
-}
-
-function splitWords(
-  text: string,
-  prefix: string,
-  delayStartMs: number,
-  staggerMs: number
-): WordItem[] {
-  const trimmed = text.trim();
-  if (!trimmed) return [];
-  return trimmed.split(/\s+/).map((word, idx) => ({
-    id: `${prefix}-${idx}-${word}`,
-    word,
-    delayMs: Math.round(delayStartMs + idx * staggerMs),
-  }));
-}
-
 export function HeroSection() {
   const avatarExpanded = signal(false);
   const clipBox = signal<ClipBox | null>(null);
+  const typedHighlight = signal<string>(
+    messagesSignal.value.Home.Hero.statementHighlights[0] ??
+      messagesSignal.value.Home.Hero.statementHighlight
+  );
 
   let sectionEl: HTMLElement | null = null;
+  let headingEl: HTMLHeadingElement | null = null;
+  let statementEl: HTMLParagraphElement | null = null;
   let avatarSlotEl: HTMLDivElement | null = null;
   let highlighterEl: HTMLSpanElement | null = null;
   let scrollIndicatorEl: HTMLAnchorElement | null = null;
-  const cardEls: Record<string, HTMLDivElement | null> = {};
 
-  const greetingWords = computed(() =>
-    splitWords(messagesSignal.value.Home.Hero.greeting, "g", 40, 60)
+  const greetingText = computed(() => messagesSignal.value.Home.Hero.greeting);
+  const startText = computed(() => messagesSignal.value.Home.Hero.statementStart);
+  const endText = computed(() => messagesSignal.value.Home.Hero.statementEnd);
+  const highlightList = computed(
+    () => messagesSignal.value.Home.Hero.statementHighlights
   );
-  const startWords = computed(() =>
-    splitWords(messagesSignal.value.Home.Hero.statementStart, "s", 250, 40)
-  );
-  const highlightWords = computed(() => {
-    const startCount = startWords.value.length;
-    const baseDelay = 250 + startCount * 40;
-    return splitWords(
-      messagesSignal.value.Home.Hero.statementHighlight,
-      "h",
-      baseDelay,
-      40
-    );
-  });
-  const endWords = computed(() => {
-    const startCount = startWords.value.length;
-    const hlCount = highlightWords.value.length;
-    const baseDelay = 250 + (startCount + hlCount) * 40;
-    return splitWords(
-      messagesSignal.value.Home.Hero.statementEnd,
-      "e",
-      baseDelay,
-      40
-    );
-  });
 
-  const hasStartText = computed(() => startWords.value.length > 0);
-  const hasEndText = computed(() => endWords.value.length > 0);
+  ownEffect(() =>
+    effect(() => {
+      void localeSignal.value;
+      const roles = highlightList.value;
+      const firstRole = roles[0] ?? "";
+      typedHighlight.value = firstRole;
+
+      if (prefersReducedMotion() || roles.length <= 1) return;
+
+      let roleIdx = 0;
+      let charIdx = firstRole.length;
+      let phase: "hold" | "delete" | "pause" | "type" = "hold";
+      let timerId: number | undefined;
+
+      const step = () => {
+        const current = roles[roleIdx] ?? "";
+        if (phase === "hold") {
+          phase = "delete";
+          timerId = window.setTimeout(step, 2200);
+          return;
+        }
+        if (phase === "delete") {
+          if (charIdx > 0) {
+            charIdx -= 1;
+            typedHighlight.value = current.slice(0, charIdx);
+            timerId = window.setTimeout(step, 42);
+            return;
+          }
+          roleIdx = (roleIdx + 1) % roles.length;
+          phase = "pause";
+          timerId = window.setTimeout(step, 220);
+          return;
+        }
+        if (phase === "pause") {
+          phase = "type";
+          timerId = window.setTimeout(step, 80);
+          return;
+        }
+        const nextWord = roles[roleIdx] ?? "";
+        if (charIdx < nextWord.length) {
+          charIdx += 1;
+          typedHighlight.value = nextWord.slice(0, charIdx);
+          timerId = window.setTimeout(step, 72);
+          return;
+        }
+        phase = "hold";
+        timerId = window.setTimeout(step, 0);
+      };
+
+      timerId = window.setTimeout(step, 2200);
+      return () => {
+        if (timerId !== undefined) window.clearTimeout(timerId);
+      };
+    })
+  );
 
   const measureClipBox = () => {
     if (!sectionEl || !avatarSlotEl) return;
@@ -119,6 +135,34 @@ export function HeroSection() {
     window.addEventListener("resize", measureClipBox);
 
     if (!prefersReducedMotion()) {
+      if (headingEl) {
+        animateElement(headingEl, {
+          keyframes: [
+            { opacity: 0, transform: "translateY(16px)" },
+            { opacity: 1, transform: "translateY(0px)" },
+          ],
+          duration: 600,
+          delay: 40,
+          easing: EASE_EDITORIAL,
+          fill: "both",
+          reducedMotion: "respect",
+        });
+      }
+
+      if (statementEl) {
+        animateElement(statementEl, {
+          keyframes: [
+            { opacity: 0, transform: "translateY(18px)" },
+            { opacity: 1, transform: "translateY(0px)" },
+          ],
+          duration: 650,
+          delay: 180,
+          easing: EASE_EDITORIAL,
+          fill: "both",
+          reducedMotion: "respect",
+        });
+      }
+
       if (avatarSlotEl) {
         animateElement(avatarSlotEl, {
           keyframes: [
@@ -134,55 +178,12 @@ export function HeroSection() {
       }
 
       if (highlighterEl) {
-        const hlDelay = 250 + startWords.value.length * 40 + 80;
         animateElement(highlighterEl, {
           keyframes: [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
           duration: 720,
-          delay: hlDelay,
+          delay: 320,
           easing: EASE_EDITORIAL,
           fill: "both",
-          reducedMotion: "respect",
-        });
-      }
-
-      if (sectionEl) {
-        const wordEls = sectionEl.querySelectorAll<HTMLElement>("[data-hero-word]");
-        wordEls.forEach((el) => {
-          const delayMs = Number(el.dataset.heroDelay ?? "0") || 0;
-          animateElement(el, {
-            keyframes: [
-              { opacity: 0, transform: "translateY(100%)" },
-              { opacity: 1, transform: "translateY(0%)" },
-            ],
-            duration: 600,
-            delay: delayMs,
-            easing: EASE_EDITORIAL,
-            fill: "both",
-            reducedMotion: "respect",
-          });
-        });
-      }
-
-      const cardConfigs = [
-        { id: "dx", from: "translate(180px, 120px) rotate(0deg) scale(0.74)", to: "translate(0px, 0px) rotate(-9deg) scale(1)", delay: 460 },
-        { id: "etihad", from: "translate(95px, 105px) rotate(0deg) scale(0.8)", to: "translate(0px, 0px) rotate(-6deg) scale(1)", delay: 340 },
-        { id: "sobha", from: "translate(0px, 90px) rotate(0deg) scale(0.84)", to: "translate(0px, 0px) rotate(0deg) scale(1)", delay: 220 },
-        { id: "talent", from: "translate(-95px, 105px) rotate(0deg) scale(0.8)", to: "translate(0px, 0px) rotate(6deg) scale(1)", delay: 340 },
-        { id: "nest", from: "translate(-180px, 120px) rotate(0deg) scale(0.74)", to: "translate(0px, 0px) rotate(9deg) scale(1)", delay: 460 },
-      ];
-
-      for (const cfg of cardConfigs) {
-        const el = cardEls[cfg.id];
-        if (!el) continue;
-        animateElement(el, {
-          keyframes: [
-            { opacity: 0, transform: cfg.from },
-            { opacity: 1, transform: cfg.to },
-          ],
-          duration: 950,
-          delay: cfg.delay,
-          easing: EASE_BLOSSOM,
-          fill: "backwards",
           reducedMotion: "respect",
         });
       }
@@ -239,20 +240,13 @@ export function HeroSection() {
       <div class="kp-container kp-hero-inner">
         <div class="kp-hero-copy">
           <div class="kp-hero-title-row">
-            <h1 class="kp-hero-h1">
-              <For each={greetingWords.value} by={(item) => item.id}>
-                {(item) => (
-                  <span class="kp-word-mask">
-                    <span
-                      data-hero-word="true"
-                      data-hero-delay={item.delayMs}
-                      class="kp-word-inner"
-                    >
-                      {item.word}
-                    </span>
-                  </span>
-                )}
-              </For>
+            <h1
+              ref={(el) => {
+                headingEl = el;
+              }}
+              class="kp-hero-h1"
+            >
+              {greetingText.value}
             </h1>
 
             <div
@@ -276,25 +270,13 @@ export function HeroSection() {
             </div>
           </div>
 
-          <p class="kp-hero-statement">
-            <Show when={hasStartText.value}>
-              <span class="kp-hero-gap">
-                <For each={startWords.value} by={(item) => item.id}>
-                  {(item) => (
-                    <span class="kp-word-mask">
-                      <span
-                        data-hero-word="true"
-                        data-hero-delay={item.delayMs}
-                        class="kp-word-inner"
-                      >
-                        {item.word}
-                      </span>
-                    </span>
-                  )}
-                </For>
-              </span>
-            </Show>
-
+          <p
+            ref={(el) => {
+              statementEl = el;
+            }}
+            class="kp-hero-statement"
+          >
+            <span>{startText.value}</span>
             <span class="kp-hero-badge">
               <span
                 ref={(el) => {
@@ -304,49 +286,18 @@ export function HeroSection() {
                 class="kp-hero-badge-bg"
               />
               <span class="kp-hero-badge-text">
-                <For each={highlightWords.value} by={(item) => item.id}>
-                  {(item) => (
-                    <span class="kp-word-mask">
-                      <span
-                        data-hero-word="true"
-                        data-hero-delay={item.delayMs}
-                        class="kp-word-inner"
-                      >
-                        {item.word}
-                      </span>
-                    </span>
-                  )}
-                </For>
+                <span>{typedHighlight.value}</span>
+                <span aria-hidden="true" class="kp-typing-cursor" />
               </span>
             </span>
-
-            <Show when={hasEndText.value}>
-              <For each={endWords.value} by={(item) => item.id}>
-                {(item) => (
-                  <span class="kp-word-mask">
-                    <span
-                      data-hero-word="true"
-                      data-hero-delay={item.delayMs}
-                      class="kp-word-inner"
-                    >
-                      {item.word}
-                    </span>
-                  </span>
-                )}
-              </For>
-            </Show>
+            <span>{endText.value}</span>
           </p>
         </div>
 
         {/* 5 Individual Figma Project Cards — Bottom-Up Flower Blossom Fan */}
         <div dir="ltr" class="kp-hero-fan-wrap">
           <div class="kp-hero-fan">
-            <div
-              ref={(el) => {
-                cardEls.dx = el;
-              }}
-              class="kp-hero-card kp-hero-card--dx"
-            >
+            <div class="kp-hero-card kp-hero-card--dx">
               <a
                 href="/works/dx-symposium"
                 ref={(el) => {
@@ -369,12 +320,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div
-              ref={(el) => {
-                cardEls.etihad = el;
-              }}
-              class="kp-hero-card kp-hero-card--etihad"
-            >
+            <div class="kp-hero-card kp-hero-card--etihad">
               <a
                 href="/works/etihad-po-management"
                 ref={(el) => {
@@ -397,12 +343,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div
-              ref={(el) => {
-                cardEls.sobha = el;
-              }}
-              class="kp-hero-card kp-hero-card--sobha"
-            >
+            <div class="kp-hero-card kp-hero-card--sobha">
               <a
                 href="/works/real-estate-community-app"
                 ref={(el) => {
@@ -425,12 +366,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div
-              ref={(el) => {
-                cardEls.talent = el;
-              }}
-              class="kp-hero-card kp-hero-card--talent"
-            >
+            <div class="kp-hero-card kp-hero-card--talent">
               <a
                 href="/works/talent-hub"
                 ref={(el) => {
@@ -453,12 +389,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div
-              ref={(el) => {
-                cardEls.nest = el;
-              }}
-              class="kp-hero-card kp-hero-card--nest"
-            >
+            <div class="kp-hero-card kp-hero-card--nest">
               <a
                 href="/works/nest-e-portal"
                 ref={(el) => {
@@ -564,48 +495,16 @@ export function HeroSection() {
           <div class="kp-container kp-hero-overlay-copy">
             <div class="kp-hero-copy">
               <div class="kp-hero-title-row">
-                <div class="kp-hero-h1 kp-outline-h1">
-                  <For each={greetingWords.value} by={(item) => item.id}>
-                    {(item) => (
-                      <span class="kp-word-mask">
-                        <span class="kp-word-inner">{item.word}</span>
-                      </span>
-                    )}
-                  </For>
-                </div>
+                <div class="kp-hero-h1 kp-outline-h1">{greetingText.value}</div>
                 <div class="kp-hero-avatar" />
               </div>
 
               <div class="kp-hero-statement kp-outline-stmt">
-                <Show when={hasStartText.value}>
-                  <span class="kp-hero-gap">
-                    <For each={startWords.value} by={(item) => item.id}>
-                      {(item) => (
-                        <span class="kp-word-mask">
-                          <span class="kp-word-inner">{item.word}</span>
-                        </span>
-                      )}
-                    </For>
-                  </span>
-                </Show>
+                <span>{startText.value}</span>
                 <span class="kp-hero-badge">
-                  <For each={highlightWords.value} by={(item) => item.id}>
-                    {(item) => (
-                      <span class="kp-word-mask">
-                        <span class="kp-word-inner">{item.word}</span>
-                      </span>
-                    )}
-                  </For>
+                  <span>{typedHighlight.value}</span>
                 </span>
-                <Show when={hasEndText.value}>
-                  <For each={endWords.value} by={(item) => item.id}>
-                    {(item) => (
-                      <span class="kp-word-mask">
-                        <span class="kp-word-inner">{item.word}</span>
-                      </span>
-                    )}
-                  </For>
-                </Show>
+                <span>{endText.value}</span>
               </div>
             </div>
           </div>

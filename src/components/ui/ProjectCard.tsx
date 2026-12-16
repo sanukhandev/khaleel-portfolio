@@ -23,6 +23,12 @@ export function ProjectCard(props: ProjectCardProps) {
   const categorySignal = computed(
     () => messagesSignal.value.Works.items[projectSig.value.slug].category
   );
+  const overviewSignal = computed(
+    () => messagesSignal.value.Works.items[projectSig.value.slug].overview
+  );
+  const clientSignal = computed(
+    () => messagesSignal.value.Works.items[projectSig.value.slug].client
+  );
   const delayMs = computed(() => (indexSig.value % 2) * 80);
   const backingColor = computed(() => projectSig.value.backingColor ?? "");
   const hasOverlay = computed(() => Boolean(projectSig.value.overlayImage));
@@ -79,8 +85,12 @@ export function ProjectCard(props: ProjectCardProps) {
         </div>
 
         <div class="kp-project-meta">
-          <h3 class="kp-project-title">{titleSignal.value}</h3>
+          <div class="kp-project-meta-top">
+            <h3 class="kp-project-title">{titleSignal.value}</h3>
+            <span class="kp-project-client">{clientSignal.value}</span>
+          </div>
           <p class="kp-project-category">{categorySignal.value}</p>
+          <p class="kp-project-overview">{overviewSignal.value}</p>
         </div>
       </a>
     </div>

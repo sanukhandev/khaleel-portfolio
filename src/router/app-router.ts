@@ -1,10 +1,12 @@
 import { createOwner, disposeOwner } from "@zaakiyjs/core";
+import { animateElement } from "@zaakiyjs/motion";
 import {
   createBrowserHistory,
   createRouter,
   defineRoute,
 } from "@zaakiyjs/router";
 import { signal } from "@zaakiyjs/signals";
+import { EASE_EDITORIAL, prefersReducedMotion } from "../lib/motion";
 import {
   applyDocumentLocale,
   localeSignal,
@@ -202,6 +204,51 @@ export function handleNavClick(
   navigateTo(path);
 }
 
+let isSwitchingLocale = false;
+
 export function switchLocale(nextLocale: AppLocale): void {
-  navigateTo(routePathSignal.value, { locale: nextLocale, replace: true });
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    navigateTo(routePathSignal.value, { locale: nextLocale, replace: true });
+    return;
+  }
+
+  if (localeSignal.value === nextLocale || isSwitchingLocale) return;
+
+  const shell = document.querySelector<HTMLElement>(".kp-shell");
+  if (!shell || prefersReducedMotion()) {
+    navigateTo(routePathSignal.value, { locale: nextLocale, replace: true });
+    return;
+  }
+
+  isSwitchingLocale = true;
+  const outHandle = animateElement(shell, {
+    keyframes: [
+      { opacity: 1, transform: "translateY(0px)" },
+      { opacity: 0, transform: "translateY(6px)" },
+    ],
+    duration: 160,
+    easing: EASE_EDITORIAL,
+    fill: "forwards",
+    reducedMotion: "respect",
+  });
+
+  void outHandle.finished.then(() => {
+    navigateTo(routePathSignal.value, { locale: nextLocale, replace: true });
+    window.requestAnimationFrame(() => {
+      const inHandle = animateElement(shell, {
+        keyframes: [
+          { opacity: 0, transform: "translateY(-6px)" },
+          { opacity: 1, transform: "translateY(0px)" },
+        ],
+        duration: 280,
+        easing: EASE_EDITORIAL,
+        fill: "none",
+        reducedMotion: "respect",
+      });
+      void inHandle.finished.then(() => {
+        outHandle.cancel();
+        isSwitchingLocale = false;
+      });
+    });
+  });
 }

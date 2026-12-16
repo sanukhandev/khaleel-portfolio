@@ -21,6 +21,13 @@
       "greeting": "Hi, I'm Khaleel",
       "statementStart": "I’m a ",
       "statementHighlight": "Digital Designer",
+      "statementHighlights": [
+        "Digital Designer",
+        "UI/UX Designer",
+        "Product Designer",
+        "Brand Designer",
+        "Visual Designer"
+      ],
       "statementEnd": " creating intuitive experiences and thoughtful visuals.",
       "portraitAlt": "Portrait of Khaleel Rahman",
       "collageAlt": "Selected digital product interfaces designed by Khaleel",
@@ -28,6 +35,7 @@
     },
     "SelectedWorks": {
       "title": "Selected Works",
+      "subtitle": "Selected digital products, enterprise portals, and visual identities crafted across real estate, healthcare, aviation, and technology.",
       "seeAll": "See all works"
     },
     "Testimonials": {
@@ -204,6 +212,7 @@
     "lead": "Have a project in mind or a design opportunity to discuss? I’d love to hear from you.",
     "cta": "Get in touch",
     "copyright": "© Khaleel Rahman - UI/UX Designer",
+    "madeWith": "Made with",
     "linkedin": "LinkedIn",
     "behance": "Behance",
     "whatsapp": "WhatsApp"

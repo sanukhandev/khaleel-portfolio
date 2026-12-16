@@ -17,9 +17,14 @@ export function SelectedWorks() {
 
       <div class="kp-container kp-works-inner">
         <div data-reveal="true" class="kp-section-head">
-          <h2 class="kp-section-title">
-            {messagesSignal.value.Home.SelectedWorks.title}
-          </h2>
+          <div class="kp-section-head-copy">
+            <h2 class="kp-section-title">
+              {messagesSignal.value.Home.SelectedWorks.title}
+            </h2>
+            <p class="kp-section-subtitle">
+              {messagesSignal.value.Home.SelectedWorks.subtitle}
+            </p>
+          </div>
 
           <a
             href="/works"
@@ -31,7 +36,7 @@ export function SelectedWorks() {
           </a>
         </div>
 
-        <div class="kp-projects-grid">
+        <div class="kp-collage-grid">
           <For each={INDEXED_FEATURED} by={(item) => item.project.slug}>
             {(item) => <ProjectCard entry={() => item} />}
           </For>

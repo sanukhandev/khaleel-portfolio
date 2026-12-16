@@ -1,0 +1,20 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Khaleel Rahman Portfolio"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:khaleeldesing.life:docs:llms",
+      "displayName": "Khaleel Rahman Portfolio — English & Arabic Guide (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://khaleeldesing.life/llms.txt"
+    },
+    {
+      "identifier": "urn:air:khaleeldesing.life:sitemap:bilingual",
+      "displayName": "Bilingual Portfolio Sitemap (English & Arabic)",
+      "type": "application/xml",
+      "url": "https://khaleeldesing.life/sitemap.xml"
+    }
+  ]
+}

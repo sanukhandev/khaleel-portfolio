@@ -27,7 +27,20 @@ export function Footer() {
         </div>
 
         <div class="kp-footer-bottom">
-          <p class="kp-footer-copy">{messagesSignal.value.Footer.copyright}</p>
+          <div class="kp-footer-legal">
+            <p class="kp-footer-copy">{messagesSignal.value.Footer.copyright}</p>
+            <a
+              href="https://zaakiy-js-home.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="kp-footer-madewith"
+            >
+              <span>{messagesSignal.value.Footer.madeWith}</span>
+              <span dir="ltr" class="kp-footer-zaakiy kp-font-anta">
+                ZaakiyJS
+              </span>
+            </a>
+          </div>
 
           <div class="kp-footer-socials">
             <a
