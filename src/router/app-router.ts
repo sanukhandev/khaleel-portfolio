@@ -14,7 +14,7 @@ import {
   parseLocaleFromPathname,
   type AppLocale,
 } from "../i18n/locale";
-import { getCaseStudyBySlug } from "../data/case-studies";
+import { getProjectBySlug } from "../data/projects";
 
 export type RouteView = "home" | "about" | "works" | "case-study";
 
@@ -47,7 +47,7 @@ export function resolveLocation(pathname: string): ResolvedRoute {
   }
   if (normalized.startsWith("/works/")) {
     const slug = decodeURIComponent(normalized.slice("/works/".length));
-    if (getCaseStudyBySlug(slug)) {
+    if (getProjectBySlug(slug)) {
       return {
         view: "case-study",
         locale,
@@ -89,34 +89,32 @@ export function buildLocalizedHref(
   return hashPart ? `${fullPath}#${hashPart}` : fullPath;
 }
 
+let documentMetaRequest = 0;
+
 export function syncDocumentMeta(): void {
   if (typeof document === "undefined") return;
+  const request = ++documentMetaRequest;
   const view = routeViewSignal.value;
   const locale = localeSignal.value;
   const meta = messagesSignal.value.Metadata;
 
   applyDocumentLocale(locale);
 
-  let title = meta.title;
-  let description = meta.description;
-
-  if (view === "about") {
-    title = meta.aboutTitle;
-  } else if (view === "works") {
-    title = meta.worksTitle;
-  } else if (view === "case-study") {
-    const study = getCaseStudyBySlug(routeSlugSignal.value);
-    if (study) {
-      title = `${study.heroSubtitle[locale]} — Khaleel Rahman`;
-      description = study.overview[locale];
-    }
+  function setMeta(title: string, description: string) {
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   }
 
-  document.title = title;
-  const descTag = document.querySelector('meta[name="description"]');
-  if (descTag) {
-    descTag.setAttribute("content", description);
-  }
+  const title = view === "about" ? meta.aboutTitle : view === "works" ? meta.worksTitle : meta.title;
+  setMeta(title, meta.description);
+  if (view !== "case-study") return;
+
+  const slug = routeSlugSignal.value;
+  void import("../data/case-studies").then(({ getCaseStudyBySlug }) => {
+    if (request !== documentMetaRequest) return;
+    const study = getCaseStudyBySlug(slug);
+    if (study) setMeta(`${study.heroSubtitle[locale]} — Khaleel Rahman`, study.overview[locale]);
+  }).catch(() => { /* Keep the localized default metadata if the route chunk fails. */ });
 }
 
 export function syncFromWindowLocation(): void {
