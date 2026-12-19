@@ -42,6 +42,7 @@ logger.warn = (msg, options) => {
 
 export default defineConfig({
   customLogger: logger,
+  build: { manifest: true },
   plugins: [zaakiyPlugin({ configFile: "./zaakiy.config.ts" }), chatApiPlugin()],
   resolve: {
     alias: {

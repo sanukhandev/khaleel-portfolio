@@ -8,40 +8,41 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
+    "validate:bundle": "node scripts/validate-client-bundle.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
-    "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz",
+    "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz",
+    "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz",
     "@zaakiyjs/image": "file:.zaakiy-packages/zaakiyjs-image-0.1.0-beta.0.tgz",
-    "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz",
+    "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz",
     "@zaakiyjs/router": "file:.zaakiy-packages/zaakiyjs-router-0.1.0-beta.0.tgz",
-    "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz",
-    "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz"
+    "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz",
+    "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz",
-    "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz",
-    "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz",
-    "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz",
+    "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz",
+    "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz",
+    "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz",
+    "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz",
     "sharp": "^0.34.2",
     "typescript": "5.9.3",
     "vite": "6.4.5"
   },
   "pnpm": {
     "overrides": {
-      "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
-      "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0.tgz",
+      "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz",
+      "@zaakiyjs/dom": "file:.zaakiy-packages/zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz",
       "@zaakiyjs/image": "file:.zaakiy-packages/zaakiyjs-image-0.1.0-beta.0.tgz",
-      "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0.tgz",
+      "@zaakiyjs/signals": "file:.zaakiy-packages/zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz",
       "@zaakiyjs/router": "file:.zaakiy-packages/zaakiyjs-router-0.1.0-beta.0.tgz",
-      "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0.tgz",
-      "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0.tgz",
-      "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0.tgz",
-      "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0.tgz",
-      "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0.tgz",
-      "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0.tgz"
+      "@zaakiyjs/compat": "file:.zaakiy-packages/zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz",
+      "@zaakiyjs/compiler": "file:.zaakiy-packages/zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz",
+      "@zaakiyjs/styles": "file:.zaakiy-packages/zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz",
+      "@zaakiyjs/motion": "file:.zaakiy-packages/zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz",
+      "@zaakiyjs/seo": "file:.zaakiy-packages/zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz",
+      "@zaakiyjs/vite-plugin": "file:.zaakiy-packages/zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz"
     }
   }
 }

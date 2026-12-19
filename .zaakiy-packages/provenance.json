@@ -1,0 +1,16 @@
+{
+  "frameworkRepository": "https://github.com/sanukhandev/zaakiyjs",
+  "frameworkCommit": "ab221cd316008e885c2f37847a056c4a7d5a7856",
+  "packageVersion": "0.1.0-beta.0",
+  "archiveSha256": {
+    "zaakiyjs-compat-0.1.0-beta.0-ab221cd31600.tgz": "43761dd43f3dd297f200d2e0e1324cacfa564b0bae02d6238c29708d841c3339",
+    "zaakiyjs-compiler-0.1.0-beta.0-ab221cd31600.tgz": "bb1c4a5f7370592e1597d04b562a59157f52c39063517054eb8870e3a8fc6d37",
+    "zaakiyjs-core-0.1.0-beta.0-ab221cd31600.tgz": "bcf68ba3a6f85f42d189e649fff70eade57d4b2f76f1a650f065fda2435c921e",
+    "zaakiyjs-dom-0.1.0-beta.0-ab221cd31600.tgz": "6905cee43fbb8b3aebaefe5b00be6aa66a5ce600241dca7321d65107bb23e9ed",
+    "zaakiyjs-motion-0.1.0-beta.0-ab221cd31600.tgz": "dafa4a0ab8439bec4316f073d403670955886e2bf63408d400d2c9c20d9ae8e4",
+    "zaakiyjs-seo-0.1.0-beta.0-ab221cd31600.tgz": "0565677b39fbf57662afaad6819a642398f159a5cf727cd3cafe9049c13401a3",
+    "zaakiyjs-signals-0.1.0-beta.0-ab221cd31600.tgz": "6aed3481764e7195946eb39611a117da25de15751d436b37c48370144fe7f486",
+    "zaakiyjs-styles-0.1.0-beta.0-ab221cd31600.tgz": "21d60ae02f5c34924cd1538d2a6ef07e148381e59f1c4537b06b77d8952e9770",
+    "zaakiyjs-vite-plugin-0.1.0-beta.0-ab221cd31600.tgz": "71f0ddd9a5a49a9b0c87e0b7b9022d0aad5034533b944c7c3f2a136d2a3aa5c1"
+  }
+}
