@@ -8,7 +8,9 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync:chat-knowledge": "node scripts/sync-chat-knowledge.mjs",
+    "test:chat": "node scripts/sync-chat-knowledge.mjs --check && node --test tests/chat.test.mjs"
   },
   "dependencies": {
     "@zaakiyjs/core": "file:.zaakiy-packages/zaakiyjs-core-0.1.0-beta.0.tgz",
