@@ -14,6 +14,7 @@ export function Navbar() {
 
   const isWorksActive = computed(() => routePathSignal.value.startsWith("/works"));
   const isAboutActive = computed(() => routePathSignal.value.startsWith("/about"));
+  const isContactActive = computed(() => routePathSignal.value.startsWith("/contact"));
 
   const menuAriaLabel = computed(() =>
     mobileOpen.value
@@ -100,9 +101,9 @@ export function Navbar() {
               {messagesSignal.value.Nav.about}
             </a>
             <a
-              href="/#contact"
-              onClick={(e) => handleNavClick(e, "/#contact")}
-              class="kp-nav-link"
+              href="/contact"
+              onClick={(e) => handleNavClick(e, "/contact")}
+              class={isContactActive.value ? "kp-nav-link kp-nav-link--active" : "kp-nav-link"}
             >
               {messagesSignal.value.Nav.contact}
             </a>
@@ -165,7 +166,7 @@ export function Navbar() {
             <a href="/about" onClick={(e) => handleNavClick(e, "/about", closeMobile)}>
               {messagesSignal.value.Nav.about}
             </a>
-            <a href="/#contact" onClick={(e) => handleNavClick(e, "/#contact", closeMobile)}>
+            <a href="/contact" onClick={(e) => handleNavClick(e, "/contact", closeMobile)}>
               {messagesSignal.value.Nav.contact}
             </a>
             <a
