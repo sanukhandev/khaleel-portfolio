@@ -13,6 +13,7 @@ import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
 import { WorksPage } from "./pages/WorksPage";
 import { CaseStudyPage } from "./pages/CaseStudyPage";
+import { ContactPage } from "./pages/ContactPage";
 
 export function App() {
   onMount(() => initAppRouter());
@@ -48,6 +49,9 @@ export function App() {
           </Show>
           <Show when={routeViewSignal.value === "case-study"}>
             <CaseStudyPage />
+          </Show>
+          <Show when={routeViewSignal.value === "contact"}>
+            <ContactPage />
           </Show>
         </main>
         <Footer />

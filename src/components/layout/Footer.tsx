@@ -1,4 +1,5 @@
 import { messagesSignal } from "../../i18n/locale";
+import { handleNavClick } from "../../router/app-router";
 import { ArrowIcon } from "../ui/ArrowIcon";
 import { CONTACT_INFO } from "../../data/contact";
 
@@ -13,14 +14,18 @@ export function Footer() {
             <p class="kp-footer-lead">{messagesSignal.value.Footer.lead}</p>
 
             <div class="kp-footer-actions">
-              <a href="mailto:khalilpkr@gmail.com" class="kp-footer-pill">
+              <a
+                href="/contact"
+                onClick={(e) => handleNavClick(e, "/contact")}
+                class="kp-footer-pill"
+              >
                 <span>{messagesSignal.value.Footer.cta}</span>
                 <ArrowIcon variant="light" />
               </a>
 
               <div dir="ltr" class="kp-footer-contacts">
-                <a href="mailto:khalilpkr@gmail.com">{CONTACT_INFO.email}</a>
-                <a href="tel:+971565726872">{CONTACT_INFO.phoneDisplay}</a>
+                <a href="mailto:kaleelummathur@gmail.com">{CONTACT_INFO.email}</a>
+                <a href="tel:+971523731502">{CONTACT_INFO.phoneDisplay}</a>
               </div>
             </div>
           </div>
@@ -44,21 +49,21 @@ export function Footer() {
 
           <div class="kp-footer-socials">
             <a
-              href="https://www.linkedin.com/in/khaleelrahman-design/"
+              href="https://www.linkedin.com/in/khaleel-rahman-349417237/"
               target="_blank"
               rel="noopener noreferrer"
             >
               {messagesSignal.value.Footer.linkedin}
             </a>
             <a
-              href="https://www.behance.net/khaleelrahman-design"
+              href="https://www.behance.net/kaleelrahman2"
               target="_blank"
               rel="noopener noreferrer"
             >
               {messagesSignal.value.Footer.behance}
             </a>
             <a
-              href="https://wa.me/971565726872"
+              href="https://wa.me/971523731502"
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -18,6 +18,13 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    slug: "real-estate-community-app",
+    figmaNodeId: "404:1276",
+    featuredOnHome: true,
+    coverImage: "/assets/projects/real-estate-app.png",
+    accentColor: "#0D0D0D",
+  },
+  {
     slug: "bourn-hall",
     figmaNodeId: "557:28502",
     featuredOnHome: true,
@@ -27,11 +34,11 @@ export const PROJECTS: ProjectItem[] = [
     accentColor: "#292C6B",
   },
   {
-    slug: "real-estate-community-app",
-    figmaNodeId: "404:1276",
+    slug: "nest-e-portal",
+    figmaNodeId: "470:8030",
     featuredOnHome: true,
-    coverImage: "/assets/projects/real-estate-app.png",
-    accentColor: "#0D0D0D",
+    coverImage: "/assets/projects/nest-e-portal.png",
+    accentColor: "#0F233C",
   },
   {
     slug: "dx-symposium",
@@ -40,13 +47,6 @@ export const PROJECTS: ProjectItem[] = [
     coverImage: "/assets/projects/dx-symposium.png",
     backingColor: "#292C6B",
     accentColor: "#292C6B",
-  },
-  {
-    slug: "nest-e-portal",
-    figmaNodeId: "470:8030",
-    featuredOnHome: true,
-    coverImage: "/assets/projects/nest-e-portal.png",
-    accentColor: "#0F233C",
   },
   {
     slug: "etihad-po-management",

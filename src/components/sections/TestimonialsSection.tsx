@@ -1,6 +1,6 @@
 import { For, onMount, ownEffect, Show } from "@zaakiyjs/core";
 import { computed, effect, signal } from "@zaakiyjs/signals";
-import { TESTIMONIAL_KEYS } from "../../data/portfolio";
+import { TESTIMONIAL_ITEMS } from "../../data/portfolio";
 import { isRtlSignal, messagesSignal } from "../../i18n/locale";
 import { EASE_EDITORIAL, prefersReducedMotion } from "../../lib/motion";
 import { mountZaakiyPicture } from "../../lib/zaakiy-images";
@@ -9,7 +9,10 @@ import { ArrowIcon } from "../ui/ArrowIcon";
 const AUTOPLAY_INTERVAL_MS = 6000;
 const SWIPE_THRESHOLD_PX = 45;
 
-const INDEXED_TESTIMONIALS = TESTIMONIAL_KEYS.map((key, idx) => ({ key, idx }));
+const INDEXED_TESTIMONIALS = TESTIMONIAL_ITEMS.map((item, idx) => ({
+  ...item,
+  idx,
+}));
 
 export function TestimonialsSection() {
   const activeIndex = signal(0);
@@ -21,7 +24,7 @@ export function TestimonialsSection() {
   let firstCardEl: HTMLElement | null = null;
   let touchStartX: number | null = null;
 
-  const total = TESTIMONIAL_KEYS.length;
+  const total = TESTIMONIAL_ITEMS.length;
 
   const handlePrev = () => {
     const prev = activeIndex.value;
@@ -240,20 +243,30 @@ export function TestimonialsSection() {
                   <div class="kp-testimonial-top">
                     <div class="kp-testimonial-author">
                       <div class="kp-testimonial-avatar">
-                        <span
-                          class="kp-pic-host"
-                          ref={(el) => {
-                            mountZaakiyPicture(
-                              el,
-                              "/assets/testimonials/praveen-kumar.png",
-                              {
-                                alt: messagesSignal.value.Home.Testimonials.items[item.key].name,
-                                sizes: "80px",
-                                priority: false,
+                        <Show
+                          when={item.avatar !== null}
+                          fallback={
+                            <span
+                              aria-hidden="true"
+                              class="kp-testimonial-initials"
+                            >
+                              {item.initials}
+                            </span>
+                          }
+                        >
+                          <span
+                            class="kp-pic-host"
+                            ref={(el) => {
+                              if (item.avatar) {
+                                mountZaakiyPicture(el, item.avatar, {
+                                  alt: messagesSignal.value.Home.Testimonials.items[item.key].name,
+                                  sizes: "80px",
+                                  priority: false,
+                                });
                               }
-                            );
-                          }}
-                        />
+                            }}
+                          />
+                        </Show>
                       </div>
 
                       <div class="kp-testimonial-meta">

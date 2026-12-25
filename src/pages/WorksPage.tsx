@@ -18,6 +18,9 @@ export function WorksPage() {
           <h1 class="kp-section-title">
             {messagesSignal.value.Works.title}
           </h1>
+          <p class="kp-section-subtitle">
+            {messagesSignal.value.Works.subtitle}
+          </p>
         </div>
 
         <div class="kp-projects-grid">

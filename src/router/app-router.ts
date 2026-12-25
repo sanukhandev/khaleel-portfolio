@@ -16,7 +16,7 @@ import {
 } from "../i18n/locale";
 import { getCaseStudyBySlug } from "../data/case-studies";
 
-export type RouteView = "home" | "about" | "works" | "case-study";
+export type RouteView = "home" | "about" | "works" | "case-study" | "contact";
 
 export interface ResolvedRoute {
   readonly view: RouteView;
@@ -30,6 +30,7 @@ const appRoutes = [
   defineRoute({ id: "about", path: "/about" }),
   defineRoute({ id: "works", path: "/works" }),
   defineRoute({ id: "case-study", path: "/works/:slug" }),
+  defineRoute({ id: "contact", path: "/contact" }),
 ] as const;
 
 export function resolveLocation(pathname: string): ResolvedRoute {
@@ -41,6 +42,9 @@ export function resolveLocation(pathname: string): ResolvedRoute {
 
   if (normalized === "/about") {
     return { view: "about", locale, strippedPath: "/about", slug: "" };
+  }
+  if (normalized === "/contact") {
+    return { view: "contact", locale, strippedPath: "/contact", slug: "" };
   }
   if (normalized === "/works") {
     return { view: "works", locale, strippedPath: "/works", slug: "" };
@@ -102,6 +106,8 @@ export function syncDocumentMeta(): void {
 
   if (view === "about") {
     title = meta.aboutTitle;
+  } else if (view === "contact") {
+    title = meta.contactTitle;
   } else if (view === "works") {
     title = meta.worksTitle;
   } else if (view === "case-study") {

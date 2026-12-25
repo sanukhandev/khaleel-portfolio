@@ -64,7 +64,25 @@ export const CLIENT_LOGOS = [
   },
 ] as const;
 
-export const TESTIMONIAL_KEYS = ["praveen", "sarah", "david"] as const;
+export const TESTIMONIAL_ITEMS = [
+  {
+    key: "praveen" as const,
+    avatar: "/assets/testimonials/praveen-kumar.png",
+    initials: "PK",
+  },
+  {
+    key: "cheriyan" as const,
+    avatar: null,
+    initials: "CM",
+  },
+  {
+    key: "anil" as const,
+    avatar: null,
+    initials: "AD",
+  },
+] as const;
+
+export const TESTIMONIAL_KEYS = ["praveen", "cheriyan", "anil"] as const;
 
 export const SERVICE_ITEMS = [
   {
